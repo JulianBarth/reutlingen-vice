@@ -252,7 +252,7 @@ gl_FragColor=vec4(c,1.);}`}));
 scene.add(sky);
 const cube=new T.BoxGeometry(),ball=new T.IcosahedronGeometry(1,2),mats=new Map(),batches=new Map(),dummy=new T.Object3D();
 // Two million parts and three quarters of a million roof corners: packed floats, not JS arrays, or phones run out of memory.
-class Floats{a=new Float32Array(48);n=0;push(...v){if(this.n+v.length>this.a.length){let b=new Float32Array((this.n+v.length)*1.6|0);b.set(this.a);this.a=b}for(let i=0;i<v.length;i++)this.a[this.n++]=v[i]}get all(){return this.a.subarray(0,this.n)}}
+class Floats{a=new Float32Array(48);n=0;push(...v){if(this.n+v.length>this.a.length){let b=new Float32Array((this.n+v.length)*1.6|0);b.set(this.a);this.a=b}for(let i=0;i<v.length;i++)this.a[this.n++]=v[i]}add(v){if(this.n+v.length>this.a.length){let b=new Float32Array((this.n+v.length)*1.6|0);b.set(this.a);this.a=b}this.a.set(v,this.n);this.n+=v.length}get all(){return this.a.subarray(0,this.n)}}
 const placed=new T.Matrix4();
 let parent=null;
 function mat(c){if(c.isMaterial)return c;if(!mats.has(c))mats.set(c,new T.MeshStandardMaterial({roughness:.86,color:c}));return mats.get(c)}
@@ -266,7 +266,7 @@ e[13]+=ground(e[12],e[14]);
 let dx=(ground(e[12]+1,e[14])-ground(e[12]-1,e[14]))*.5,dz=(ground(e[12],e[14]+1)-ground(e[12],e[14]-1))*.5;
 e[1]+=dx*e[0]+dz*e[2];e[5]+=dx*e[4]+dz*e[6]}
 else e[13]+=floorY??ground(e[12],e[14]);
-batches.get(key)[2].push(...e)}
+batches.get(key)[2].add(e)}
 const box=(...a)=>put(cube,...a),orb=(...a)=>put(parent?capsule:ball,...a),cone=new T.ConeGeometry(1,1,8),pyramid=new T.ConeGeometry(1,1,4,1,false,pi/4);
 // Group densely repeated details by neighbourhood, uploading only nearby instances.
 const sectors=[],cityChunks=[];
@@ -308,7 +308,7 @@ else if(m.isMeshBasicMaterial&&!m.transparent&&(img?.width===512&&img.height===9
 let k=g.uuid+to.uuid;if(!groups.has(k))groups.set(k,{g,m:to,parts:[],count:0,size:extra?extra.length:0});let q=groups.get(k);q.parts.push([arr,extra]);q.count+=arr.n/16}
 for(let {g,m,parts,count,size} of groups.values()){let geo=size===4?g.clone():g;if(size===4)geo.userData=g.userData;
 let range=(g.userData.range||342)*(lite?.75:1),blocks=null,room=count;
-if(count>=110&&!m.userData.far){blocks=new Map();for(let [arr,x] of parts)for(let j=0;j<arr.n;j+=16){let e=arr.a.subarray(j,j+16),X=Math.round(e[12]/56)*56,Z=Math.round(e[14]/56)*56,k=X*10000+Z;if(!blocks.has(k))blocks.set(k,[X,Z,new Floats(),new Floats()]);let b=blocks.get(k);b[2].push(...e);if(x)b[3].push(...x)}
+if(count>=110&&!m.userData.far){blocks=new Map();for(let [arr,x] of parts)for(let j=0;j<arr.n;j+=16){let e=arr.a.subarray(j,j+16),X=Math.round(e[12]/56)*56,Z=Math.round(e[14]/56)*56,k=X*10000+Z;if(!blocks.has(k))blocks.set(k,[X,Z,new Floats(),new Floats()]);let b=blocks.get(k);b[2].add(e);if(x)b[3].add(x)}
 blocks=Array.from(blocks.values(),([X,Z,data,more])=>[X,Z,data.all.slice(),size?more.all.slice():null]);room=mostInView(blocks,range)}
 let o=new T.InstancedMesh(geo,m,room),extra=null;
 if(size===3)extra=o.instanceColor=new T.InstancedBufferAttribute(new Float32Array(room*3),3);if(size===4)geo.setAttribute('cell',extra=new T.InstancedBufferAttribute(new Float32Array(room*4),4));
@@ -1657,7 +1657,7 @@ grate=iron(192,128,c=>{c.fillStyle='#55535a';c.fillRect(0,0,192,128);c.fillStyle
 fallen=paint(512,512,c=>{for(let k=0;k<330;k++){let a=rand()*7,r=245*Math.sqrt(rand())*(.55+.45*rand());c.save();c.translate(256+cos(a)*r,256+sin(a)*r);c.rotate(rand()*7);c.fillStyle=pick(['#9a4a18','#c47a22','#7c3514','#b5922f','#6b4420','#8f7a2a']);c.beginPath();c.ellipse(0,0,8+rand()*4,4+rand()*2.5,0,0,7);c.fill();c.strokeStyle='#3a1d0c80';c.lineWidth=1;c.beginPath();c.moveTo(-11,0);c.lineTo(9,0);c.stroke();c.restore()}});Object.assign(fallen,{alphaTest:.5,roughness:.9,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
 const h=(a,b)=>abs(sin(a*12.9898+b*78.233)*43758.5453)%1,kerbInk=[0x8e8a8c,0x9a9596,0x827e82].map(c=>{let m=new T.MeshStandardMaterial({color:c,roughness:.8});return weather(m,.8)});
 for(let s of streetSegments){let {x,z,l,a,w}=s,ux=cos(a),uz=sin(a),square=w===8||s.name==='Marktplatz';
-if(w>=6&&!square)for(let k of [-1,1]){let n=max(1,Math.round(l/1.5)),L=l/n;for(let j=0;j<n;j++){let d=(j+.5)*L-l/2,X=x+ux*d-uz*k*(w/2+.08),Z=z+uz*d+ux*k*(w/2+.08);if(streetSegments.some(o=>o!==s&&abs(o.x-X)<o.l/2+o.w&&abs(o.z-Z)<o.l/2+o.w&&max(0,abs((X-o.x)*cos(o.a)+(Z-o.z)*sin(o.a))-o.l/2)**2+((Z-o.z)*cos(o.a)-(X-o.x)*sin(o.a))**2<(o.w/2+(o.w<5?.9:-.05))**2)||wallHit(X,Z,.1))continue;
+if(w>=6&&!square)for(let k of [-1,1]){let n=max(1,Math.round(l/(lite?4.5:1.5))),L=l/n;for(let j=0;j<n;j++){let d=(j+.5)*L-l/2,X=x+ux*d-uz*k*(w/2+.08),Z=z+uz*d+ux*k*(w/2+.08);if(streetSegments.some(o=>o!==s&&abs(o.x-X)<o.l/2+o.w&&abs(o.z-Z)<o.l/2+o.w&&max(0,abs((X-o.x)*cos(o.a)+(Z-o.z)*sin(o.a))-o.l/2)**2+((Z-o.z)*cos(o.a)-(X-o.x)*sin(o.a))**2<(o.w/2+(o.w<5?.9:-.05))**2)||wallHit(X,Z,.1))continue;
 let A=ground(X-ux*L/2,Z-uz*L/2),B=ground(X+ux*L/2,Z+uz*L/2);put(kerb,X,.025+(A+B)/2-ground(X,Z),Z,L-.015,.13,.17,kerbInk[j%3],0,-a,0);
 if(j%14===7)put(cover,X+uz*k*.34,.03,Z-ux*k*.34,.52,.36,1,grate,-pi/2,0,-a)}}
 if(l>9&&w>=4&&h(x,z)<.42){let d=(h(z,x)-.5)*l*.6,k=(h(x+3,z)-.5)*w*.4,X=x+ux*d-uz*k,Z=z+uz*d+ux*k;put(cover,X,.03,Z,.72,.72,1,manhole,-pi/2,0,h(X,Z)*6)}
@@ -1675,7 +1675,7 @@ const yardKit=[
 (X,Z,q)=>{put3(X,Z,q,[[bit,0,.22,0,2.1,.44,1,0x7a5634],[bit,0,.44,0,1.96,.04,.86,0x33231a],...Array.from({length:12},(_,i)=>[lampBowl,(i%6-2.5)*.32,.54,(i>5?.22:-.22),.13,.12,.13,[0x4f7a35,0x6f9a3d,0x8a3f5d][i%3]])]);return 1.2},
 (X,Z,q)=>{let list=[[bit,0,.62,.36,2.2,1.25,.05,0x5f4630],[bit,0,1.32,.05,2.4,.05,.95,0x6d4a35,.12]];for(let r=0;r<5;r++)for(let i=0;i<9;i++)list.push([post,(i-4)*.235+(r%2)*.1,.16+r*.21,0,.105,.62,.105,[0xb98a55,0xa87643,0xc79b66][(i+r)%3],pi/2]);put3(X,Z,q,list);return 1.3},
 (X,Z,q)=>{put3(X,Z,q,[[lampBowl,0,.86,0,.3,.24,.3,0x1b1c20],[post,0,.94,0,.305,.03,.305,0x8d9196],...[0,1,2].map(i=>[post,cos(i*2.1)*.2,.36,sin(i*2.1)*.2,.018,.74,.018,0x8d9196]),[bit,.75,.45,0,.6,.06,.5,wood],[bit,.75,.22,0,.5,.42,.4,0x5b4a3a]]);return .9}];
-let used=0;for(let [outline,index] of yards){let c=outline.reduce((a,p)=>[a[0]+p[0]/outline.length,a[1]+p[1]/outline.length],[0,0]),got=0;for(let k=0;k<26&&got<2;k++){let a=k*2.4+index,r=6+k*.42,X=c[0]+cos(a)*r,Z=c[1]+sin(a)*r;if(h(index,k)>.75||!aerial.isLawn(X,Z)||!aerial.isLawn(X+1.2,Z)||!aerial.isLawn(X,Z+1.2)||wallHit(X,Z,1.9)||!clearOfTraffic(X,Z,2.6)||onPath(X,Z,1)||roadAt(X,Z)[1]<6.5||dist2(X,Z)<30)continue;let R=yardKit[(index*3+got*2+k)%yardKit.length](X,Z,h(k,index)*6);solid(X,Z,R*1.1,R*1.1,1.2);got++;used++}}
+let used=0;for(let [outline,index] of lite?[]:yards){let c=outline.reduce((a,p)=>[a[0]+p[0]/outline.length,a[1]+p[1]/outline.length],[0,0]),got=0;for(let k=0;k<26&&got<2;k++){let a=k*2.4+index,r=6+k*.42,X=c[0]+cos(a)*r,Z=c[1]+sin(a)*r;if(h(index,k)>.75||!aerial.isLawn(X,Z)||!aerial.isLawn(X+1.2,Z)||!aerial.isLawn(X,Z+1.2)||wallHit(X,Z,1.9)||!clearOfTraffic(X,Z,2.6)||onPath(X,Z,1)||roadAt(X,Z)[1]<6.5||dist2(X,Z)<30)continue;let R=yardKit[(index*3+got*2+k)%yardKit.length](X,Z,h(k,index)*6);solid(X,Z,R*1.1,R*1.1,1.2);got++;used++}}
 function dist2(x,z){return hypot(x-home.x,z-home.z)}
 floorY=old}
 const poolWater=new T.MeshPhysicalMaterial({color:0x1fa7b8,roughness:.06,emissive:0x0c5a68,emissiveIntensity:.35,envMapIntensity:1.3});moods.push(k=>poolWater.emissiveIntensity=.3+1.5*k);
