@@ -152,8 +152,9 @@ async function loading(t){$('play').textContent=t;await new Promise(r=>requestAn
 const T=await import('three');
 // Phones: iOS Safari kills a tab that asks for too much memory and then reloads it, over and over.
 // Touch devices therefore paint every texture at half the side length, a quarter of the memory.
-const lite=matchMedia('(pointer:coarse)').matches||/[?&](touch|lite)\b/.test(location.search),texScale=lite?.5:1;
-function canvas(w,h){let a=document.createElement('canvas');a.width=w*texScale;a.height=h*texScale;a.lite=lite;a.getContext('2d').scale(texScale,texScale);return a}
+const lite=matchMedia('(pointer:coarse)').matches||/[?&](touch|lite)\b/.test(location.search),phoneScale=lite?.5:1;
+let texScale=phoneScale; // set to 1 around textures that stay sharp on phones
+function canvas(w,h){let a=document.createElement('canvas');a.width=w*texScale;a.height=h*texScale;a.lite=texScale<1;a.getContext('2d').scale(texScale,texScale);return a}
 // If the last load never finished, the tab most likely ran out of memory: wait for a tap instead of crashing in a loop.
 if(lite&&sessionStorage.getItem('alb.loading')){let b=$('play'),label=b.textContent;b.textContent='NOCHMAL LADEN';b.disabled=false;
 $('error').textContent='Das Laden wurde abgebrochen, vermutlich war der Speicher voll. Bitte andere Tabs und Apps schließen.';
@@ -171,10 +172,10 @@ const moods=[],dark={value:0},rushing={value:0};let night=0,rush=0;const neonSpo
 function dusk(m,c){let a=m.color.clone(),b=new T.Color(c);moods.push(k=>m.color.lerpColors(a,b,k));return m}
 const sun=new T.DirectionalLight(0xffbf6b,3.46);sun.position.set(34,74,164);scene.add(sun);sun.castShadow=true;
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
-Object.assign(sun.shadow.camera,{left:-148,right:148,bottom:-120,top:120,near:1,far:450});sun.shadow.mapSize.set(lite?1024:3072,lite?1024:3072);scene.add(sun.target);sun.shadow.radius=2.2;sun.shadow.normalBias=.06;sun.shadow.bias=-.00015;
+Object.assign(sun.shadow.camera,{left:-148,right:148,bottom:-120,top:120,near:1,far:450});sun.shadow.mapSize.set(lite?1536:3072,lite?1536:3072);scene.add(sun.target);sun.shadow.radius=2.2;sun.shadow.normalBias=.06;sun.shadow.bias=-.00015;
 // Two shadow cascades. The second directional light only carries the fine map around the player and a frame counter;
 // it adds no light. Edges soften with distance from the caster.
-const nearSun=new T.DirectionalLight(0xffffff,1);nearSun.castShadow=true;nearSun.shadow.mapSize.set(lite?768:2048,lite?768:2048);
+const nearSun=new T.DirectionalLight(0xffffff,1);nearSun.castShadow=true;nearSun.shadow.mapSize.set(lite?1024:2048,lite?1024:2048);
 Object.assign(nearSun.shadow.camera,{left:-27,right:27,bottom:-27,top:27,near:1,far:300});nearSun.shadow.normalBias=.022;nearSun.shadow.bias=-.0003;scene.add(nearSun,nearSun.target);
 sun.shadow.autoUpdate=false;sun.shadow.needsUpdate=true;
 T.ShaderChunk.shadowmap_pars_fragment+=`
@@ -407,8 +408,10 @@ float seal=1.-smoothstep(.0,.055,min(paneEdge.x,paneEdge.y));
 float dust=wn(vIn.xy*vec2(12.,.9)+vSeed)*.6+wn(vIn.xy*71.)*.4;
 inside*=1.-.52*seal;
 diffuseColor.rgb=vec3(.009+.032*dust*(seal+.23));`).replace('#include <emissivemap_fragment>','totalEmissiveRadiance=inside;')};return m}
+texScale=1;
 const road=paint(512,512,c=>{c.fillStyle='#484455';c.fillRect(0,0,512,512);for(let i=0;i<85000;i++){c.fillStyle=rand()<.5?'#ffffff10':'#00000022';c.fillRect(rand()*512,rand()*512,2,2)}},25),
 stone=paint(512,512,c=>{c.fillStyle='#827274';c.fillRect(0,0,512,512);for(let i=0;i<32;i++)for(let j=-1;j<16;j++){c.fillStyle=pick(['#bda697','#c7b1a6','#b6a19a']);c.fillRect(j*32+i%2*16,i*16,31,15)}},5);
+texScale=phoneScale;
 // Adapted vector extract © OpenStreetMap contributors, ODbL 1.0.
 // https://www.openstreetmap.org/copyright • Local metres, origin 48.492 N 9.212 E.
 // Buildings: LoD2 © LGL-BW (www.lgl-bw.de), dl-de/by-2-0, simplified. Rebuild with tools/build-map.mjs.
@@ -656,13 +659,14 @@ function groundShade(x,z,w,d){put(disc,x,.104,z,w,d,1,contact,-pi/2)}
 const locals=[],terrace=[],apple86=(()=>{let g=new T.SphereGeometry(1,14,10),p=g.attributes.position;for(let i=0;i<p.count;i++){let r=Math.hypot(p.getX(i),p.getZ(i)),y=p.getY(i);p.setY(i,y-(y>0?.42:-.2)*Math.exp(-r*r*7))}g.computeVertexNormals();return g})();function localGuest(x,z,dir,shirt,skin,seated){let p=new V(x,0,seated?z:z-.72),d=new V(seated?dir:0,0,seated?0:1),k=1;if(frameMatrix){p.applyMatrix4(frameMatrix);d.transformDirection(frameMatrix);k=frameMatrix.elements[5]}locals.push([p.x,p.z,atan2(d.x,-d.z),seated,k])}
 // Natural stone setts: colour, height and gloss are painted together so that joints really sit lower than stones.
 const settHeight=document.createElement('canvas');settHeight.width=settHeight.height=1024;
+texScale=1;
 const groundGrit=paint(1024,1024,c=>{let h=settHeight.getContext('2d');h.fillStyle='#303030';h.fillRect(0,0,1024,1024);
 c.fillStyle='#5d5650';c.fillRect(0,0,1024,1024);
 for(let i=0;i<16;i++){let y=i*64,x=-((i*53)%97);while(x<1024){let w=78+((x*7+i*31)%5+5)%5*13;if(x+w>1010)w=1024-x;
 for(let X of x<0?[x,x+1024]:[x]){c.fillStyle=pick(['#a39a90','#aea599','#b9b0a3','#b3a797','#a8a19a','#beb4a4']);c.beginPath();c.roundRect(X+2,y+2,w-4,60,6);c.fill();
 let v=196+rand()*40|0;h.fillStyle=`rgb(${v-60},${v-60},${v-60})`;h.beginPath();h.roundRect(X+1,y+1,w-2,62,8);h.fill();h.fillStyle=`rgb(${v},${v},${v})`;h.beginPath();h.roundRect(X+4,y+4,w-8,56,6);h.fill()}x+=w}}
 for(let j=0;j<60000;j++){let X=rand()*1024,Y=rand()*1024;c.fillStyle=j%2?'#ffffff12':'#2f1e291c';c.fillRect(X,Y,2,2);h.fillStyle=j%2?'#ffffff16':'#00000022';h.fillRect(X,Y,2,2)}});
-groundGrit.map.anisotropy=16;
+texScale=phoneScale;groundGrit.map.anisotropy=16;
 
 // Analytic sunset reflections for bodywork and windows. No image downloads.
 const reflections=new T.CubeTexture(Array.from({length:6},(_,i)=>{
@@ -693,7 +697,7 @@ const meadow=paint(256,256,c=>{
 c.fillStyle='#6b7039';c.fillRect(0,0,256,256);
 for(let j=0;j<12500;j++){c.fillStyle=j%2?'#ffeb9338':'#22371050';c.fillRect((sin(j*1987)*3716.91%1+1)*128,(sin(j*235.77)*927.1%1+1)*128,2,3)}});
 // All surface types share the same triangulation, including the collision height sampler.
-const mask=document.createElement('canvas');mask.width=4096*texScale;mask.height=3840*texScale;
+const mask=document.createElement('canvas');mask.width=lite?1024:4096;mask.height=lite?960:3840;
 const landPen=mask.getContext('2d');landPen.scale(mask.width/2112,mask.height/1920);landPen.translate(560,936);
 function trace(path,color,width){
 let c=landPen;c.beginPath();for(let [x,z] of path)c.lineTo(x,z);
@@ -2798,6 +2802,9 @@ if(lite){const drop=function(){this.array=null},emptied=t=>{t.image.width=t.imag
 scene.traverse(o=>{for(let m of [o.material].flat())if(m)for(let k of ['map','emissiveMap','roughnessMap','normalMap'])if(m[k]?.isCanvasTexture)m[k].onUpdate=emptied});
 for(let [,,o] of [...cityChunks,...terrainChunks]){let g=o.geometry;g.computeBoundingSphere();for(let a of [...Object.values(g.attributes),g.index])a?.onUpload(drop)}
 for(let o of smallParts)o.instanceMatrix.onUpload(drop);
+let shown=new Set();scene.traverse(o=>{for(let m of [o.material].flat())if(m)for(let t of [m.map,m.emissiveMap])if(t)shown.add(t.image)});
+for(let q of sheets){for(let image of q.seen.keys())if(!shown.has(image))image.width=image.height=1;q.seen.clear()}
+groundMask.onUpdate=emptied;
 $('world').addEventListener('webglcontextlost',e=>e.preventDefault());$('world').addEventListener('webglcontextrestored',()=>location.reload())}
 cover();
 const touch=matchMedia('(pointer:coarse)').matches||/[?&]touch\b/.test(location.search);document.body.classList.toggle('touch',touch);
