@@ -604,15 +604,15 @@ function tree(x,z,t=1){{let [e,q]=home.local(x,z);if(abs(e-11.6)<11&&q>0&&q<42)r
 let base=floorY;floorY=ground(x,z);
 let phase=x*11+z*13,leaves=leafCards[sin(phase)>.83?2:cos(phase)>0?0:1];
 put(branch,x,1.8*t,z,.24*t,3.84*t,.24*t,bark);solid(x,z,.55,.55,4);
-for(let j=0;j<5;j++){let a=phase+j*1.257;
+for(let j=0;j<(lite?0:5);j++){let a=phase+j*1.257;
  put(rootFlare,x+.25*t*sin(a),.105*t,z+.25*t*cos(a),.105*t,.79*t,.13*t,bark,2.13,a)}
 for(let j=0;j<9;j++){
 let a=j*2.399+phase,r=t*(1.71-.12*j),Y=t*(3.92+j*.32+.26*sin(phase+j)),X=x+sin(a)*r,Z=z+cos(a)*r;
 put(limb,(x+X)/2,(Y+2.35*t)/2,(z+Z)/2,.098*t,hypot(r,Y-2.35*t),.098*t,bark,atan2(r,Y-2.35*t),a,0);
-if(j%2===0){let b=a+.83;
+if(!lite&&j%2===0){let b=a+.83;
 put(limb,X-.29*t*sin(b),Y-.15*t,Z-.29*t*cos(b),.042*t,.98*t,.042*t,bark,1.08,b)}
 // Crossed leafy sprays give the crown a porous silhouette from every angle.
-for(let k=0;k<3;k++)put(twigNear,X,Y,Z,t*(2.88+.56*sin(j+phase)),(2.6+.38*cos(j+phase))*t,1,leaves,k===2?1.12:.17*cos(a),a+k*1.57,.35*sin(a))}
+for(let k=0;k<(lite?2:3);k++)put(twigNear,X,Y,Z,t*(2.88+.56*sin(j+phase)),(2.6+.38*cos(j+phase))*t,1,leaves,k===2?1.12:.17*cos(a),a+k*1.57,.35*sin(a))}
 for(let k=0;k<3;k++)put(crown,x,5.05*t,z,6.5*t,5.7*t,1,crownCards[leafCards.indexOf(leaves)],0,phase+k*pi/3);put(crown,x,5.3*t,z,5.6*t,5.6*t,1,crownCards[leafCards.indexOf(leaves)],-pi/2+.01,phase);
 floorY=base;
 if(t>1.3)groundShade(x,z,t*5.2,t*5.2)}
@@ -1227,6 +1227,7 @@ if(nr&&!named){named=true;let n=min(199,parseInt(nr)||0);if(n){let t=u+l/2+(inde
 const p=(s,Y,a1,b1)=>[x+ux*(t-s*.8-l/2)+uz*.07,Y,z+uz*(t-s*.8-l/2)-ux*.07,a1,b1],A=p(-.19,1.75,U+.002,W+.002),B=p(.19,1.75,U+.048,W+.002),C=p(.19,2.13,U+.048,W+.098),D=p(-.19,2.13,U+.002,W+.098);
 roofTriangle(enamelNumbers,[A,C,B]);roofTriangle(enamelNumbers,[A,D,C])}}
 continue}
+if(lite)continue;
 beam(paneCube,u,y,.02,w,H,.07,casements[(index+j*3+f*2)%5]);beam(windowFrame,u,y,.08,w,H,.11,trim);beam(steelRod,u+w*.06,y-.05,.13,.012,.07,.02,brushed);
 if(core&&tone%4===1){beam(trimCube,u,y+H*.5+.2,.12,w+.34,.09,.24,trim);beam(trimCube,u,y+H*.5+.11,.08,w+.22,.09,.14,trim)}else if(tone%4===2)beam(trimCube,u,y+H*.5+.14,.05,.2,.24,.12,trim);
 if(tone%3===0)beam(shutterPair,u,y,.06,w,H,.07,shutterInk[tone/3|0]);
@@ -1236,11 +1237,11 @@ for(let k=-4;k<=4;k++)beam(trimCube,u+k*pitch*.112,y-H*.36,1.18,.035,.85,.035,in
 if(!line&&h>2.4){
 if(rt)beam(cube,0,h+.02,.2,l+.35,.15,.46,0x6b5148);
 else beam(cube,0,h+.13,.0,l+.12,.3,.3,0xaaa39a)}
-if(kind>1&&l>4.5&&h>2.6){let q=l/2-.22;if(rt||kind===3){beam(pipe,q,h/2+.1,.14,.05,h-.2,.05,zinc);for(let y=1;y<h;y+=2.3)beam(trimCube,q,y,.1,.135,.035,.12,0x5c5f63);beam(pipe,q,.62,.14,.062,1.1,.062,0x4c4a4d)}
+if(!lite&&kind>1&&l>4.5&&h>2.6){let q=l/2-.22;if(rt||kind===3){beam(pipe,q,h/2+.1,.14,.05,h-.2,.05,zinc);for(let y=1;y<h;y+=2.3)beam(trimCube,q,y,.1,.135,.035,.12,0x5c5f63);beam(pipe,q,.62,.14,.062,1.1,.062,0x4c4a4d)}
 if(rt&&!line){beam(gutter,0,h+.05,.47,l+.36,.15,.15,zinc);beam(pipe,q,h-.05,.3,.045,.34,.045,zinc)}
-let d=dice(40+i);if(!shop&&d<.5){let u=(d*2-.5)*(l-1.6);beam(vent,u,.62,.05,.24,.24,.05,0xd9d3c6)}
-if(kind===2&&h>4.5&&dice(50+i)<.22){let u=l*.5-pitch;beam(dish,u,h-1.1,.42,.4,.4,.4,dishMetal);beam(pipe,u,h-1.12,.62,.012,.3,.012,brushed);beam(steelRod,u,h-1.25,.2,.03,.4,.03,brushed)}
-if(kind===2&&core&&dice(60+i)<.3){let u=-l*.5+1,y=min(h-1.2,3.1);beam(trimCube,u,y,.3,.92,.66,.36,0xcfd0ce);beam(vent,u-.12,y,.49,.52,.52,.03,0x6b6f72);beam(pipe,u+.55,y/2,.08,.025,y,.025,0x8d8f90)}
+let d=dice(40+i);if(!lite&&!shop&&d<.5){let u=(d*2-.5)*(l-1.6);beam(vent,u,.62,.05,.24,.24,.05,0xd9d3c6)}
+if(!lite&&kind===2&&h>4.5&&dice(50+i)<.22){let u=l*.5-pitch;beam(dish,u,h-1.1,.42,.4,.4,.4,dishMetal);beam(pipe,u,h-1.12,.62,.012,.3,.012,brushed);beam(steelRod,u,h-1.25,.2,.03,.4,.03,brushed)}
+if(!lite&&kind===2&&core&&dice(60+i)<.3){let u=-l*.5+1,y=min(h-1.2,3.1);beam(trimCube,u,y,.3,.92,.66,.36,0xcfd0ce);beam(vent,u-.12,y,.49,.52,.52,.03,0x6b6f72);beam(pipe,u+.55,y/2,.08,.025,y,.025,0x8d8f90)}
 if(kind===3&&core&&dice(70+i)<.4)beam(pipe,-l/2+.12,h/2,.07,.012,h,.012,0x6b5a45)}
 },true);if(!core&&size>55&&size<420&&use!=='g'&&use!=='i')yards.push([outline,index]);
 if(summit&&size>55&&use!=='p'&&use!=='i'&&use!=='g'){let [p,q]=summit,t=.2+dice(8)*.6,X=p[0]+(q[0]-p[0])*t,Z=p[2]+(q[2]-p[2])*t,r=-atan2(q[2]-p[2],q[0]-p[0]);
