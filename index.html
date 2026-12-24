@@ -2792,7 +2792,14 @@ draw(true)}
 function distView(p){return hypot(camera.position.x-p.x,camera.position.z-p.z)}
 $('next').onclick=()=>{outlook=(outlook+1)%views.length;cover()};
 $('prev').onclick=()=>{outlook=(outlook+views.length-1)%views.length;cover()};
-await loading('LICHT & SCHATTEN …');cover();
+await loading('LICHT & SCHATTEN …');
+// Phones keep only the GPU copy of whatever never changes; if the GPU loses it, reload.
+if(lite){const drop=function(){this.array=null},emptied=t=>{t.image.width=t.image.height=1};
+scene.traverse(o=>{for(let m of [o.material].flat())if(m)for(let k of ['map','emissiveMap','roughnessMap','normalMap'])if(m[k]?.isCanvasTexture)m[k].onUpdate=emptied});
+for(let [,,o] of [...cityChunks,...terrainChunks]){let g=o.geometry;g.computeBoundingSphere();for(let a of [...Object.values(g.attributes),g.index])a?.onUpload(drop)}
+for(let o of smallParts)o.instanceMatrix.onUpload(drop);
+$('world').addEventListener('webglcontextlost',e=>e.preventDefault());$('world').addEventListener('webglcontextrestored',()=>location.reload())}
+cover();
 const touch=matchMedia('(pointer:coarse)').matches||/[?&]touch\b/.test(location.search);document.body.classList.toggle('touch',touch);
 let stickPad=null,steer=0,slip=0,camSpeed=0,camBoost=0,boom=5.2,keys={},active=false,yaw=spawn.a,pitch=.29,free=0,wanted=0,hiddenTime=0,crimeAt=-10,messageUntil=0,mission=0,destination=null,cops=[],muted=false,ctx,master,motor,siren,skid;
 const me=()=>ride||player,dist=(a,b)=>hypot(a.x-b.x,a.z-b.z),down=(...codes)=>codes.some(k=>keys[k]);
