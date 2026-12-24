@@ -154,6 +154,11 @@ const T=await import('three');
 // Touch devices therefore paint every texture at half the side length, a quarter of the memory.
 const lite=matchMedia('(pointer:coarse)').matches||/[?&](touch|lite)\b/.test(location.search),texScale=lite?.5:1;
 function canvas(w,h){let a=document.createElement('canvas');a.width=w*texScale;a.height=h*texScale;a.lite=lite;a.getContext('2d').scale(texScale,texScale);return a}
+// If the last load never finished, the tab most likely ran out of memory: wait for a tap instead of crashing in a loop.
+if(lite&&sessionStorage.getItem('alb.loading')){let b=$('play'),label=b.textContent;b.textContent='NOCHMAL LADEN';b.disabled=false;
+$('error').textContent='Das Laden wurde abgebrochen, vermutlich war der Speicher voll. Bitte andere Tabs und Apps schließen.';
+await new Promise(r=>b.onclick=r);b.onclick=null;b.disabled=true;b.textContent=label;$('error').textContent=''}
+if(lite){sessionStorage.setItem('alb.loading','1');addEventListener('pagehide',()=>sessionStorage.removeItem('alb.loading'))}
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(60,1,.08,2900),renderer=new T.WebGLRenderer({canvas:$('world'),antialias:false,powerPreference:'high-performance'});
 function size(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setPixelRatio(quality?Math.min(1.5,1920/innerWidth,devicePixelRatio)*detail:Math.min(1,1280/innerWidth));renderer.setSize(innerWidth,innerHeight);resizeTargets()}
 let resizeTargets=()=>{},quality=2,detail=1;
@@ -246,19 +251,22 @@ c=mix(c,vec3(1.25,1.2,1.5)*(.82+.18*cloud(d.xy*60.)),(1.-smoothstep(.034,.036,r)
 gl_FragColor=vec4(c,1.);}`}));
 scene.add(sky);
 const cube=new T.BoxGeometry(),ball=new T.IcosahedronGeometry(1,2),mats=new Map(),batches=new Map(),dummy=new T.Object3D();
+// Two million parts and three quarters of a million roof corners: packed floats, not JS arrays, or phones run out of memory.
+class Floats{a=new Float32Array(48);n=0;push(...v){if(this.n+v.length>this.a.length){let b=new Float32Array((this.n+v.length)*1.6|0);b.set(this.a);this.a=b}for(let i=0;i<v.length;i++)this.a[this.n++]=v[i]}get all(){return this.a.subarray(0,this.n)}}
+const placed=new T.Matrix4();
 let parent=null;
 function mat(c){if(c.isMaterial)return c;if(!mats.has(c))mats.set(c,new T.MeshStandardMaterial({roughness:.86,color:c}));return mats.get(c)}
 function put(g,x,y,z,w,h,d,c,rx=0,ry=0,rz=0){
 let m=mat(c);if(parent){let o=new T.Mesh(g,m);o.position.set(x,y,z);o.rotation.set(rx,ry,rz);o.scale.set(w,h,d);parent.add(o);return o}
 dummy.position.set(x,y,z);dummy.scale.set(w,h,d);dummy.rotation.set(rx,ry,rz,g.userData.arbor?'YXZ':'XYZ');dummy.updateMatrix();
-let key=g.uuid+m.uuid;if(!batches.has(key))batches.set(key,[g,m,[]]);let matrix=dummy.matrix.clone();if(frameMatrix)matrix.premultiply(frameMatrix);
+let key=g.uuid+m.uuid;if(!batches.has(key))batches.set(key,[g,m,new Floats()]);let matrix=placed.copy(dummy.matrix);if(frameMatrix)matrix.premultiply(frameMatrix);
 let e=matrix.elements;
 if(g.isBufferGeometry&&g.type==="PlaneGeometry"&&abs(rx+pi/2)<.01){
 e[13]+=ground(e[12],e[14]);
 let dx=(ground(e[12]+1,e[14])-ground(e[12]-1,e[14]))*.5,dz=(ground(e[12],e[14]+1)-ground(e[12],e[14]-1))*.5;
 e[1]+=dx*e[0]+dz*e[2];e[5]+=dx*e[4]+dz*e[6]}
 else e[13]+=floorY??ground(e[12],e[14]);
-batches.get(key)[2].push(matrix)}
+batches.get(key)[2].push(...e)}
 const box=(...a)=>put(cube,...a),orb=(...a)=>put(parent?capsule:ball,...a),cone=new T.ConeGeometry(1,1,8),pyramid=new T.ConeGeometry(1,1,4,1,false,pi/4);
 // Group densely repeated details by neighbourhood, uploading only nearby instances.
 const sectors=[],cityChunks=[];
@@ -288,17 +296,25 @@ m.customProgramCacheKey=()=>'sheet'+(kind===1);if(kind===1)moods.push(k=>{m.emis
 if(s.seen.has(image))return [s.m,s.seen.get(image)];
 let x=s.n%cols*W,y=Math.floor(s.n/cols)*H;s.n++;s.c.drawImage(image,x,y,W,H);let cell=[(x+1.5)/4096,1-(y+H-1.5)/4096,(W-3)/4096,(H-3)/4096];s.seen.set(image,cell);return [s.m,cell]}
 const smallParts=[];
+// The most instances refreshInstances can ever show at once: sampled on a 56 m grid, with 40 m to spare.
+function mostInView(blocks,range){let xs=blocks.map(b=>b[0]),zs=blocks.map(b=>b[1]),most=1;
+for(let x=min(...xs);x<=max(...xs);x+=56)for(let z=min(...zs);z<=max(...zs);z+=56){let n=0;for(let [X,Z,data] of blocks)if(hypot(x-X,z-Z)<range+40)n+=data.length/16;most=max(most,n)}
+return most}
 function bake(){let groups=new Map(),plain=new T.MeshStandardMaterial({roughness:.86}),own=new Map([...mats].map(([c,m])=>[m,c])),blank=new T.MeshStandardMaterial().onBeforeCompile;
 for(let [g,m,arr] of batches.values()){let extra=null,to=m,img=m.map?.image;
 if(own.has(m)&&!m.map&&!m.transparent&&m.roughness===.86&&m.metalness===0&&m.onBeforeCompile===blank&&m.color.getHex()===own.get(m)&&!m.emissive.getHex()){to=plain;extra=m.color.toArray()}
 else if(m.userData.board){let [q,cell]=sheetCell(1,img);to=q;extra=cell}
 else if(m.isMeshBasicMaterial&&!m.transparent&&(img?.width===512&&img.height===96||img?.width===768&&img.height===128)&&m.color.getHex()===0xffffff&&m.map.repeat.x===1){let [q,cell]=sheetCell(img.width===768?2:0,img);to=q;extra=cell}
-let k=g.uuid+to.uuid;if(!groups.has(k))groups.set(k,{g,m:to,list:[],size:extra?extra.length:0});let q=groups.get(k);for(let v of arr)q.list.push([v,extra])}
-for(let {g,m,list,size} of groups.values()){let geo=size===4?g.clone():g;if(size===4)geo.userData=g.userData;let o=new T.InstancedMesh(geo,m,list.length),extra=null;
-if(size===3)extra=o.instanceColor=new T.InstancedBufferAttribute(new Float32Array(list.length*3),3);if(size===4)geo.setAttribute('cell',extra=new T.InstancedBufferAttribute(new Float32Array(list.length*4),4));
-if(list.length<110||m.userData.far){list.forEach(([v,e],i)=>{o.setMatrixAt(i,v);if(e)extra.array.set(e,i*size)});if(!m.userData.far){o.computeBoundingSphere();smallParts.push(o)}}
-else{let blocks=new Map();for(let [v,x] of list){let e=v.elements,X=Math.round(e[12]/56)*56,Z=Math.round(e[14]/56)*56,k=X*10000+Z;if(!blocks.has(k))blocks.set(k,[X,Z,[],[]]);let b=blocks.get(k);b[2].push(...e);if(x)b[3].push(...x)}
-o.frustumCulled=false;sectors.push([o,Array.from(blocks.values(),([X,Z,data,more])=>[X,Z,new Float32Array(data),size?new Float32Array(more):null]),g.userData.range||342,extra,size])}
+let k=g.uuid+to.uuid;if(!groups.has(k))groups.set(k,{g,m:to,parts:[],count:0,size:extra?extra.length:0});let q=groups.get(k);q.parts.push([arr,extra]);q.count+=arr.n/16}
+for(let {g,m,parts,count,size} of groups.values()){let geo=size===4?g.clone():g;if(size===4)geo.userData=g.userData;
+let range=g.userData.range||342,blocks=null,room=count;
+if(count>=110&&!m.userData.far){blocks=new Map();for(let [arr,x] of parts)for(let j=0;j<arr.n;j+=16){let e=arr.a.subarray(j,j+16),X=Math.round(e[12]/56)*56,Z=Math.round(e[14]/56)*56,k=X*10000+Z;if(!blocks.has(k))blocks.set(k,[X,Z,new Floats(),new Floats()]);let b=blocks.get(k);b[2].push(...e);if(x)b[3].push(...x)}
+blocks=Array.from(blocks.values(),([X,Z,data,more])=>[X,Z,data.all.slice(),size?more.all.slice():null]);room=mostInView(blocks,range)}
+let o=new T.InstancedMesh(geo,m,room),extra=null;
+if(size===3)extra=o.instanceColor=new T.InstancedBufferAttribute(new Float32Array(room*3),3);if(size===4)geo.setAttribute('cell',extra=new T.InstancedBufferAttribute(new Float32Array(room*4),4));
+if(!blocks){let i=0;for(let [arr,e] of parts)for(let j=0;j<arr.n;j+=16,i++){o.instanceMatrix.array.set(arr.a.subarray(j,j+16),i*16);if(e)extra.array.set(e,i*size)}if(!m.userData.far){o.computeBoundingSphere();smallParts.push(o)}}
+else{o.count=0;o.frustumCulled=false;sectors.push([o,blocks,range,extra,size])}
+for(let part of parts)part[0]=null;
 o.receiveShadow=!m.transparent&&!m.userData.far;o.castShadow=o.receiveShadow&&!g.userData.flat;scene.add(o)}batches.clear()}
 function paint(w,h,draw,repeat=1,lit=true){let a=canvas(w,h);draw(a.getContext('2d'));let map=new T.CanvasTexture(a);map.colorSpace=T.SRGBColorSpace;map.wrapS=map.wrapT=T.RepeatWrapping;map.repeat.set(repeat,repeat);map.anisotropy=8;return lit?new T.MeshStandardMaterial({roughness:.86,map}):new T.MeshBasicMaterial({map})}
 function sign(s,bg,fg){return paint(512,96,c=>{c.fillStyle=bg;c.fillRect(0,0,512,96);c.fillStyle=fg;c.font='bold 64px Arial';c.textAlign='center';c.fillText(s,256,71,478)},1,false)}
@@ -665,13 +681,13 @@ emboss(roofTile,3.2);emboss(roofGravel,1.4);emboss(roofMeadow,3);for(let m of [r
 const solarGlass=paint(256,420,c=>{c.fillStyle='#b9c2cc';c.fillRect(0,0,256,420);c.fillStyle='#0c1526';c.fillRect(5,5,246,410);for(let x=0;x<6;x++)for(let y=0;y<10;y++){c.fillStyle=(x+y)%2?'#12203a':'#101c33';c.fillRect(8+x*40.6,8+y*40.6,38,38);c.fillStyle='#8fa3bb50';c.fillRect(8+x*40.6+12,8+y*40.6,1,38);c.fillRect(8+x*40.6+25,8+y*40.6,1,38)}});solarGlass.roughness=.12;solarGlass.metalness=.25;solarGlass.envMapIntensity=1.6;
 function roofTriangle(m,v){
 let X=Math.round(v[0][0]/285)*285,Z=Math.round(v[0][2]/285)*285,k=m.uuid+X+','+Z;
-if(!roofs.has(k))roofs.set(k,{m,X,Z,pos:[],uv:[],col:[]});let b=roofs.get(k);
+if(!roofs.has(k))roofs.set(k,{m,X,Z,pos:new Floats(),uv:new Floats(),col:new Floats()});let b=roofs.get(k);
 for(let [x,y,z,u,w] of v){b.pos.push(x,y+(floorY??ground(x,z)),z);b.uv.push(u,w);if(roofInk)b.col.push(...roofInk);else b.col.push(1,1,1)}}
 const twoSided=new Map();
 function roofFinish(){for(let b of roofs.values()){let {m}=b;
-let g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(b.pos,3));g.setAttribute('uv',new T.Float32BufferAttribute(b.uv,2));g.setAttribute('color',new T.Float32BufferAttribute(b.col,3));g.computeVertexNormals();
+let g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(b.pos.all.slice(),3));g.setAttribute('uv',new T.BufferAttribute(b.uv.all.slice(),2));g.setAttribute('color',new T.BufferAttribute(b.col.all.slice(),3));b.pos=b.uv=b.col=null;g.computeVertexNormals();
 if(!twoSided.has(m)){let t=m.clone();t.side=T.DoubleSide;t.vertexColors=true;if(m.userData.grime)weather(t,m.userData.grime);twoSided.set(m,t)}
-let mesh=new T.Mesh(g,twoSided.get(m));mesh.castShadow=mesh.receiveShadow=true;cityChunks.push([b.X,b.Z,mesh]);scene.add(mesh)}}
+let mesh=new T.Mesh(g,twoSided.get(m));mesh.castShadow=mesh.receiveShadow=true;cityChunks.push([b.X,b.Z,mesh]);scene.add(mesh)}roofs.clear()}
 const asphalt=road.clone();asphalt.map=road.map.clone();asphalt.map.repeat.set(1,1);
 const meadow=paint(256,256,c=>{
 c.fillStyle='#6b7039';c.fillRect(0,0,256,256);
@@ -3912,7 +3928,7 @@ sync(ride);yaw=ride.a;pitch=.21;specialIntro(0)}
 function beginGame(special){if(active)return;camera.fov=60;camera.updateProjectionMatrix();active=true;running.on=true;if(night)applyMood(0);if(book.model!==first.type||book.paint){ride=first;swapCar(book.model,paints[book.paint][1]);ride=null;sync(first)}$('cover').hidden=true;$('credit').hidden=true;$('tips').hidden=true;toast(book.story?'J · Autotelefon · H · alle Tasten':'H · alle Tasten');$('hud').hidden=false;audio();last=performance.now();requestAnimationFrame(frame);$('world').click();refreshQuarters();crownAngel();if(special){startSunday();return}
 if(book.resume?.auto)storyCall();else if(!book.story&&!book.resume){let seen=false;try{seen=localStorage.getItem('alb.intro');localStorage.setItem('alb.intro','1')}catch{}if(seen)storyCall();else introScene()}else toast(book.resume?'Y · Kontrollpunkt laden　 J · Telefon':'J · Weiter mit Karle　 H · Hilfe')};
 if(Number.isInteger(book.graphics)&&book.graphics>=0&&book.graphics<=2){manual=true;setQuality(book.graphics);cover()}else if(touch){setQuality(1);cover()}
-$('sunday').disabled=$('play').disabled=false;$('play').textContent=book.resume?.auto?'WEITERSPIELEN':'SPIELEN';
+sessionStorage.removeItem('alb.loading');$('sunday').disabled=$('play').disabled=false;$('play').textContent=book.resume?.auto?'WEITERSPIELEN':'SPIELEN';
 onresize=()=>{size();if(!active)cover();else if(expanded){view(0);hud()}};
 </script>
 </html>
