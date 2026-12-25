@@ -171,7 +171,7 @@ body.touch #tripStart{margin-top:8px;padding:.6em .9em}
 <text x="31" y="290" textLength="493" lengthAdjust="spacingAndGlyphs" font-size="178" fill="url(#rose)" stroke="url(#rose)">VICE</text></g>
 <text fill="#fff6de" x="0" y="342" font-size="23" letter-spacing="5" textLength="462" lengthAdjust="spacingAndGlyphs">SONNE · NEON · SPÄTZLE</text>
 </svg>
-<button id="play" disabled>STADT WIRD GEBAUT …</button><button disabled id="sunday">▶　SONNTAGSRUHE MIT OMA</button> <button id="tripStart" disabled>TÜBINGEN &amp; ALB</button><button id="share">↗ SPIEL TEILEN</button><div id="edition">V 1.11　 /　 REUTLINGEN 1986</div></div><div id="scenery" role="group" aria-label="Grafikstil">
+<button id="play" disabled>STADT WIRD GEBAUT …</button><button disabled id="sunday">▶　SONNTAGSRUHE MIT OMA</button> <button id="tripStart" disabled>TÜBINGEN &amp; ALB</button><button id="share">↗ SPIEL TEILEN</button><div id="edition">V 1.12　 /　 REUTLINGEN 1986</div></div><div id="scenery" role="group" aria-label="Grafikstil">
 <button disabled id="miamiStyle" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 22"><path d="M7 20Q13 12 11 6M2 9Q5 3 11 6Q6 1 4 3M11 6Q14 0 19 3M11 6Q19 3 22 10M11 6Q17 7 16 13M11 6Q6 7 5 13M2 20H21"/></svg>Miami</button>
 <button disabled id="albStyle" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 22"><path d="M1 18L6 15L10 8L15 8L20 16L23 18ZM11 8V3H15V8M11 4H15M3 11V6M1 9L3 5L5 9"/></svg>Alb</button></div><nav id="views" aria-label="Ansicht wechseln"><button id="prev" aria-label="Vorige Ansicht">‹</button><span id="viewname">Wilhelmstraße</span><button id="next" aria-label="Nächste Ansicht">›</button></nav></section>
 <section hidden id="hud"><canvas id="tbMini" width="260" height="260" aria-label="Stadtplan öffnen"></canvas><canvas id="glass" hidden width="1280" height="720"></canvas><div id="coach" hidden></div><div id="fm" hidden></div><div id="dial" hidden></div><canvas id="map" width="400" height="400"></canvas><div id="place"></div><div id="stars"></div><div id="speed"></div><div id="goal"></div><div id="msg"></div><div id="prompt"></div><div id="tips"><b>J</b> Autotelefon · <b>Y</b> Kontrollpunkt<br><b>I</b> Cockpit · <b>U</b> Automatik / Manuell<br><b>, / .</b> Gänge<br><b>W + Leertaste</b> Burnout im Stand<br><b>WASD / Pfeile</b> Bewegen & fahren<br><b>Shift</b> Turbo · zu Fuß Sprint<br><b>Leertaste</b> Handbremse, driften<br><b>E / F</b> Ein- & aussteigen, Garage<br><b>Maus</b> Umsehen · <b>Esc</b> Maus lösen<br><b>O</b> Radio · <b>B</b> Hupen · <b>C</b> Tanzen · <b>P</b> Regen · <b>V</b> Brezel werfen · <b>N</b> Ton<br><b>T</b> Abendrot / Neonnacht · <b>X</b> Kamera<br><b>L</b> Heim: Villa Karle<br><b>M</b> Brezel-Express · <b>K</b> Zum Zug<br><b>Q</b> Auftrag abbrechen · <b>R</b> Startpunkt<br><b>Tab</b> Stadtplan · <b>G</b> Grafik · <b>⇧G</b> Stil · <b>H</b> Hilfe</div><button id="help">?</button><div id="cash"></div><div id="rank"></div><div id="tasks" hidden></div><div id="rankup" hidden></div><div id="talk" hidden></div><div id="place2"></div><div id="credits" hidden><div><h1>REUTLINGEN VICE</h1><p>Karle <i>als er selbst</i></p><p>Erwin „Don“ Maultasche <i>in Beige</i></p><p>Oma <i>Stromversorgung</i></p><p>Benni <i>Teig und Tempo</i></p><p>Frau Häberle <i>Reinigung</i></p><p>Der Fremde im weißen Anzug <i>du</i></p><p>Schafe <i>Mäh</i></p><p>Kein Flamingo kam zu Schaden.</p><p>Gartenzwerge schon.</p><h2>Ade, und fahr rechts!</h2></div></div><div id="turbo" hidden></div><div id="chain"></div><div id="arrest" hidden>VERHAFTUNG</div><div id="flash"></div><div id="routeUI" hidden><div id="routePlace"></div><div id="routeGoal"></div><div id="routeInfo"></div><i><span id="routeBar"></span></i></div><div id="panel" hidden></div><div id="touch"><div id="stick" aria-label="Lenken und gehen"><i></i></div><button id="tGas" data-key="KeyW">GAS</button><button id="tBrake" data-key="KeyS">BREMSE<br>RÜCK</button><button id="tDrift" data-key="Space">DRIFT</button><button id="tTurbo" data-key="ShiftLeft">TURBO</button><button id="tUse" aria-label="Ein- und aussteigen, Garage">EIN<br>AUS</button><button id="tHorn" data-press="KeyB">HUPE</button><div id="tBar"><button data-press="KeyJ" aria-label="Autotelefon">📱</button><button data-press="Tab" aria-label="Stadtplan">🗺</button><button id="tMore" aria-label="Menü">☰</button></div><button id="tSkip" data-press="Space">Weiter ▸▸</button><button id="tShot" data-press="Enter">FOTO</button><button id="tLook">LOOK</button><button id="tFocus" data-press="KeyV">FOKUS</button><button id="tBack" data-press="KeyX">✕</button></div></section>
@@ -3138,7 +3138,7 @@ if(!ride){
  return}
 player.vx=player.vz=player.bank=0;
 let c=ride,brake=down('Space')||pad?.brake,speed=abs(c.v),[gas,most,grip,loose,nimble]=nature[c.type]||nature[5],flying=c.lift>0;
-let torque=engineStep(c,dt,f,brake,s);let push=down('ShiftLeft','ShiftRight')||pad?.turbo;boosting=!!push&&f>0&&!brake&&turbo>(boosting?0:.08);
+let before=c.v,torque=engineStep(c,dt,f,brake,s);let push=down('ShiftLeft','ShiftRight')||pad?.turbo;boosting=!!push&&f>0&&!brake&&turbo>(boosting?0:.08);
 if(boosting){turbo=max(0,turbo-dt*(.3-book.tuned*.045));c.v+=dt*(13+book.tuned*3);if(!turbo)boosting=false}
 c.braking=brake||f*c.v<0;
 slip+=((brake?clamp((speed-3)/6,0,1):0)-slip)*(1-Math.exp(-dt*(brake?15:4.7)));
@@ -3146,20 +3146,19 @@ if(speed>.4||f)c.v-=9.81*grade(c.x,c.z,c.a)*dt;
 if(!flying)c.v+=dt*f*(f*c.v<0?24:gas*torque*(1-.2*(c.hurt||0)));
 c.v*=Math.exp(-dt*(brake?(abs(steer)>.15?1.12:2.55):f?.18:1.04));
 {let top=most*(1-.14*(c.hurt||0))+(boosting?8+book.tuned*2:0);if(c.v>top)c.v=max(top,c.v-dt*9);c.v=max(c.v,-10)}
-let turn=steeringStep(c,s,dt,nimble,slip,weatherNow.wet)*(flying?.18:1),a=c.a+turn;
-if(!collision(c,c.x,c.z,a))c.a=a;else turn=0;sway(c,turn,dt,f,brake);
-// Rotate momentum into the new vehicle frame, then recover lateral traction.
-let side=c.slide*cos(turn)-c.v*sin(turn);
-c.v=c.v*cos(turn)+c.slide*sin(turn);
-c.slide=clamp(side*Math.exp(-dt*max(1,grip-loose*slip-(c.type===0||c.type===5?abs(steer)*max(f,0)*min(3,speed*.12):0))*(1-.42*weatherNow.wet)),-14,14);
+// In the air the car keeps turning a little and its momentum stays as it is.
+let turn;if(flying){turn=(c.yawRate||0)*dt*.5;let V=c.v*cos(turn)+c.slide*sin(turn);c.slide=c.slide*cos(turn)-c.v*sin(turn);c.v=V}
+else turn=steeringStep(c,s,dt,nimble,slip*clamp(loose/12.5,.8,1.1),weatherNow.wet,(c.v-before)/dt,c.type===0||c.type===5?1.5:1);
+let a=c.a+turn;
+if(!collision(c,c.x,c.z,a))c.a=a;else turn=c.yawRate=0;sway(c,turn,dt,f,brake);
 camSpeed+=(clamp(abs(c.v)/35,0,1)-camSpeed)*(1-Math.exp(-dt*3.8));
 camBoost+=((f*c.v>0&&!brake?clamp(speed/10,0,1):0)-camBoost)*(1-Math.exp(-dt*4));
 let x=c.x+dt*(sin(c.a)*c.v+cos(c.a)*c.slide),z=c.z+dt*(-cos(c.a)*c.v+sin(c.a)*c.slide);
-if(collision(c,x,z,c.a))impact(c,x,z,dt);else{c.x=x;c.z=z}
+if(collision(c,x,z,c.a)){impact(c,x,z,dt);c.yawRate*=.7}else{c.x=x;c.z=z}
 leap(c,dt);driveStyle(c,dt);
 if(speed>13&&!job?.calm&&(plaza(c)||roadAt(c.x,c.z,mainRoad)[1]<6)){crimeHeat+=dt;if(crimeHeat>1.2){crimeHeat=-2;offend('zone')}}else crimeHeat=max(0,crimeHeat-dt);
 if(free<time){
-let heading=c.a+clamp(atan2(c.slide,max(6,abs(c.v))),-.58,.58)*.44+steer*camSpeed*.075;
+let heading=c.a+clamp(atan2(c.slide,max(6,abs(c.v))),-.58,.58)*.5+clamp(c.yawRate||0,-1,1)*.07;
 yaw+=angle(heading-yaw)*(1-Math.exp(-dt*(5.6-1.6*camSpeed-1.15*slip)))}
 sync(c);springWheels(c)}
 const nodes=[];
@@ -3346,23 +3345,37 @@ let u=w*1.5,nx=n[i]+sin(X*11+Z*9)*u,ny=n[i+1]+sin(Y*13+X*7)*u,nz=n[i+2]+cos(Z*10
 if(hit){g.attributes.position.needsUpdate=true;g.attributes.normal.needsUpdate=true}}}
 let smokeAt=0;
 // The body leans into bends, dips under the brakes and settles after a jump.
-// Rate-limited rack, low-speed bicycle model, high-speed lateral tyre limit.
-// Positive angle turns right. All speed inputs are in m/s.
-function steeringStep(c,input,dt,nimble=1,slide=0,wet=0){
- let speed=abs(c.v),v2=speed*speed,L=c.type===4?3.15:2.55;
- let grip=(10.4-3.5*wet)*nimble,lock=.59*nimble;
- let limit=Math.atan(L*grip/max(1,v2));
- let maxAngle=min(lock,limit*1.48);
- let target=input*(.67+.33*input*input)*maxAngle;
- let rack=c.steerAngle||0,returning=rack*target<=0||abs(target)<abs(rack);
- let rate=returning?3.6+min(speed/10,2):2.35;
- let delta=(target-rack)*(1-Math.exp(-dt*(returning?15:8.7)));
- rack+=clamp(delta,-rate*dt,rate*dt);
- c.steerAngle=abs(rack)<.00001?0:rack;steer=clamp(c.steerAngle/lock,-1,1);
- let curve=Math.tan(c.steerAngle)/L;
- // Smooth saturation under lateral load. Handbrake allows rear rotation.
- let load=v2*curve/grip;
- return dt*c.v*curve/Math.pow(1+load**4,.25)*(1+.52*slide)
+// A single-track car: steering turns the front wheels, the tyres need a slip angle to build up force, and the body has
+// to be set turning before it turns. Above a brisk walk this is integrated; below, the wheels simply roll.
+// Positive angles turn right, all speeds in m/s. c.slide is the sideways speed, c.yawRate the turning rate.
+// hand: handbrake 0..1, push: acceleration before steering, loose: how easily the tail steps out, feed: extra wheel angle.
+const tyre=slip=>sin(1.38*Math.atan(15*slip));
+function steeringStep(c,input,dt,nimble=1,hand=0,wet=0,push=0,loose=1,feed=0){
+ let v=c.v,u=c.slide||0,w=c.yawRate||0,speed=abs(v),way=v<0?-1:1,L=c.type===4?3.15:2.55,half=L/2;
+ let grip=(11.3-3.8*wet)*nimble,lock=.6*nimble,fast=min(speed/35,1),rolling=clamp((speed-2.5)/4,0,1);
+ // Full input asks for the tightest line the front tyres can still hold, and a little more.
+ let most=min(lock,Math.atan(L*grip/max(1,v*v))+(.055-.034*fast)*rolling);
+ let want=input*(.62+.38*input*input)*most+feed;
+ // Caster: when the tail steps out, the front wheels swing towards the direction of travel.
+ let tail=atan2(u-half*w,max(speed,4)),out=max(0,abs(tail)-.07)*Math.sign(tail);
+ if(v>0)want+=clamp(out*.8,-.42,.42)*rolling;
+ want=clamp(want,-lock,lock);
+ let rack=c.steerAngle||0,easing=rack*want<=0||abs(want)<abs(rack),rate=2.6-1.6*fast;
+ rack+=clamp((want-rack)*(1-Math.exp(-dt/(easing?.045+.05*fast:.07+.14*fast))),-rate*dt,rate*dt);
+ c.steerAngle=abs(rack)<.00001?0:rack;steer=clamp(rack/lock,-1,1);
+ // Weight moves forward under braking and back under power; drive and handbrake use up grip at the rear.
+ let shift=clamp(push*way*.009,-.1,.05),front=grip*(.48-shift)*(push*way<-8?.88:1),rear=grip*(.5+shift)*(1-.78*hand)*(1-.2*loose*clamp(push*way/15,0,1));
+ let h=dt/2,cs=cos(rack),sn=sin(rack),bite=min(1,speed);
+ for(let i=0;i<2;i++){
+  let x=max(abs(v),4.5),sr=atan2(u-half*w,x),F=-bite*front*tyre(atan2(u+half*w,x)-rack*way),B=-bite*rear*tyre(sr);
+  w+=h*(half*(F*cs-B)/1.2-w*(.6+1.5*fast*fast)*rolling);u+=h*(F*cs+B);v-=h*F*sn*rolling;
+  if(abs(sr)>.32)w*=Math.exp(-h*(hand>.3?.8:2.6));
+  // Momentum keeps its direction while the body turns underneath it.
+  let turn=w*h,k=cos(turn),q=sin(turn),V=v*k+u*q;u=u*k-v*q;v=V;
+  if(rolling<1){let roll=clamp(v*sn/cs/L,-2.4,2.4);w=roll+(w-roll)*rolling;u=half*w+(u-half*w)*rolling}
+ }
+ c.v=v;c.slide=clamp(u,-16,16);c.yawRate=clamp(w,-3,3);
+ return dt*c.yawRate
 }
 function wheelAngles(c){
  let k=Math.tan(c.steerAngle||0)/(c.type===4?3.15:2.55);
@@ -5080,14 +5093,14 @@ function tbTick(t,dt,f,input,boost,brake){
   if(clear(x+dx,z))p.x+=dx;if(clear(p.x,z+dz))p.z+=dz
  }else{
   c.braking=brake||f*c.v<0;
-  c.gear=clamp(1+Math.floor(abs(c.v)/9),1,5);
+  c.gear=clamp(1+Math.floor(abs(c.v)/9),1,5);let before=c.v;
   let power=f>0&&!!boost&&!brake;rush+=(+power-rush)*(1-Math.exp(-dt*4));
   if(abs(c.v)>.4||f)c.v-=dt*9.81*Math.sin(Math.atan(tbSlope(c.x,c.z,c.a)));
   c.v+=dt*(f*(f*c.v<0?15:7.8+6*rush)-c.v*(f?.19:.4));
   if(brake)c.v=Math.sign(c.v)*max(0,abs(c.v)-dt*19);
   c.v=clamp(c.v,-8,32+10*rush);
-  let turn=steeringStep(c,input,dt,1,brake?.48:0,0),a=c.a+turn;
-  let u=x+sin(a)*c.v*dt,v=z-cos(a)*c.v*dt,other=t.traffic.find(q=>q.edge&&!(q.pass>time)&&abs(q.x-u)<5.2&&abs(q.z-v)<5.2&&overlaps(c,u,v,a,q));
+  let turn=steeringStep(c,input,dt,1,brake?.45:0,0,(c.v-before)/dt),a=c.a+turn;
+  let u=x+(sin(a)*c.v+cos(a)*c.slide)*dt,v=z+(sin(a)*c.slide-cos(a)*c.v)*dt,other=t.traffic.find(q=>q.edge&&!(q.pass>time)&&abs(q.x-u)<5.2&&abs(q.z-v)<5.2&&overlaps(c,u,v,a,q));
   if(other){
    let hard=abs(c.v-other.v*cos(angle(other.a-c.a)));
    if(time>(other.hitAt||0)){other.hitAt=time+.9;if(other.prey){if(hard>2.5)taleRam(t,other,hard)}else{other.stop=2.2;other.v=0;if(hard>3){taleHurt(hard);tbNote(t,pick(['„Ha no! Mei Kotflügel!“','„Typisch RT!“','„Rechts vor links, Herr Kollege!“']))}}
@@ -5096,16 +5109,17 @@ function tbTick(t,dt,f,input,boost,brake){
    if(!other.prey){let push=dt*(1.5+abs(c.v)*.8),k=Math.sign(c.v||1),nx=(other.px||0)+sin(a)*k*push+(other.x-u)*dt*.8,nz=(other.pz||0)-cos(a)*k*push+(other.z-v)*dt*.8;if(hypot(nx,nz)<5&&!tbBlocked(t.db,other.x+nx-(other.px||0),other.z+nz-(other.pz||0),other.a)){other.px=nx;other.pz=nz}}
    // Slide apart instead of locking bumpers.
    let ox=u-other.x,oz=v-other.z,l=hypot(ox,oz)||1,sx=x+ox/l*dt*3,sz=z+oz/l*dt*3;if(!tbBlocked(t.db,sx,sz,c.a)){p.x=sx;p.z=sz}
-   c.v*=other.prey?.9:hard>3?.45:1-dt*3;turn=0
+   c.v*=other.prey?.9:hard>3?.45:1-dt*3;turn=c.yawRate=c.slide=0
   }else if(!tbBlocked(t.db,u,v,a)&&!(v<17&&v>-63&&abs(u-115.1+(v+23)*.039)>4.12&&abs(u-115.1+(v+23)*.039)<6.25)){p.x=u;p.z=v;c.a=a}
   else{
    // Scrape along a wall when the angle is flat, bounce off when it is not.
+   c.slide*=.6;c.yawRate*=.6;
    let hit=abs(c.v),free_=[.14,-.14,.32,-.32,.55,-.55].find(k=>!tbBlocked(t.db,x+sin(a+k)*c.v*dt,z-cos(a+k)*c.v*dt,c.a+k*.12));
    if(free_!==undefined&&hit>1){p.x=x+sin(a+free_)*c.v*dt;p.z=z-cos(a+free_)*c.v*dt;c.a+=free_*.12;c.v*=1-dt*(2+abs(free_)*7)}
-   else{if(hit>5){taleHurt(hit);tone('sawtooth',65,.34,.22);crunch(hit)}c.v*=-.13;turn=0}
+   else{if(hit>5){taleHurt(hit);tone('sawtooth',65,.34,.22);crunch(hit)}c.v*=-.13;turn=c.yawRate=c.slide=0}
   }
   sway(c,turn,dt,f,brake);for(let w of c.rims)w.rotation.x-=c.v*dt/.362;
-  if(free<time)yaw+=angle(c.a-yaw)*(1-Math.exp(-dt*6))
+  if(free<time)yaw+=angle(c.a+clamp(atan2(c.slide,max(6,abs(c.v))),-.5,.5)*.45-yaw)*(1-Math.exp(-dt*5.2))
  }
  if(hypot(p.x-t.safeX,p.z-t.safeZ)>3||t.safeX===undefined){
   if(!tbIn(t.db.border,p.x,p.z)){p.x=x;p.z=z;if(t.foot)tbNote(t,'Stadtgrenze · bitte wenden');else if(x>900)leaveTue(true);else{c.v=0;tbNote(t,'Stadtgrenze · bitte wenden')}}
@@ -5400,7 +5414,7 @@ function tourPause(){
  ['Weiterfahren','Gas geben und auf der rechten Spur bleiben',()=>{}],
  ...(tale?[['Auftrag: '+tale.name,taleText()+' · hier abbrechen',()=>taleEnd()]]:[]),
  ['Regionalkarte','Wo bin ich?',regionMap],
- ...(r.mode<2?[[9,'Nach Tübingen'],[4,'Nach Reutlingen'],[0,'Auf die Alb, zum Schloss']].filter(([g])=>abs(roadStops[g][0]-r.s)>140).map(([g,name])=>[name+(g===r.goal?' ✓':''),g===r.goal?'Aktuelles Ziel':'Ziel ändern'+(Math.sign(roadStops[g][0]-r.s)!==r.dir?' und wenden':''),()=>{let dir=Math.sign(roadStops[g][0]-r.s);if(dir!==r.dir){r.dir=dir;r.offset=roadLane(r.s);r.v=r.vx=0;r.flow=null}r.goal=g;r.start=r.s;r.note='';fresh=true}]):[]),
+ ...(r.mode<2?[[9,'Nach Tübingen'],[4,'Nach Reutlingen'],[0,'Auf die Alb, zum Schloss']].filter(([g])=>abs(roadStops[g][0]-r.s)>140).map(([g,name])=>[name+(g===r.goal?' ✓':''),g===r.goal?'Aktuelles Ziel':'Ziel ändern'+(Math.sign(roadStops[g][0]-r.s)!==r.dir?' und wenden':''),()=>{let dir=Math.sign(roadStops[g][0]-r.s);if(dir!==r.dir){r.dir=dir;r.offset=roadLane(r.s);r.v=r.vx=0;r.psi=0,r.flow=null}r.goal=g;r.start=r.s;r.note='';fresh=true}]):[]),
  ['Perspektive',r.hood?'Verfolgerkamera':'Motorhaube',()=>{r.hood=!r.hood;fresh=true}],
  ['Grafikstil',albStyle.value?'Miami':'Alb',()=>setScenery(1-albStyle.value)],
  ['Zurück nach Reutlingen','Strecke verlassen',()=>exitTour()]])
@@ -5787,7 +5801,7 @@ function roadFlow(r,dt){
   let len=(t.len+4.4)/2,over=1.9+(t.lorry?.25:0)-abs(t.u-r.offset);
   if(abs(g)>=len||over<=0||t.side||abs(t.s)>2700)continue;
   if(t.way<0){tourHit(r,28);continue}
-  if(over<.75){r.offset+=Math.sign(r.offset-t.u)*over;r.vx*=-.3;tourHit(r,7,'Seitenspiegel! Abstand beim Überholen.',.86)}
+  if(over<.75){r.offset+=Math.sign(r.offset-t.u)*over;r.vx*=-.3;r.psi*=-.3;ride.slide=ride.yawRate=0;tourHit(r,7,'Seitenspiegel! Abstand beim Überholen.',.86)}
   else if(g>0){let push=r.v-t.v;if(push>5)tourHit(r,min(16,push),'Aufgefahren! Links ist frei.',1);r.v=min(r.v,t.v*.86);r.s-=d*(len-g)*min(1,dt*9)}
   else t.v=min(t.v,max(0,r.v*.8))
  }
@@ -5800,7 +5814,6 @@ function tourHit(r,loss,text,keep=.54){
 function tourTick(r,dt,f,input,boost,brake){
  let c=ride,old=r.v,p=roadPose(r.s),d=r.dir;
  r.elapsed+=dt;r.cool-=dt;
- r.turn+=(input*(.67+.33*input*input)-r.turn)*(1-Math.exp(-dt*(input?8:13)));steeringStep(c,input,dt);
  let power=boost&&f>0&&!brake;
  rush+=((power?1:0)-rush)*(1-Math.exp(-dt*4));
  let e=express(r.s),top=(power?51:36)+(power?11:9)*e,gas=9.6+6*rush+2.5*e;
@@ -5808,19 +5821,23 @@ function tourTick(r,dt,f,input,boost,brake){
  if(brake)r.v=Math.sign(r.v)*max(0,abs(r.v)-dt*29);
  r.v=clamp(r.v,-8,max(top,old-dt*9));
  let speed=abs(r.v),ds=r.v*dt*d*cos(p.a),q=roadPose(r.s+ds);
- // Lane-relative steering, with a light return spring and limited cornering grip.
- let bend=angle(roadPose(r.s+5).a-roadPose(r.s-5).a)*.1*d;
- let target=r.turn*(3.3+speed*.14)*Math.sign(r.v)-clamp(bend*speed*speed*.105,-5,5);
- r.vx+=clamp((target-r.vx)*(1-Math.exp(-dt*(brake?3.5:6.7))),-dt*11,dt*11);
- r.offset+=r.vx*dt*min(1,speed/3);
+ // The car steers like everywhere else; r.psi is its heading relative to the road. Bends pull it outwards, the banked
+ // road takes the worst of a hairpin, and the wheel follows most of the bend. Let go and it lines up with the lane again.
+ let bend=angle(roadPose(r.s+5).a-roadPose(r.s-5).a)*.1*d,L=2.55,pull=6.2*Math.tanh(bend*speed*speed/6.2)/max(4,speed*speed);
+ r.psi=r.psi||0;c.v=r.v;
+ let line=L*(.86*pull-2.3*r.psi*Math.sign(r.v)*(1-.4*abs(input))/max(speed,5));
+ steeringStep(c,input,dt,1,brake?.2:0,0,(r.v-old)/dt,1,line);
+ r.v=clamp(c.v,-8,max(top,old));
+ r.psi=clamp(r.psi+(c.yawRate-pull*r.v)*dt,-.6,.6);
+ r.vx=r.v*sin(r.psi)+c.slide*cos(r.psi);r.offset+=r.vx*dt;
  // The lane carries the car along where the road widens. Rails bound the carriageway, slip roads leave a gap without harm.
  let next=clamp(r.s+ds,-2900,2900);r.offset+=roadLane(next)-roadLane(r.s);
  let low=-3.91+6.36*e,high=3.91+7.29*e;
- if(r.offset<low-.01||r.offset>high+.01){let right=r.offset>high;r.offset=clamp(r.offset,low,high);r.vx*=-.42;if(speed>8&&(!e||e===1&&!(right&&rampAt(r.s))))tourHit(r,9,e?'Leitplanke! Zurück auf die Spur.':'')}
+ if(r.offset<low-.01||r.offset>high+.01){let right=r.offset>high;r.offset=clamp(r.offset,low,high);r.vx*=-.42;r.psi=-.25*r.psi-(right?.012:-.012);c.slide=c.yawRate=0;if(speed>8&&(!e||e===1&&!(right&&rampAt(r.s))))tourHit(r,9,e?'Leitplanke! Zurück auf die Spur.':'')}
  r.s=next;
  if(abs(r.s)>=2900)r.v=0;
  c.v=r.v;c.braking=brake||f*old<0;c.gear=clamp(1+Math.floor(speed/10),1,5);
- sway(c,angle(q.a-p.a)+r.turn*.32*dt,dt,f,brake);
+ sway(c,c.yawRate*dt,dt,f,brake);
  for(let w of c.rims)w.rotation.x-=r.v*dt/.362;
  roadFlow(r,dt);
  let spec=tours[r.mode],left=(roadStops[r.goal][0]-r.s)*d;
@@ -5837,7 +5854,7 @@ if(spec[5]&&r.elapsed>spec[5]){r.failed=r.done=true;return}
   if(++r.leg===spec[3].length){r.done=true;return}
   let was=r.goal;r.goal=spec[3][r.leg];r.start=r.s;
   let dir=Math.sign(roadStops[r.goal][0]-r.s);
-  if(dir!==d){r.dir=dir;r.offset=roadLane(r.s);r.vx=0;r.flow=null;fresh=true}
+  if(dir!==d){r.dir=dir;r.offset=roadLane(r.s);r.vx=0;r.psi=0,r.flow=null;fresh=true}
   tourMessage(r,roadStops[was][1]+' ✓ · Weiter nach '+roadStops[r.goal][1])
  }
 }
@@ -5853,7 +5870,7 @@ function tourHUD(r){
 function tourView(r,dt){
  let p=roadPose(r.s),d=r.dir,c=ride;
  let prev=roadPose(r.s-3),next=roadPose(r.s+3);
- let a=atan2(next.x-prev.x,6)+(d<0?pi:0)+clamp(r.vx/max(8,abs(r.v)),-.34,.34);
+ let a=atan2(next.x-prev.x,6)+(d<0?pi:0)+(r.psi||0);
  let x=p.x+r.offset*d,z=p.z,y=p.y;
  c.x=x;c.z=z;c.a=a;
  c.o.position.set(x,y+.045,z);c.o.rotation.set(atan2((next.y-prev.y)*d,hypot(6,next.x-prev.x))+c.dip,-a,c.roll_,'YXZ');
@@ -5886,7 +5903,7 @@ function tourView(r,dt){
   back.y=p.y
  }
  camera.position.set(camX,back.y+height-.28*c.dip,camZ);
- camera.lookAt(ahead.x+d*r.offset,ahead.y+aimY,ahead.z);
+ camera.lookAt(ahead.x+d*(r.offset+sin(r.psi||0)*(r.hood?21:3)),ahead.y+aimY,ahead.z);
  camera.rotateZ(-.18*c.roll_);camera.fov=(r.hood?72:59)+abs(r.v)*.19+4*rush;camera.updateProjectionMatrix();
  sky.position.copy(camera.position);r.stage.environment=scene.environment;r.stage.environmentIntensity=scene.environmentIntensity;
  r.stage.fog.color.copy(scene.fog.color);r.stage.fog.density=lite?.0046:.0036;
@@ -5913,7 +5930,7 @@ function tourFinish(r){
  ['Weitere Fahrten','Tübingen und Alb-Missionen',next],
  [r.failed?'Noch einmal':'Rückfahrt',r.failed?'Gleicher Auftrag':'Frei in Gegenrichtung fahren',()=>{
  if(r.failed){exitTour();startTour(r.mode);return}
- r.done=false;r.paid=false;r.pan=0;r.mode=r.dir>0?1:0;r.goal=r.dir>0?0:9;r.dir*=-1;r.start=r.s;r.leg=0;r.v=r.vx=r.elapsed=r.until=r.clock=0;r.offset=roadLane(r.s);r.flow=null;fresh=true
+ r.done=false;r.paid=false;r.pan=0;r.mode=r.dir>0?1:0;r.goal=r.dir>0?0:9;r.dir*=-1;r.start=r.s;r.leg=0;r.v=r.vx=r.elapsed=r.until=r.clock=0;r.offset=roadLane(r.s);r.psi=0,r.flow=null;fresh=true
  }]])
 }
 function tourFrame(dt){
