@@ -171,7 +171,7 @@ body.touch #tripStart{margin-top:8px;padding:.6em .9em}
 <text x="31" y="290" textLength="493" lengthAdjust="spacingAndGlyphs" font-size="178" fill="url(#rose)" stroke="url(#rose)">VICE</text></g>
 <text fill="#fff6de" x="0" y="342" font-size="23" letter-spacing="5" textLength="462" lengthAdjust="spacingAndGlyphs">SONNE · NEON · SPÄTZLE</text>
 </svg>
-<button id="play" disabled>STADT WIRD GEBAUT …</button><button disabled id="sunday">▶　SONNTAGSRUHE MIT OMA</button> <button id="tripStart" disabled>TÜBINGEN &amp; ALB</button><button id="share">↗ SPIEL TEILEN</button><div id="edition">V 1.10　 /　 REUTLINGEN 1986</div></div><div id="scenery" role="group" aria-label="Grafikstil">
+<button id="play" disabled>STADT WIRD GEBAUT …</button><button disabled id="sunday">▶　SONNTAGSRUHE MIT OMA</button> <button id="tripStart" disabled>TÜBINGEN &amp; ALB</button><button id="share">↗ SPIEL TEILEN</button><div id="edition">V 1.11　 /　 REUTLINGEN 1986</div></div><div id="scenery" role="group" aria-label="Grafikstil">
 <button disabled id="miamiStyle" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 22"><path d="M7 20Q13 12 11 6M2 9Q5 3 11 6Q6 1 4 3M11 6Q14 0 19 3M11 6Q19 3 22 10M11 6Q17 7 16 13M11 6Q6 7 5 13M2 20H21"/></svg>Miami</button>
 <button disabled id="albStyle" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 22"><path d="M1 18L6 15L10 8L15 8L20 16L23 18ZM11 8V3H15V8M11 4H15M3 11V6M1 9L3 5L5 9"/></svg>Alb</button></div><nav id="views" aria-label="Ansicht wechseln"><button id="prev" aria-label="Vorige Ansicht">‹</button><span id="viewname">Wilhelmstraße</span><button id="next" aria-label="Nächste Ansicht">›</button></nav></section>
 <section hidden id="hud"><canvas id="tbMini" width="260" height="260" aria-label="Stadtplan öffnen"></canvas><canvas id="glass" hidden width="1280" height="720"></canvas><div id="coach" hidden></div><div id="fm" hidden></div><div id="dial" hidden></div><canvas id="map" width="400" height="400"></canvas><div id="place"></div><div id="stars"></div><div id="speed"></div><div id="goal"></div><div id="msg"></div><div id="prompt"></div><div id="tips"><b>J</b> Autotelefon · <b>Y</b> Kontrollpunkt<br><b>I</b> Cockpit · <b>U</b> Automatik / Manuell<br><b>, / .</b> Gänge<br><b>W + Leertaste</b> Burnout im Stand<br><b>WASD / Pfeile</b> Bewegen & fahren<br><b>Shift</b> Turbo · zu Fuß Sprint<br><b>Leertaste</b> Handbremse, driften<br><b>E / F</b> Ein- & aussteigen, Garage<br><b>Maus</b> Umsehen · <b>Esc</b> Maus lösen<br><b>O</b> Radio · <b>B</b> Hupen · <b>C</b> Tanzen · <b>P</b> Regen · <b>V</b> Brezel werfen · <b>N</b> Ton<br><b>T</b> Abendrot / Neonnacht · <b>X</b> Kamera<br><b>L</b> Heim: Villa Karle<br><b>M</b> Brezel-Express · <b>K</b> Zum Zug<br><b>Q</b> Auftrag abbrechen · <b>R</b> Startpunkt<br><b>Tab</b> Stadtplan · <b>G</b> Grafik · <b>⇧G</b> Stil · <b>H</b> Hilfe</div><button id="help">?</button><div id="cash"></div><div id="rank"></div><div id="tasks" hidden></div><div id="rankup" hidden></div><div id="talk" hidden></div><div id="place2"></div><div id="credits" hidden><div><h1>REUTLINGEN VICE</h1><p>Karle <i>als er selbst</i></p><p>Erwin „Don“ Maultasche <i>in Beige</i></p><p>Oma <i>Stromversorgung</i></p><p>Benni <i>Teig und Tempo</i></p><p>Frau Häberle <i>Reinigung</i></p><p>Der Fremde im weißen Anzug <i>du</i></p><p>Schafe <i>Mäh</i></p><p>Kein Flamingo kam zu Schaden.</p><p>Gartenzwerge schon.</p><h2>Ade, und fahr rechts!</h2></div></div><div id="turbo" hidden></div><div id="chain"></div><div id="arrest" hidden>VERHAFTUNG</div><div id="flash"></div><div id="routeUI" hidden><div id="routePlace"></div><div id="routeGoal"></div><div id="routeInfo"></div><i><span id="routeBar"></span></i></div><div id="panel" hidden></div><div id="touch"><div id="stick" aria-label="Lenken und gehen"><i></i></div><button id="tGas" data-key="KeyW">GAS</button><button id="tBrake" data-key="KeyS">BREMSE<br>RÜCK</button><button id="tDrift" data-key="Space">DRIFT</button><button id="tTurbo" data-key="ShiftLeft">TURBO</button><button id="tUse" aria-label="Ein- und aussteigen, Garage">EIN<br>AUS</button><button id="tHorn" data-press="KeyB">HUPE</button><div id="tBar"><button data-press="KeyJ" aria-label="Autotelefon">📱</button><button data-press="Tab" aria-label="Stadtplan">🗺</button><button id="tMore" aria-label="Menü">☰</button></div><button id="tSkip" data-press="Space">Weiter ▸▸</button><button id="tShot" data-press="Enter">FOTO</button><button id="tLook">LOOK</button><button id="tFocus" data-press="KeyV">FOKUS</button><button id="tBack" data-press="KeyX">✕</button></div></section>
@@ -2288,12 +2288,12 @@ c+=front*(vec3(1.5,.12,.75)*(.25+1.6*l)+vec3(.05,.9,.95)*pow(front,6.)*1.6);retu
 `;
 // Wet streets: reflections traced through the finished frame, on paved ground and water only.
 const mirrorRaw=target(),mirrorSoft=target();
-const mirrorPass=pass({...base,src:{value:frameTarget.texture},mask:{value:groundMask},eyeWorld,soaked,clock,rain},depthLib+`uniform sampler2D src,mask;uniform mat4 eyeWorld;uniform float soaked,clock,rain;
+const mirrorPass=pass({...base,src:{value:frameTarget.texture},mask:{value:groundMask},sheet:{value:new T.Vector4(560,936,2112,1920)},eyeWorld,soaked,clock,rain},depthLib+`uniform vec4 sheet;uniform sampler2D src,mask;uniform mat4 eyeWorld;uniform float soaked,clock,rain;
 float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+1.),f.x),f.y);}
 void main(){gl_FragColor=vec4(0.);vec2 c=v+.25/vec2(textureSize(tDepth,0));vec3 P=spot(c);if(-P.z>130.)return;
 vec3 N=facing(c,P);mat3 toWorld=mat3(eyeWorld);vec3 W=toWorld*N;if(W.y<.93)return;W=normalize(mix(W,vec3(0.,1.,0.),.6));
-vec3 G=(eyeWorld*vec4(P,1.)).xyz;vec3 kind=smoothstep(vec3(.39),vec3(.61),texture2D(mask,(G.xz+vec2(560.,936.))/vec2(2112.,1920.)).rgb);
+vec3 G=(eyeWorld*vec4(P,1.)).xyz;vec3 kind=smoothstep(vec3(.39),vec3(.61),texture2D(mask,(G.xz+sheet.xy)/sheet.zw).rgb);
 float paved=(1.-kind.b)*(1.-kind.g),puddle=smoothstep(.46,.62,vn(G.xz*.23)*.65+vn(G.xz*.9)*.35);
 float wet=max(kind.g*.9,paved*clamp(soaked*.55+puddle*(.35+soaked*.5),0.,1.));if(wet<.02)return;
 float rough=mix(.05,.006,puddle)*(1.-kind.g)+kind.g*.05,g1=grain(gl_FragCoord.xy),g2=grain(gl_FragCoord.yx+37.);
@@ -5159,7 +5159,7 @@ async function travel(text,go){
  try{await go()}catch(e){console.error(e);if(trip)exitTour()}
  finally{crossing=false;last=performance.now();setTimeout(()=>veil(false),260)}
 }
-const road28=(s,goal,v)=>{startTour(goal===0?1:0);Object.assign(trip,{s,start:s,goal,dir:Math.sign(roadStops[goal][0]-s),v,elapsed:0,through:true});if(goal===9)tbLoad().catch(()=>{});tourView(trip,0);tourHUD(trip)};
+const road28=(s,goal,v)=>{startTour(goal===0?1:0);Object.assign(trip,{s,start:s,goal,offset:roadLane(s),dir:Math.sign(roadStops[goal][0]-s),v,elapsed:0,through:true});if(goal===9)tbLoad().catch(()=>{});tourView(trip,0);tourHUD(trip)};
 // Out of Reutlingen: the job at hand waits, and the police turn round at the boundary.
 function exitStep(){
  if(crossing||cut||panel||!ride||ride.v<2)return;
@@ -5198,7 +5198,7 @@ const exitMarks=exits.map(e=>{
  for(let k=0;k<26;k++)slab_(.16,4,0,.05,-3-k*9,line_);for(let s of [-4.7,4.7])slab_(.14,240,s,.05,-121,line_);
  let bar=(w,h,d,x,y,z,m=dark_)=>{let o=new T.Mesh(cube,m);o.scale.set(w,h,d);o.position.set(x,y,z);o.castShadow=true;g.add(o)};
  for(let s of [-6.2,6.2])bar(.22,6.4,.22,s,3.2,2);bar(12.7,.2,.2,0,6.2,2);
- let board=paint(1024,320,c=>{c.fillStyle='#1b4f9c';c.fillRect(0,0,1024,320);c.strokeStyle='#fff';c.lineWidth=12;c.strokeRect(14,14,996,292);c.fillStyle='#fff';c.textAlign='center';c.font='bold 122px Arial';c.fillText('↑ '+e.title,512,150,940);c.font='bold 68px Arial';c.fillText(e.sub,512,252,940)},1,false);
+ let board=paint(1024,320,c=>{c.fillStyle='#f7c325';c.fillRect(0,0,1024,320);c.strokeStyle=c.fillStyle='#17150f';c.lineWidth=12;c.strokeRect(14,14,996,292);c.textAlign='center';c.font='bold 122px Arial';c.fillText('↑ '+e.title,512,150,940);c.font='bold 68px Arial';c.fillText(e.sub,512,252,940)},1,false);
  let face_=new T.Mesh(new T.PlaneGeometry(6.4,2),board);face_.position.set(0,5.1,2.13);g.add(face_);
  for(let k=0;k<26;k++){let s=k%2?1:-1,x=s*(13+18*abs(sin(k*5.3))),z=-9-k*8,h=6+4*abs(sin(k*2.7));bar(.35,h*.5,.35,x,h*.25,z);for(let a of [0,pi/2]){let o=new T.Mesh(crown,crownCards[k%3?0:1]);o.scale.set(h*.95,h*.9,1);o.position.set(x,h*.68,z);o.rotation.y=a+k;g.add(o)}}
  g.traverse(o=>o.layers.enable(2));return {g,e}
@@ -5318,7 +5318,7 @@ function regionMap(){
  let here=trip?trip.town?[(trip.foot?trip.walker:trip.car).x,(trip.foot?trip.walker:trip.car).z]:onRoute(trip.s):[11430,2990];
  let hop=(name,info,fn)=>[name,info,()=>{if(tale||job||mission){toast('Erst den laufenden Auftrag beenden');return}if(wanted){toast('Erst die Fahndung loswerden.');return}fn()}];
  openPanel('Regionalkarte','Zwischen Neckar, Echaz und Albtrauf · die Fahrt ist im Spiel gerafft',[['Weiter','Zurück zur Fahrt',()=>{}],
-  hop('Nach Tübingen','B 28 ab Betzingen',()=>{if(trip)exitTour();road28(610,9,10)}),hop('Nach Reutlingen','B 28 ab Tübingen, Südstadt',()=>{if(trip)exitTour();road28(2440,4,10)}),hop('Auf die Alb','Über Pfullingen und Honau zum Schloss',()=>{if(trip)exitTour();road28(-300,0,10)})]);
+  hop('Nach Tübingen','B 28 ab Betzingen',()=>{if(trip)exitTour();road28(330,9,20)}),hop('Nach Reutlingen','B 28 ab Tübingen, Südstadt',()=>{if(trip)exitTour();road28(2440,4,10)}),hop('Auf die Alb','Über Pfullingen und Honau zum Schloss',()=>{if(trip)exitTour();road28(-300,0,10)})]);
  let cv=tbCanvas(1500,1100),c=cv.getContext('2d');cv.style.cssText='display:block;width:100%;height:auto;border-radius:8px';$('panel').querySelector('p').after(cv);$('panel').classList.add('atlas');
  let S=.0665,P=(x,z)=>[(x+3500)*S,(z+3600)*S];
  // Relief: Schönbuch in the north, the valleys, the Härten, then the escarpment of the Alb.
@@ -5335,7 +5335,7 @@ function regionMap(){
  let line=(pts,ink,wide,dash=[])=>{c.beginPath();pts.forEach(([x,z],i)=>{let [u,v]=P(x,z);if(!i)return c.moveTo(u,v);let [a,b]=P(...pts[i-1]);c.quadraticCurveTo(a,b,(a+u)/2,(b+v)/2);if(i===pts.length-1)c.lineTo(u,v)});c.setLineDash(dash);c.strokeStyle=ink;c.lineWidth=wide;c.stroke();c.setLineDash([])};
  line(neckar,'#2f7f9c',13);line(neckar,'#69c3d8',8);line(echaz,'#2f7f9c',7);line(echaz,'#69c3d8',4);
  for(let [x,z,r] of [[0,0,1500],[389,900,900],[11430,2990,1500],[10400,3000,900],[9190,2650,700],[12510,6090,900],[4540,-245,480],[14650,9650,520],[2159,-1318,560],[15310,11760,300]])for(let k=0;k<r/14;k++){let a=k*2.4,q=r*Math.sqrt(k*14/r),[u,v]=P(x+q*cos(a),z+q*sin(a)*.72);c.fillStyle=['#a5543f','#b9674c','#8d4636','#d8c5a5'][k%4];c.fillRect(u-3,v-2.4,6+k%3,5)}
- let road=routeMap.map(([,x,z])=>[x,z]);line(road,'#4a3426',14);line(road,'#ffd76a',9);
+ let road=routeMap.map(([,x,z])=>[x,z]);line(road,'#4a3426',14);line(road,'#ffd76a',9);let fastRoad=routeMap.filter(([s])=>s>=0&&s<=2510).map(([,x,z])=>[x,z]);line(fastRoad,'#4a1f16',20);line(fastRoad,'#f0702e',14);line(fastRoad,'#fff6d8',2.6);
  let label=(t,x,z,size,dx=0,dy=0,ink='#fff',edge='#1b2434')=>{let [u,v]=P(x,z);c.font='bold '+size+'px Arial';c.textAlign=dx>0?'left':dx<0?'right':'center';c.lineWidth=size/4.4;c.strokeStyle=edge;c.fillStyle=ink;c.strokeText(t,u+dx,v+dy);c.fillText(t,u+dx,v+dy)},dot=(x,z,r,ink)=>{let [u,v]=P(x,z);c.beginPath();c.arc(u,v,r,0,7);c.fillStyle=ink;c.strokeStyle='#1b2434';c.lineWidth=4;c.stroke();c.fill()};
  for(let [n,x,z,s,dx,dy] of [['TÜBINGEN',0,0,40,0,-62],['REUTLINGEN',11430,2990,40,0,-62],['Betzingen',9190,2650,23,0,44],['Kusterdingen',4540,-245,23,0,40],['Pfullingen',12510,6090,26,34,8],['Unterhausen',14650,9650,22,30,6],['Honau',15310,11760,21,26,0],['Lustnau',2159,-1318,20,0,-22]]){dot(x,z,s>30?11:7,'#fff4dc');label(n,x,z,s,dx,dy)}
  for(let [n,x,z] of [['▲ Achalm 707 m',13850,2550],['▲ Georgenberg 602 m',14100,4700],['▲ Österberg',1500,-420],['▲ Spitzberg 475 m',-1900,900]])label(n,x,z,19,0,-6,'#ffe9bd','#5a3524');
@@ -5356,9 +5356,29 @@ const tours=[
  ['Letzter Stocherkahn','Vom Schloss über Pfullingen zur Neckarbrücke, in 165 s. Nutze Turbo.',0,[3,9],4100,165],
  ['Mutscheln für Honau','Ab Tübingen über Unterhausen nach Honau. Sanft bremsen, rechts bleiben.',9,[2,1],3600,0]
 ];
+// The B 28 between the towns is an expressway: two lanes each way, a green median and guard rails, no level crossings.
+const ease=(a,b,s)=>{let t=clamp((s-a)/(b-a),0,1);return t*t*(3-2*t)},express=s=>ease(178,282,s)*(1-ease(2196,2300,s));
+const roadLane=(s,fast)=>{let e=express(s);return 1.95+((fast?3.9:7.5)-1.95)*e};
+const junctionsB28=[[610,'Betzingen'],[1370,'Kusterdingen'],[1940,'Tü-Lustnau']],RAMP=130;
+// Slip road beside the carriageway: leaves the hard shoulder, climbs to the overpass and comes back down.
+function rampAt(s){
+ for(let [c] of junctionsB28){let t=abs(s-c)/RAMP;if(t<1){let q=1-t*t*(3-2*t);return {c,u:8.85+28.15*q,h:6.5*q+(routeLine(c)[1]-routeLine(s)[1])*q}}}
+ return null
+}
+const overpass=u=>6.5+.1*max(0,abs(u)-45);
+// Ground beside the road, relative to the road surface.
+function roadLand(s,u){
+ let e=express(s),f=abs(u),t=sin(.009*s+u)*.5+.5,y=max(0,f-18)*(.19+.23*t+.095*sin(s*.026+u*.021))*(s< -1400?1.38:.76-.4*e);
+ if(s>2500)y*=max(0,(2750-s)/250);
+ if(!e)return y;
+ let near=(h,d)=>y=clamp(y,h-.5*d,h+.5*d);
+ for(let [c] of junctionsB28)if(abs(s-c)<90&&f>17)near(overpass(u)+routeLine(c)[1]-routeLine(s)[1]-.12,max(0,abs(s-c)-7));
+ let r=rampAt(s);if(r)near(r.h-.1,max(0,abs(f-r.u)-4.6));
+ near(0,max(0,f-7-6.4*e));return y
+}
 function routeLine(s){
- let f=clamp((2510-s)/450,0,1),h=clamp((-s-1710)/1180,0,1);
- return [f*f*(3-2*f)*(37*sin(s*.008)+13*sin(s*.019)+h*22*sin(s*.034)),
+ let f=clamp((2510-s)/450,0,1),h=clamp((-s-1710)/1180,0,1),w=ease(40,420,s);
+ return [f*f*(3-2*f)*((1-w)*(37*sin(s*.008)+13*sin(s*.019))+w*66*sin(s*.0035)+h*22*sin(s*.034)),
   5*sin(s*.006)*f-17*(1-f)+h*h*(3-2*h)*114-4*sin(s*.002)*f]
 }
 function roadPose(s){
@@ -5380,7 +5400,7 @@ function tourPause(){
  ['Weiterfahren','Gas geben und auf der rechten Spur bleiben',()=>{}],
  ...(tale?[['Auftrag: '+tale.name,taleText()+' · hier abbrechen',()=>taleEnd()]]:[]),
  ['Regionalkarte','Wo bin ich?',regionMap],
- ...(r.mode<2?[[9,'Nach Tübingen'],[4,'Nach Reutlingen'],[0,'Auf die Alb, zum Schloss']].filter(([g])=>abs(roadStops[g][0]-r.s)>140).map(([g,name])=>[name+(g===r.goal?' ✓':''),g===r.goal?'Aktuelles Ziel':'Ziel ändern'+(Math.sign(roadStops[g][0]-r.s)!==r.dir?' und wenden':''),()=>{let dir=Math.sign(roadStops[g][0]-r.s);if(dir!==r.dir){r.dir=dir;r.offset=1.95;r.v=r.vx=0}r.goal=g;r.start=r.s;r.note='';fresh=true}]):[]),
+ ...(r.mode<2?[[9,'Nach Tübingen'],[4,'Nach Reutlingen'],[0,'Auf die Alb, zum Schloss']].filter(([g])=>abs(roadStops[g][0]-r.s)>140).map(([g,name])=>[name+(g===r.goal?' ✓':''),g===r.goal?'Aktuelles Ziel':'Ziel ändern'+(Math.sign(roadStops[g][0]-r.s)!==r.dir?' und wenden':''),()=>{let dir=Math.sign(roadStops[g][0]-r.s);if(dir!==r.dir){r.dir=dir;r.offset=roadLane(r.s);r.v=r.vx=0;r.flow=null}r.goal=g;r.start=r.s;r.note='';fresh=true}]):[]),
  ['Perspektive',r.hood?'Verfolgerkamera':'Motorhaube',()=>{r.hood=!r.hood;fresh=true}],
  ['Grafikstil',albStyle.value?'Miami':'Alb',()=>setScenery(1-albStyle.value)],
  ['Zurück nach Reutlingen','Strecke verlassen',()=>exitTour()]])
@@ -5406,13 +5426,14 @@ function exitTour(){
  let r=trip;if(!r)return;
  let lag=time-r.oldTime;if(tale){let g=tale.guest;if(g){g.o.visible=false;tale.guest=null;scene.add(g.o)}}
  if(r.town){
-  document.body.classList.remove('inTue');tueLand=null;mirrorPass.uniforms.mask.value=groundMask;preyFree(r);if(lite){tueCity=null}
+  document.body.classList.remove('inTue');tueLand=null;preyFree(r);if(lite){tueCity=null}
   for(let q of r.traffic||[])q.o.rotation.set(0,0,0);
   for(let tile of r.tiles.values())tile.free();
   for(let p of r.strollers||[])p.o.visible=p.old;
   yaw=r.back.yaw;free=r.back.free;player.o.visible=r.back.visible;player.o.position.copy(r.back.position);player.o.rotation.copy(r.back.rotation);stickPad=null;
  }
  for(let o of r.shared)scene.add(o);
+ mirrorPass.uniforms.mask.value=groundMask;mirrorPass.uniforms.sheet.value.set(560,936,2112,1920);
  for(let obj of r.dispose)obj.dispose();
  r.oldLights.forEach((v,i)=>airLights[i].copy(v));drab.on.value=r.oldDrab;
  ride=r.oldRide;cockpit=r.oldCockpit;time=clock.value=r.oldTime;steer=r.oldSteer;rush=r.oldRush;pitch=r.oldPitch;
@@ -5498,29 +5519,77 @@ function makeRegion(r){
   for(let j=0;j<3;j++)part(crown,x,y+h*.69,z,h*.93,h*.93,1,crownCards[k%3===0?0:1],k+j*pi/3)
  }
  // Four-metre road samples and shared boundaries prevent gaps between sectors.
- function strip(root,start,end,roadSurface){
-  let pos=[],uv=[],col=[],idx=[],lanes=roadSurface?[-4.7,4.7]:[-540,-320,-185,-90,-44,-20,-7,7,20,44,90,185,320,540];
+ const verge=[7,13,17,21,25,29,33,37,41,45,56,70,90,120,185,320,540],across=[...verge.map(u=>-u).reverse(),...verge];
+ function strip(root,start,end){
+  let pos=[],uv=[],col=[],idx=[];
   for(let s=start;s<=end;s+=4){
-   let p=roadPose(s);
-   lanes.forEach((u,j)=>{
-    let f=abs(u),hill=max(0,f-18),t=sin(.009*s+u)*.5+.5,dy=hill*(.19+.23*t+.095*sin(s*.026+u*.021))*(s< -1400?1.38:.76);
-    if(s>2500)dy*=max(0,(2750-s)/250);
-    let lake=s>2752&&s<2848;
-    let Y=roadSurface?p.y:p.y-.09+(lake?-9:dy);
-    let i=pos.length/3;pos.push(p.x+u,Y,-s);uv.push(u/(roadSurface?6:14),s/(roadSurface?6:14));
-    color.setHex(f<8?0xc2b393:f>150?0x779984:0xd9d498).multiplyScalar(.82+.34*t);col.push(color.r,color.g,color.b);
-    if(j&&s>start){let n=lanes.length;idx.push(i-n-1,i-n,i,i-n-1,i,i-1)}
+   let p=roadPose(s),e=express(s),lake=s>2752&&s<2848;
+   across.forEach((u,j)=>{
+    let f=abs(u),t=sin(.009*s+u)*.5+.5;
+    let i=pos.length/3;pos.push(p.x+u,p.y-.09+(lake?-9:roadLand(s,u)),-s);uv.push(u/14,s/14);
+    // Along the expressway: mown verges, then fields of rape, wheat and grass.
+    let acre=abs(sin(Math.floor((s+u*.2)/88)*7.7+(u>0?2:0)));
+    color.setHex(e>.5?f<46?0xb9c98a:f>150?0x779984:acre>.72?0xf0d04a:acre>.4?0xe2cd8c:0xb4c77e:f<8?0xc2b393:f>150?0x779984:0xd9d498).multiplyScalar(.82+.34*t);col.push(color.r,color.g,color.b);
+    if(j&&s>start){let n=across.length;idx.push(i-n-1,i-n,i,i-n-1,i,i-1)}
    })
   }
-  let g=own(new T.BufferGeometry());g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setAttribute('color',new T.Float32BufferAttribute(col,3));g.setIndex(idx);g.computeVertexNormals();
-  let o=new T.Mesh(g,roadSurface?tar:field);o.receiveShadow=true;root.add(o)
+  mesh(root,pos,uv,col,idx,field)
+ }
+ // A paved ribbon; edge(s) returns left and right as [x, y, z, tyre-track coordinate].
+ function ribbon(root,start,end,edge,step=4){
+  let pos=[],uv=[],idx=[];
+  for(let s=start;s<=end;s+=step){
+   let i=pos.length/3;for(let [x,y,z,v] of edge(s)){pos.push(x,y,z);uv.push(v/6,s/6)}
+   if(s>start)idx.push(i-2,i-1,i+1,i-2,i+1,i)
+  }
+  mesh(root,pos,uv,null,idx,tar)
+ }
+ function mesh(root,pos,uv,col,idx,mat){
+  let g=own(new T.BufferGeometry());g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));if(col)g.setAttribute('color',new T.Float32BufferAttribute(col,3));g.setIndex(idx);g.computeVertexNormals();
+  let o=new T.Mesh(g,mat);o.receiveShadow=true;root.add(o)
+ }
+ // A straight piece from s to s+L that follows the road: u is the distance from the centre line, y the height above it.
+ function bar(s,L,ua,ub,ya,yb,w,h,c){
+  let p=roadPose(s),q=roadPose(s+L),dx=q.x+ub-p.x-ua,dy=q.y+yb-p.y-ya,l=hypot(dx,L);
+  block((p.x+ua+q.x+ub)/2,(p.y+ya+q.y+yb)/2,-s-L/2,w,h,hypot(l,dy)+.03,c,-atan2(dx,L),Math.atan(dy/l))
+ }
+ const steel=0xb4bbbd,post=0x858d90,white=0xf4f1de;
+ function expressway(start){
+  const both=f=>{for(let side of [-1,1])f(side)};
+  for(let s=start;s<start+240;s+=8){
+   let e=express(s),g=express(s+8);if(!e&&!g)continue;
+   let k=(s+3120)/8,n=abs(sin(k*47.309)),p=roadPose(s),R=rampAt(s),R2=rampAt(s+8),open=R&&R.u<17||R2&&R2.u<17,full=e===1&&g===1;
+   both(side=>{
+    let line=(u,v,w)=>bar(s,8,side*u,side*v,.025,.025,w,.022,white);
+    line(.13+1.97*e,.13+1.97*g,.15);
+    if(open)bar(s,4,side*9.3,side*9.3,.025,.025,.3,.022,white);else line(4.22+5.08*e,4.22+5.08*g,.13+.12*e);
+    if(e>.55&&k%2===0)bar(s,6,side*(1.5*e+4.2*e),side*(1.5*g+4.2*g),.025,.025,.15,.022,white);
+    if(full){
+     // Guard rails in the median and beside the hard shoulder; the outer one opens for the slip roads.
+     bar(s,8,side*.62,side*.62,.63,.63,.07,.31,steel);bar(s,8,side*.67,side*.67,.63,.63,.05,.09,post);
+     if(!open){bar(s,8,side*12.35,side*12.35,.63,.63,.07,.31,steel);bar(s,8,side*12.3,side*12.3,.63,.63,.05,.09,post);for(let t of lite?[0]:[0,4])block(roadPose(s+t).x+side*12.46,roadPose(s+t).y+.32,-s-t,.11,.74,.13,post)}
+     if(k%6===0&&!open){block(p.x+side*12.75,p.y+.5,-s,.13,1.05,.16,0xf6f3e8);block(p.x+side*12.75,p.y+.83,-s,.14,.2,.17,0x24232b)}
+    }
+    // Woods and hedgerows keep clear of ramps and the overpass.
+    let plant=(u,h,q)=>{if(R&&(u<R.u+9||abs(s-R.c)<22))return;treeAt(p.x+side*u,p.y+roadLand(s,side*u)-.3,-s,h,q)};
+    let grove=sin(s*.011+side*2)>.05;
+    if(e>.6&&(k+side)%2===0)plant((grove?18:27)+n*7,5+n*5,k+side);
+    if(e>.6&&grove){plant(28+n*8,8+n*6,k*3+side);if(!lite)plant(41+n*12,9+n*5,k+side)}
+   });
+   if(full)for(let t of lite?[2]:[0,4])block(p.x,p.y+.32,-s-t,.12,.72,.12,post);
+   if(full&&!lite)for(let t of [1,5]){let h=.85+.5*abs(sin(s+t*3));part(crown,roadPose(s+t).x,p.y+h*.42,-s-t,1.5,h,1,crownCards[1],s+t);part(crown,roadPose(s+t).x,p.y+h*.42,-s-t,1.5,h,1,crownCards[1],s+t+1.5)}
+  }
  }
  for(let start=-3120;start<3120;start+=240){
   let root=new T.Group();stage.add(root);r.blocks.push([start+120,root]);
-  strip(root,start,start+240,false);strip(root,start,start+240,true);
+  strip(root,start,start+240);
+  for(let side of [-1,1])ribbon(root,start,start+240,s=>{
+   let p=roadPose(s),e=express(s),a=[p.x+side*1.5*e,p.y,-s,-4.2*e*side],b=[p.x+side*(4.7+7*e),p.y,-s,(4.7+1.3*e)*side];return side>0?[a,b]:[b,a]});
+  expressway(start);
   for(let s=start;s<start+240;s+=4){
    let p=roadPose(s),q=roadPose(s+4),x=(p.x+q.x)/2,y=(p.y+q.y)/2,z=-s-2,L=hypot(q.x-p.x,q.y-p.y,4),b=Math.atan(p.grade),bridge=s>=2748&&s<2852;
    let k=(s+3120)/4,n=abs(sin(k*47.309));
+   if(express(s)||express(s+4))continue;
    if(k%3===0)block(x,y+.025,z,.17,.028,L*.81,0xfaf5dc,-p.a,b);
    for(let side of [-1,1]){
     block(x+4.22*side,y+.023,z,.12,.02,L+.03,0xece9d5,-p.a,b);
@@ -5529,7 +5598,7 @@ function makeRegion(r){
      if(k%4===0){block(x+5.7*side,y+2.35,z,.12,4.7,.12,0x34443e);block(x+5.7*side,y+4.7,z,.48,.75,.48,0xffdda3)}
      continue
     }
-    let city=abs(s)<215||s>2310&&s<2748||abs(s+730)<140||abs(s+1430)<120||abs(s-610)<125;
+    let city=s>-215&&s<178||s>2300&&s<2748||abs(s+730)<140||abs(s+1430)<120;
     if(city){
      if(k%8===0){
       block(x+side*5.25,y+2.55,z,.11,5.1,.11,0x35444a);
@@ -5544,11 +5613,76 @@ function makeRegion(r){
      if(k%3===0&&!(s< -2500&&side<0))treeAt(x+side*(9+n*9),y-.23,z,5+n*5,k+side);
      if(k%8===0)treeAt(x+side*(30+n*21),y+4,z,10+6*n,k);
      if(s< -1800&&s> -2660&&side>0)part(rock,x+20,y+2,z,7+n*2,9+n*12,7,0xbdb9a5,k);
-     if(k%17===0&&s>520&&s<2110)house(x+side*25,y+1,z,-side*pi/2,k,12,6)
     }
    }
   }
   flush(root)
+ }
+ // Interchanges, signs and the villages beside the B 28.
+ {
+  const face=own(new T.PlaneGeometry(1,1)),size=lite?256:512;
+  const plate=(w,h,draw)=>{let m=paint(size,Math.round(size*h/w),c=>{c.scale(size/512,size/512);draw(c,512,512*h/w)},1,false);own(m.map);return own(m)};
+  const yellow=(w,h,rows)=>plate(w,h,(c,W,H)=>{c.fillStyle='#f7c325';c.fillRect(0,0,W,H);c.strokeStyle=c.fillStyle='#17150f';c.lineWidth=7;c.strokeRect(9,9,W-18,H-18);c.textAlign='center';for(let [t,x,y,q] of rows){c.font='bold '+q+'px Arial';c.fillText(t,x,y,W-44)}});
+  const up=t=>yellow(5.4,2.3,[[t,256,88,72],['B 28',150,178,52],['↓      ↓',345,184,64]]),towards={1:up('Tübingen'),[-1]:up('Reutlingen')};
+  const exit=yellow(2.4,1.1,[['Ausfahrt ↗',256,142,82]]);
+  const motor=plate(1,1,(c,W)=>{c.fillStyle='#1c55a5';c.fillRect(0,0,W,W);c.strokeStyle=c.fillStyle='#fff';c.lineWidth=12;c.strokeRect(16,16,W-32,W-32);c.beginPath();c.moveTo(116,316);c.lineTo(116,240);c.lineTo(150,226);c.lineTo(182,150);c.lineTo(330,150);c.lineTo(362,226);c.lineTo(396,240);c.lineTo(396,316);c.fill();c.fillRect(126,300,58,66);c.fillRect(328,300,58,66);c.fillStyle='#1c55a5';c.fillRect(196,170,120,54);for(let x of [152,360]){c.beginPath();c.arc(x,270,17,0,7);c.fill()}});
+  const limit=own(plate(1,1,(c,W)=>{c.beginPath();c.arc(256,256,240,0,7);c.fillStyle='#c5202a';c.fill();c.beginPath();c.arc(256,256,188,0,7);c.fillStyle='#fff';c.fill();c.fillStyle='#17150f';c.textAlign='center';c.font='bold 208px Arial';c.fillText('120',256,330,330)}));limit.transparent=true;limit.alphaTest=.5;
+  const at=(s,fn)=>{let root=new T.Group();stage.add(root);r.blocks.push([s,root]);fn(roadPose(s));flush(root)};
+  // Signs face the traffic of direction d and carry a grey back.
+  const show=(p,s,d,u,y,w,h,m,back=true,turn=-p.a)=>{let a=turn+(d<0?pi:0);part(face,p.x+u*d,p.y+y,-s+d*.09,w,h,1,m,a);if(back)block(p.x+u*d,p.y+y,-s,w,h,.09,0x8c9497,a)};
+  const pole=(p,s,d,u,h)=>block(p.x+u*d,p.y+h/2+roadLand(s,u*d)/2,-s-d*.1,.13,h+abs(roadLand(s,u*d)),.13,0x8c9497);
+  for(let [c,name] of junctionsB28){
+   let ahead=yellow(5.4,2.3,[[name,256,92,name.length>11?62:70],['300 m',170,180,56],['↗',400,186,90]]);
+   at(c,p=>{
+    let Y=p.y+overpass(0),z=-c,root=new T.Group();stage.add(root);r.blocks.push([c,root]);
+    block(p.x,Y-.62,z,56,1.2,9.4,0xb9b2a2);
+    for(let q of [-1,1]){block(p.x,Y+.32,z+q*4.5,56,.72,.35,0xcfc8b6);block(p.x,Y+1.05,z+q*4.5,56,.08,.1,0x4c6a72);for(let i=-27;i<=27;i+=3)block(p.x+i,Y+.85,z+q*4.5,.08,.45,.08,0x4c6a72);
+     block(p.x+q*14.4,p.y+2.7,z,.9,6.6,8.4,0xa9a292);
+     for(let i of [-2.6,2.6])part(round,p.x,p.y+2.7,z+i,.52,6.4,.52,0xb9b2a2);
+    }
+    // The road on top, and both slip roads.
+    ribbon(root,-220,220,u=>{let y=p.y+overpass(u)+.02;return [[p.x+u,y,z-3.6,-4.1],[p.x+u,y,z+3.6,4.1]].reverse()},10);
+    for(let i=-216;i<216;i+=9)if(abs(i)<30||!lite)block(p.x+i,p.y+(overpass(i-2)+overpass(i+2))/2+.05,z,4,.02,.14,white,0,0,abs(i)>45?Math.sign(i)*.1:0);
+    for(let side of [-1,1]){
+     ribbon(root,c-RAMP,c+RAMP,s=>{let q=roadPose(s),R=rampAt(s)||{u:8.85,h:0},y=q.y+R.h-.012;return [[q.x+side*R.u-2.75,y,-s,-.7],[q.x+side*R.u+2.75,y,-s,4.8]]});
+     for(let s=c-RAMP+2;s<c+RAMP-8;s+=8){
+      let a=rampAt(s),b=rampAt(s+8);if(!a||!b||a.u<16||abs(s+4-c)<9)continue;
+      for(let v of [-2.45,2.45])bar(s,8,side*(a.u+v),side*(b.u+v),a.h+.02,b.h+.02,.13,.02,white);
+      bar(s,8,side*(a.u+3.5),side*(b.u+3.5),a.h+.6,b.h+.6,.07,.31,steel);
+      block(roadPose(s).x+side*(a.u+3.6),roadPose(s).y+a.h+.2,-s,.11,.9,.13,post)
+     }
+    }
+    flush(root)
+   });
+   for(let d of [-1,1]){
+    // Gantry, three countdown beacons and the sign in the gore.
+    let far=clamp(c-d*(RAMP+165),300,2180);
+    at(far,p=>{
+     let s=far;for(let u of [0,13.2])block(p.x+u*d,p.y+3.5,-s-d*.3,.3,7.4,.3,0x7d868a);
+     for(let y of [5.7,7.1])block(p.x+6.6*d,p.y+y,-s-d*.3,13.4,.18,.18,0x7d868a);
+     show(p,s,d,3.6,6.4,5.4,2.3,towards[d],true,0);show(p,s,d,9.9,6.4,5.4,2.3,ahead,true,0)
+    });
+    for(let i of [3,2,1])at(c-d*(RAMP-28+i*36),p=>{
+     let s=c-d*(RAMP-28+i*36);block(p.x+13.1*d,p.y+.95,-s,.34,1.9,.07,0x1c55a5);
+     for(let j=0;j<i;j++)block(p.x+13.1*d,p.y+.6+j*.42,-s+d*.05,.36,.13,.03,0xffffff,0,0,d*.55)});
+    at(c-d*78,p=>{let s=c-d*78,R=rampAt(s),u=(12.4+R.u-2.75)/2;pole(p,s,d,u,2.4);show(p,s,d,u,2.6,2.4,1.1,exit)})
+   }
+  }
+  for(let [s,d] of [[306,1],[2172,-1]])at(s,p=>{for(let u of [13.3])pole(p,s,d,u,4),show(p,s,d,u,3.5,1.3,1.3,motor),show(p,s,d,u,2.1,1.25,1.25,limit,false)});
+  for(let [s,d,rows] of [[766,1,[['Tübingen      9 km',256,92,54],['Kusterdingen   4 km',256,176,54]]],[1770,-1,[['Kusterdingen   3 km',256,92,54],['Reutlingen     9 km',256,176,54]]]]){
+   let m=yellow(4.6,2,rows);at(s,p=>{for(let u of [12.9,16.1])pole(p,s,d,u,3.6);show(p,s,d,14.5,3,4.6,2,m)})
+  }
+  // Betzingen behind its noise barrier, Kusterdingen on the hill with its church.
+  at(860,()=>{
+   for(let side of [-1,1])for(let s=790;s<934;s+=8){
+    bar(s,8,side*15,side*15,1.7,1.7,.18,3.4,s%24<8?0x8a7355:0x9a8261);bar(s,8,side*15,side*15,3.5,3.5,.34,.22,0xc9c2b2);bar(s,8,side*15,side*15,.35,.35,.3,.7,0xaaa496);let p=roadPose(s);block(p.x+side*15,p.y+1.8,-s,.3,3.9,.3,0x6f6a60)}
+   for(let i=0;i<(lite?8:14);i++){let side=i%2?1:-1,s=796+i*(lite?17:10),u=side*(31+(i%3)*15),p=roadPose(s);house(p.x+u,p.y+roadLand(s,u)-.4,-s,-side*pi/2+.2*sin(i),i,10+i%3,6+i%4)}
+  });
+  at(1600,()=>{
+   for(let i=0;i<(lite?7:12);i++){let s=1540+i*(lite?19:11),u=-(50+(i*37)%46),p=roadPose(s);house(p.x+u,p.y+roadLand(s,u)-1,-s,pi/2+.5*sin(i*3),i+3,10+i%3,5+i%3)}
+   let s=1604,u=-74,p=roadPose(s),x=p.x+u,y=p.y+roadLand(s,u)-1;block(x,y+9,-s,6.4,20,6.4,0xeee2c6);part(spire,x,y+25.5,-s,4.6,13,4.6,0x7d3d30);block(x-11,y+4.5,-s,16,11,9,0xeee2c6);part(cube,x-11,y+10,-s,16.6,6.6,6.6,0x944334,0,pi/4);
+   for(let q of [-1,1])block(x+q*3.23,y+15.5,-s,.1,1.9,1.9,0x2b2c33)
+  })
  }
  // Neckarfront and the yellow tower on the far bank, viewed across the bridge.
  let north=new T.Group();stage.add(north);r.blocks.push([2820,north]);
@@ -5586,6 +5720,7 @@ function makeRegion(r){
  for(let j=0;j<4;j++){block(X+7.6,Y+48,2849+j*3,.3,2,1.2,0x483e35);block(X-10-j*5,Y+39,2850,5,1,4,0xa89576)}
  flush(south);
  for(let [s,name] of roadStops){
+  if(express(s))continue;
   let at=s===2860?2846:s,p=roadPose(at),root=new T.Group();stage.add(root);r.blocks.push([at,root]);
   let label=sign(name,'#f3bf44','#241e25');own(label.map);own(label);
   for(let side of [-1,1]){
@@ -5594,20 +5729,73 @@ function makeRegion(r){
   }
   flush(root)
  }
- for(let j=0;j<9;j++){
-  let o=new T.Group();stage.add(o);
+ // Nine cars run the whole route towards you. The rest belong to the expressway, on both carriageways.
+ // Up close they are the cars of the town, sharing its geometry; phones keep the simple bodies.
+ const models=lite||typeof cars==='undefined'?[]:cars.filter(c=>c.type<4&&c.ai);
+ for(let j=0;j<(lite?20:27);j++){
+  let o=new T.Group(),way=j<9||j%2?-1:1,lorry=j>8&&j%6<2,fast=!lorry&&j>8&&j%6>3;stage.add(o);r.traffic.push({o,s:-1e5,i:j,own:j<9,way,lorry,fast,len:lorry?7.6:4.4,cruise:lorry?21.5:fast?37+j%4:26.5,v:0,u:0,h:0,side:0});
+  if(!lorry&&models.length){let t=r.traffic.at(-1),near=models[(j*5)%models.length].o.clone(true),people=[];near.traverse(o=>{if(o.isSkinnedMesh)people.push(o)});for(let q of people)q.removeFromParent();near.visible=false;stage.add(near);t.near=near}
+  if(lorry){
+   let tone=[0xd8c9a4,0x2f6e8e,0xb5482f,0x4f7a4c][(j>>1)%4];
+   block(0,2.2,1.1,2.42,2.7,7.6,tone);block(0,3.57,1.1,2.46,.08,7.64,0xe9e5d8);block(0,1.55,-3.95,2.3,2.2,1.9,0xe8e3d4);block(0,2.05,-4.92,2.05,.85,.08,0x26313b);block(0,.62,.4,1.3,.35,9,0x25262b);block(0,.62,-4.93,2.3,.35,.12,0x3a3c42);block(0,.62,4.85,2.3,.22,.12,0x3a3c42);block(0,2.25,4.92,.06,2.5,.04,0x25262b);block(0,.98,4.93,.6,.16,.04,0xf3ead0);
+   for(let t of [-1,1]){block(t*1.17,2.05,-4.1,.05,.7,.95,0x26313b);block(t*.88,.72,-5.01,.34,.24,.06,0xffefd5);block(t*.92,1.02,4.94,.46,.24,.06,0xcd2c23);block(t*.62,2.25,4.92,.05,2.3,.04,0xe9e5d8);block(t*1.23,2.3,1.1,.03,.5,6.9,0xf3ead0);for(let z of [-3.6,2.2,3.5])part(round,t*1.0,.48,z,.48,.34,.48,0x201e24,0,0,pi/2)}
+   flush(o);continue
+  }
   block(0,.64,0,1.85,.81,4.3,[0x9e3030,0xc8bc9c,0x285678,0xefb745][j%4]);block(0,1.21,.13,1.59,.61,2.29,0x303743);block(0,1.54,.13,1.65,.1,2.36,0xb4ada1);
   for(let t of [-1,1]){block(t*.62,.71,-2.16,.41,.19,.06,0xffefd5);block(t*.62,.71,2.16,.4,.18,.06,0xcd2c23);for(let z of [-1.34,1.34])part(round,t*.88,.36,z,.36,.19,.36,0x201e24,0,0,pi/2)}
-  flush(o);r.traffic.push({o,s:0})
+  flush(o)
+ }
+ // Puddles belong on the tar only: a mask of the carriageways, 256 m wide, along the whole route.
+ if(!lite){
+  let cv=tbCanvas(512,2048),c=cv.getContext('2d'),X=x=>(x+128)*2,Y=s=>(3100-s)*2048/6200;c.fillStyle='#00f';c.fillRect(0,0,512,2048);c.fillStyle='#000';
+  for(let side of [-1,1]){c.beginPath();for(let k=0;k<2;k++)for(let i=0;i<=1536;i++){let s=-3072+4*(k?1536-i:i),e=express(s);c.lineTo(X(routeLine(s)[0]+side*(k?1.5*e:4.7+7*e)),Y(s))}c.fill()}
+  let m=own(new T.CanvasTexture(cv));m.flipY=false;mirrorPass.uniforms.mask.value=m;mirrorPass.uniforms.sheet.value.set(128,3100,256,6200)
  }
  let hoop=own(new T.TorusGeometry(4,.115,6,40)),m=own(new T.MeshBasicMaterial({color:0x4bf9db}));
  r.gate=new T.Mesh(hoop,m);stage.add(r.gate)
 }
 function tourMessage(r,s){r.note=s;r.until=r.elapsed+3}
-function tourHit(r,loss){
+// Cars on the regional road. u is measured to the right of the centre line as seen by the player.
+function roadFlow(r,dt){
+ const d=r.dir,cars=r.traffic;
+ if(!r.flow){r.flow=1;for(let t of cars){t.wait=t.own?0:(t.i-9)*.12;t.s=t.own?(t.i*687+345)%6200-3100:-1e5;t.v=t.cruise;t.u=t.way*roadLane(t.s);t.h=t.side=0}}
+ for(let t of cars){
+  let D=t.way*d;
+  if(t.s< -9e4){
+   // Enter in the haze, never next to another car of the same lane.
+   if((t.wait-=dt)>0)continue;
+   let s=r.s+d*(t.way<0||r.v>t.cruise?415:-150),out=junctionsB28[D>0?2:0][0];
+   if(t.i%3===0)for(let [c] of D>0?junctionsB28:[...junctionsB28].reverse())if((c-s)*D>RAMP+90){out=c;break}
+   t.wait=.4;
+   if(s<290||s>2188||(out-s)*D<RAMP+60||cars.some(o=>o!==t&&o.way===t.way&&abs(o.s-s)<34+(t.i*13)%40&&o.fast===t.fast))continue;
+   Object.assign(t,{s,out,v:t.cruise,u:t.way*roadLane(s,t.fast),h:0,side:0})
+  }
+  let e=express(t.s),left=t.own?1e9:(t.out-t.s)*D,want=t.own?12+t.i%4+(12+t.i%3)*e:left<RAMP?14:t.cruise;
+  // Keep a distance to whoever drives ahead in the same lane, the player included.
+  let room=(s,u,v,len)=>{let gap=(s-t.s)*D-(t.len+len)/2;if(gap>-3&&gap<7+t.v*.95&&abs(u-t.u)<1.9)want=min(want,max(0,v+(gap-6)*.55))};
+  for(let o of cars)if(o!==t&&o.way===t.way&&!o.side)room(o.s,o.u,o.v,o.len);
+  if(t.way>0)room(r.s,r.offset,max(0,r.v),4.4);
+  t.v+=clamp(want-t.v,-13*dt,3.2*dt);
+  if(t.side||left<=0){t.side+=t.v*dt;t.s=t.out}else t.s+=D*t.v*dt*cos(roadPose(t.s).a);
+  if(t.own){if(abs(t.s)>3100)t.s-=Math.sign(t.s)*6200}
+  let lane=roadLane(t.s,t.fast&&left>RAMP+190),R=left<RAMP&&!t.own?rampAt(t.s):null;
+  if(R){lane=max(7.5,R.u);t.h=R.h}else t.h=0;
+  let to=t.way*lane-t.u,rate=t.own||R?1e3:2.1;t.u+=clamp(to,-rate*dt,rate*dt);
+  let g=(t.s-r.s)*d;
+  if(!t.own&&(t.side>130||g>540||g<(t.way>0?-240:-70))){t.s=-1e5;t.wait=1+(t.i*7)%5;continue}
+  // Contact with the player.
+  let len=(t.len+4.4)/2,over=1.9+(t.lorry?.25:0)-abs(t.u-r.offset);
+  if(abs(g)>=len||over<=0||t.side||abs(t.s)>2700)continue;
+  if(t.way<0){tourHit(r,28);continue}
+  if(over<.75){r.offset+=Math.sign(r.offset-t.u)*over;r.vx*=-.3;tourHit(r,7,'Seitenspiegel! Abstand beim Überholen.',.86)}
+  else if(g>0){let push=r.v-t.v;if(push>5)tourHit(r,min(16,push),'Aufgefahren! Links ist frei.',1);r.v=min(r.v,t.v*.86);r.s-=d*(len-g)*min(1,dt*9)}
+  else t.v=min(t.v,max(0,r.v*.8))
+ }
+}
+function tourHit(r,loss,text,keep=.54){
  if(r.cool>0)return;
- r.cool=1.3;taleHurt(loss*.8);r.v*=.54;r.load=max(0,r.load-loss);
- tourMessage(r,loss>10?'Gegenverkehr! Rechts halten.':'Bankett · zurück auf die Straße')
+ r.cool=1.3;taleHurt(loss*.8);r.v*=keep;r.load=max(0,r.load-loss);
+ tourMessage(r,text?text:loss>10?'Gegenverkehr! Rechts halten.':'Bankett · zurück auf die Straße')
 }
 function tourTick(r,dt,f,input,boost,brake){
  let c=ride,old=r.v,p=roadPose(r.s),d=r.dir;
@@ -5615,7 +5803,7 @@ function tourTick(r,dt,f,input,boost,brake){
  r.turn+=(input*(.67+.33*input*input)-r.turn)*(1-Math.exp(-dt*(input?8:13)));steeringStep(c,input,dt);
  let power=boost&&f>0&&!brake;
  rush+=((power?1:0)-rush)*(1-Math.exp(-dt*4));
- let top=power?51:36,gas=9.6+6*rush;
+ let e=express(r.s),top=(power?51:36)+(power?11:9)*e,gas=9.6+6*rush+2.5*e;
  r.v+=dt*(f*(f*r.v<0?22:gas)-r.v*(f?.095:.48)-9.8*d*p.grade*min(1,abs(r.v)/3));
  if(brake)r.v=Math.sign(r.v)*max(0,abs(r.v)-dt*29);
  r.v=clamp(r.v,-8,max(top,old-dt*9));
@@ -5625,17 +5813,16 @@ function tourTick(r,dt,f,input,boost,brake){
  let target=r.turn*(3.3+speed*.14)*Math.sign(r.v)-clamp(bend*speed*speed*.105,-5,5);
  r.vx+=clamp((target-r.vx)*(1-Math.exp(-dt*(brake?3.5:6.7))),-dt*11,dt*11);
  r.offset+=r.vx*dt*min(1,speed/3);
- if(abs(r.offset)>3.92){r.offset=clamp(r.offset,-3.91,3.91);r.vx*=-.42;if(speed>8)tourHit(r,9)}
- r.s=clamp(r.s+ds,-2900,2900);
+ // The lane carries the car along where the road widens. Rails bound the carriageway, slip roads leave a gap without harm.
+ let next=clamp(r.s+ds,-2900,2900);r.offset+=roadLane(next)-roadLane(r.s);
+ let low=-3.91+6.36*e,high=3.91+7.29*e;
+ if(r.offset<low-.01||r.offset>high+.01){let right=r.offset>high;r.offset=clamp(r.offset,low,high);r.vx*=-.42;if(speed>8&&(!e||e===1&&!(right&&rampAt(r.s))))tourHit(r,9,e?'Leitplanke! Zurück auf die Spur.':'')}
+ r.s=next;
  if(abs(r.s)>=2900)r.v=0;
  c.v=r.v;c.braking=brake||f*old<0;c.gear=clamp(1+Math.floor(speed/10),1,5);
  sway(c,angle(q.a-p.a)+r.turn*.32*dt,dt,f,brake);
  for(let w of c.rims)w.rotation.x-=r.v*dt/.362;
- for(let [i,t] of r.traffic.entries()){
-  let at=(((i*687+345-r.elapsed*(12+i%4)*d)+3100)%6200+6200)%6200-3100;
-  t.s=at;
-  if(abs(at-r.s)<4.4&&abs(r.offset+1.93)<1.9&&abs(at)<2700)tourHit(r,28)
- }
+ roadFlow(r,dt);
  let spec=tours[r.mode],left=(roadStops[r.goal][0]-r.s)*d;
  // Free drives run straight into the town they lead to.
  if(r.mode<2&&(r.goal===9||r.goal===4)){if(left<(r.goal===9?44:110))arriveTour(r);return}
@@ -5650,7 +5837,7 @@ if(spec[5]&&r.elapsed>spec[5]){r.failed=r.done=true;return}
   if(++r.leg===spec[3].length){r.done=true;return}
   let was=r.goal;r.goal=spec[3][r.leg];r.start=r.s;
   let dir=Math.sign(roadStops[r.goal][0]-r.s);
-  if(dir!==d){r.dir=dir;r.offset=1.95;r.vx=0;fresh=true}
+  if(dir!==d){r.dir=dir;r.offset=roadLane(r.s);r.vx=0;r.flow=null;fresh=true}
   tourMessage(r,roadStops[was][1]+' ✓ · Weiter nach '+roadStops[r.goal][1])
  }
 }
@@ -5677,8 +5864,15 @@ function tourView(r,dt){
  crewUp(c,8);
  for(let [s,o] of r.blocks)o.visible=abs(r.s-s)<(lite?550:760);
  for(let t of r.traffic){
-  let s=t.s;t.o.visible=abs(s-r.s)<235&&abs(s)<2700;
-  if(t.o.visible){let b=roadPose(s);t.o.position.set(b.x-1.93*d,b.y,b.z);t.o.rotation.set(-d*Math.atan(b.grade),-b.a+(d>0?pi:0),0,'YXZ')}
+  let s=t.s;t.o.visible=abs(s-r.s)<(express(s)?430:235)&&abs(s)<2700;
+  if(t.o.visible){
+   let b=roadPose(s),D=t.way*d,turn=0;
+   // On the way out: along the slip road, then over the bridge road and away.
+   if(t.h&&!t.side){let q=rampAt(s+D*3);turn=q?atan2(q.u-abs(t.u),3)*.9:0}
+   if(t.side)turn=pi/2*min(1,t.side/7);
+   t.o.position.set(b.x+(t.u+t.way*t.side)*d,b.y+t.h+.1*max(0,abs(t.u)+t.side-45),b.z);
+   t.o.rotation.set(t.side?.1*(abs(t.u)+t.side>45):D*Math.atan(b.grade),-b.a+(D>0?0:pi)-turn,0,'YXZ')}
+  if(t.near){let close=t.o.visible&&abs(s-r.s)<95;t.near.visible=close;if(close){t.o.visible=false;t.near.position.copy(t.o.position);t.near.position.y+=.045;t.near.rotation.copy(t.o.rotation);t.near.children.forEach(w=>{if(w.type==='Group')w.rotation.x-=t.v*dt/.362})}}
  }
  r.parts.forEach((boat,i)=>{boat.position.set(-15-i*19+5*sin(r.elapsed*.16+i),-19.71+.075*sin(r.elapsed*2+i),-2770-i*22);boat.rotation.set(.015*sin(r.elapsed+i),1.37+.1*sin(i+r.elapsed*.18),.028*cos(r.elapsed+i))});
  let g=roadPose(roadStops[r.goal][0]);r.gate.position.set(g.x,g.y+.18,g.z);r.gate.rotation.y=-g.a;r.gate.visible=abs(r.s+g.z)<230&&!r.done;
@@ -5719,7 +5913,7 @@ function tourFinish(r){
  ['Weitere Fahrten','Tübingen und Alb-Missionen',next],
  [r.failed?'Noch einmal':'Rückfahrt',r.failed?'Gleicher Auftrag':'Frei in Gegenrichtung fahren',()=>{
  if(r.failed){exitTour();startTour(r.mode);return}
- r.done=false;r.paid=false;r.pan=0;r.mode=r.dir>0?1:0;r.goal=r.dir>0?0:9;r.dir*=-1;r.start=r.s;r.leg=0;r.v=r.vx=r.elapsed=r.until=r.clock=0;r.offset=1.95;fresh=true
+ r.done=false;r.paid=false;r.pan=0;r.mode=r.dir>0?1:0;r.goal=r.dir>0?0:9;r.dir*=-1;r.start=r.s;r.leg=0;r.v=r.vx=r.elapsed=r.until=r.clock=0;r.offset=roadLane(r.s);r.flow=null;fresh=true
  }]])
 }
 function tourFrame(dt){
