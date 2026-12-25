@@ -4172,7 +4172,7 @@ if(expanded){c.save();c.scale(c.canvas.width/400,c.canvas.width/400);c.font='9px
 $('place').textContent=hiding(p)?'Spreuerhofstraße':hypot(p.x+126,p.z+25.35)<12?'Gartentor':hypot(p.x-60,p.z+106.1)<8?'Zunftbrunnen':dist(p,{x:200,z:146})<11?'Tübinger Tor':plaza(p)?'Marktplatz':localPlace(p.x,p.z)||roadAt(p.x,p.z)[0]?.name||'Reutlingen · Altstadt';if(greyAt(p.x,p.z))$('place').textContent+=' · beige';
 $('speed').innerHTML=ride?Math.round(abs(ride.v)*3.6)+' <small>KM/H</small>':'';
 $('stars').innerHTML='<b>'+'★'.repeat(wanted)+'</b>'+'☆'.repeat(3-wanted)+(wanted&&hiddenTime?' <small>'+Math.ceil((15-hiddenTime)/(hiding(p)?9:1))+'s</small>':'');
-$('prompt').innerHTML=!ride&&nearest()?'<b>'+(touch?'EIN':'E / F')+'</b> Einsteigen':nearBiz>=0&&!owns(nearBiz)&&(!ride||abs(ride.v)<6)?'<b>E</b> '+trade[nearBiz][0]+' · '+trade[nearBiz][1]+' DM':ride&&atGarage()&&abs(ride.v)<6?'<b>E</b> Garage · Lack, Wagen, Turbo':'';
+$('prompt').innerHTML=!ride&&nearest()?'<b>'+(touch?'EIN':'E')+'</b> Einsteigen':nearBiz>=0&&!owns(nearBiz)&&(!ride||abs(ride.v)<6)?'<b>E</b> '+trade[nearBiz][0]+' · '+trade[nearBiz][1]+' DM':ride&&atGarage()&&abs(ride.v)<6?'<b>E</b> Garage · Lack, Wagen, Turbo':'';
 $('cash').innerHTML=book.cash.toLocaleString('de-DE')+' DM'+(book.vivid?'':'<small>Neon '+litCount()+'/'+quarters.length+'</small>');$('turbo').style.setProperty('--fill',ride?turbo:0);$('turbo').hidden=!ride;$('turbo').classList.toggle('hot',boosting);
 $('chain').innerHTML=chain?'<b>'+chainText+'</b> '+Math.round(chain)+(chainBonus>1?' <i>×'+chainBonus+'</i>':''):time<flashUntil?chainText:'';
 $('arrest').style.setProperty('--fill',busted/3);$('arrest').hidden=!busted;$('flash').style.opacity=flash;
@@ -4209,7 +4209,12 @@ const fullPC=$('fullPC');
 fullPC.hidden=!document.fullscreenEnabled;
 fullPC.onclick=async()=>{
  try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}
- catch{fullPC.title='Vollbild im Browser über das Menü aktivieren';if(active)toast(fullPC.title)}
+ catch(err){
+  console.warn('Vollbild',err.message);
+  fullPC.title='Browser-Vollbild · '+(/Mac/.test(navigator.platform)?'Ctrl + ⌘ + F':'F11');
+  fullPC.firstChild.textContent=fullPC.title+' ';
+  if(active)toast(fullPC.title)
+ }
 };
 document.addEventListener('fullscreenchange',()=>{
  let full=!!document.fullscreenElement;
@@ -4642,7 +4647,8 @@ function tbTick(t,dt,f,input,boost,brake){
   if(clear(x+dx,z))p.x+=dx;if(clear(p.x,z+dz))p.z+=dz
  }else{
   c.braking=brake||f*c.v<0;
-  let power=f>0&&boost&&!brake;rush+=(+power-rush)*(1-Math.exp(-dt*4));
+  c.gear=clamp(1+Math.floor(abs(c.v)/9),1,5);
+  let power=f>0&&!!boost&&!brake;rush+=(+power-rush)*(1-Math.exp(-dt*4));
   c.v+=dt*(f*(f*c.v<0?15:7.8+6*rush)-c.v*(f?.19:.4));
   if(brake)c.v=Math.sign(c.v)*max(0,abs(c.v)-dt*19);
   c.v=clamp(c.v,-8,32+10*rush);
