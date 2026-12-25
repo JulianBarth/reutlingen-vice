@@ -4325,6 +4325,18 @@ function makeRegion(r){
   for(let j=0;j<rows;j++){
    let H=h-1.6-j*3;
    local(0,H-1.03,4.52,w,.15,.13,0x8e6953);
+   // The two corner houses frame the bridge when leaving Tübingen.
+   if(abs(x)===11&&z<-2855){
+    let face=-Math.sign(x);
+    local(face*w/2,H-1.03,0,.19,.15,9,0x8e6953);
+    for(let d of [-3,0,3]){
+     local(face*(w/2+.04),H,d,.14,1.76,1.36,0xffefd0);
+     local(face*(w/2+.13),H,d,.08,1.54,1.12,0x344653);
+     local(face*(w/2+.19),H,d,.06,1.54,.08,0xffefd0);
+     local(face*(w/2+.19),H+.25,d,.06,.08,1.12,0xffefd0);
+     for(let f of [-1,1])local(face*(w/2+.06),H,d+f*.91,.15,1.67,.43,0x40655a);
+    }
+   }
    for(let i=0;i<n;i++){
     let u=((i+.5)/n-.5)*w;
     local(u,H,4.54,1.26,1.66,.14,0xfff0cc);local(u,H,4.64,1.02,1.44,.09,(i+j+k)%5?0x314254:0xa48b62);
@@ -4438,11 +4450,11 @@ function makeRegion(r){
  for(let j=0;j<4;j++){block(X+7.6,Y+48,2849+j*3,.3,2,1.2,0x483e35);block(X-10-j*5,Y+39,2850,5,1,4,0xa89576)}
  flush(south);
  for(let [s,name] of roadStops){
-  let p=roadPose(s),root=new T.Group();stage.add(root);r.blocks.push([s,root]);
+  let at=s===2860?2846:s,p=roadPose(at),root=new T.Group();stage.add(root);r.blocks.push([at,root]);
   let label=sign(name,'#f3bf44','#241e25');own(label.map);own(label);
   for(let side of [-1,1]){
-   block(p.x+side*6.4,p.y+1.3,-s,.12,2.6,.12,0x898983);
-   block(p.x+side*6.4,p.y+2.75,-s,3.8,.89,.12,label,-p.a)
+   block(p.x+side*6.4,p.y+1.3,-at,.12,2.6,.12,0x898983);
+   block(p.x+side*6.4,p.y+2.75,-at,3.8,.89,.12,label,-p.a)
   }
   flush(root)
  }
