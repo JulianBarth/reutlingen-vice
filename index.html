@@ -139,7 +139,7 @@ body.touch #panel h2{font-size:22px}body.touch #panel>p:last-child{display:none}
 <text x="31" y="290" textLength="493" lengthAdjust="spacingAndGlyphs" font-size="178" fill="url(#rose)" stroke="url(#rose)">VICE</text></g>
 <text fill="#fff6de" x="0" y="342" font-size="23" letter-spacing="5" textLength="462" lengthAdjust="spacingAndGlyphs">SONNE · NEON · SPÄTZLE</text>
 </svg>
-<button id="play" disabled>STADT WIRD GEBAUT …</button><button disabled id="sunday">▶　SONNTAGSRUHE MIT OMA</button> <button id="share">↗ SPIEL TEILEN</button><div id="edition">V 1.5　 /　 REUTLINGEN 1986</div></div><nav id="views" aria-label="Ansicht wechseln"><button id="prev" aria-label="Vorige Ansicht">‹</button><span id="viewname">Wilhelmstraße</span><button id="next" aria-label="Nächste Ansicht">›</button></nav></section>
+<button id="play" disabled>STADT WIRD GEBAUT …</button><button disabled id="sunday">▶　SONNTAGSRUHE MIT OMA</button> <button id="share">↗ SPIEL TEILEN</button><div id="edition">V 1.5.1　 /　 REUTLINGEN 1986</div></div><nav id="views" aria-label="Ansicht wechseln"><button id="prev" aria-label="Vorige Ansicht">‹</button><span id="viewname">Wilhelmstraße</span><button id="next" aria-label="Nächste Ansicht">›</button></nav></section>
 <section hidden id="hud"><canvas id="glass" hidden width="1280" height="720"></canvas><div id="coach" hidden></div><div id="fm" hidden></div><div id="dial" hidden></div><canvas id="map" width="400" height="400"></canvas><div id="place"></div><div id="stars"></div><div id="speed"></div><div id="goal"></div><div id="msg"></div><div id="prompt"></div><div id="tips"><b>J</b> Autotelefon · <b>Y</b> Kontrollpunkt<br><b>I</b> Cockpit · <b>U</b> Automatik / Manuell<br><b>, / .</b> Gänge<br><b>W + Leertaste</b> Burnout im Stand<br><b>WASD / Pfeile</b> Bewegen & fahren<br><b>Shift</b> Turbo · zu Fuß Sprint<br><b>Leertaste</b> Handbremse, driften<br><b>E / F</b> Ein- & aussteigen, Garage<br><b>Maus</b> Umsehen · <b>Esc</b> Maus lösen<br><b>O</b> Radio · <b>B</b> Hupen · <b>C</b> Tanzen · <b>P</b> Regen · <b>V</b> Brezel werfen · <b>N</b> Ton<br><b>T</b> Abendrot / Neonnacht · <b>X</b> Kamera<br><b>L</b> Heim: Villa Karle<br><b>M</b> Brezel-Express · <b>K</b> Zum Zug<br><b>Q</b> Auftrag abbrechen · <b>R</b> Startpunkt<br><b>Tab</b> Stadtplan · <b>G</b> Grafik · <b>H</b> Hilfe</div><button id="help">?</button><div id="cash"></div><div id="rank"></div><div id="tasks" hidden></div><div id="rankup" hidden></div><div id="talk" hidden></div><div id="place2"></div><div id="credits" hidden><div><h1>REUTLINGEN VICE</h1><p>Karle <i>als er selbst</i></p><p>Erwin „Don“ Maultasche <i>in Beige</i></p><p>Oma <i>Stromversorgung</i></p><p>Frau Häberle <i>Reinigung</i></p><p>Der Fremde im weißen Anzug <i>du</i></p><p>Schafe <i>Mäh</i></p><p>Kein Flamingo kam zu Schaden.</p><p>Gartenzwerge schon.</p><h2>Ade, und fahr rechts!</h2></div></div><div id="turbo" hidden></div><div id="chain"></div><div id="arrest" hidden>VERHAFTUNG</div><div id="flash"></div><div id="panel" hidden></div><div id="touch"><div id="stick" aria-label="Lenken und gehen"><i></i></div><button id="tGas" data-key="KeyW">GAS</button><button id="tBrake" data-key="KeyS">BREMSE<br>RÜCK</button><button id="tDrift" data-key="Space">DRIFT</button><button id="tTurbo" data-key="ShiftLeft">TURBO</button><button id="tUse" aria-label="Ein- und aussteigen, Garage">EIN<br>AUS</button><button id="tHorn" data-press="KeyB">HUPE</button><div id="tBar"><button data-press="KeyJ" aria-label="Autotelefon">📱</button><button data-press="Tab" aria-label="Stadtplan">🗺</button><button id="tMore" aria-label="Menü">☰</button></div><button id="tSkip" data-press="Space">Weiter ▸▸</button><button id="tShot" data-press="Enter">FOTO</button><button id="tLook">LOOK</button><button id="tFocus" data-press="KeyV">FOKUS</button><button id="tBack" data-press="KeyX">✕</button></div></section>
 <button id="sound" aria-label="Ton umschalten"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><path fill="white" d="M3 10H7L12 6V18L7 14H3Z"/><path id="waves" d="M16 9Q19 12 16 15M19 6Q25 12 19 18"/><path id="muteLine" d="M16 10L21 15M21 10L16 15"/></svg></button>
 <div id="error"></div>
@@ -1254,7 +1254,7 @@ if(dice(9)<.4){let k=t>.5?-1.6:1.6,x=X+cos(r)*k,z=Z-sin(r)*k;put(pipe,x,p[1]+1.1
 if(!rt&&size>320){let [X,Z]=[0,1].map(k=>outline.reduce((s,p)=>s+p[k],0)/outline.length),y=max(...planes.flat().map(r=>r[2]))*.1+lift;
 let odd=false;for(let i=0,j=outline.length-1;i<outline.length;j=i++)if((outline[i][1]>Z)!==(outline[j][1]>Z)&&X<(outline[j][0]-outline[i][0])*(Z-outline[i][1])/(outline[j][1]-outline[i][1])+outline[i][0])odd=!odd;
 if(odd)for(let k of [-1,1])box(X+k*2,y+.65,Z,2.4,1.3,1.8,0x9b9a98,0,dice(9))}}
-await loading('FASSADEN & DÄCHER …');geo.lots.forEach((l,i)=>(l[8]==home.id||l[8]==24057386&&l[0].length===7)&&l.length>9?0:l.length>9?makeHouse(l,i):makeLot(l,i));floorY=null;roofFinish();
+await loading('FASSADEN & DÄCHER …');geo.lots.forEach((l,i)=>(l[8]===43447332||l[8]==home.id||l[8]==24057386&&l[0].length===7)&&l.length>9?0:l.length>9?makeHouse(l,i):makeLot(l,i));floorY=null;roofFinish();
 // Old-town landmarks after photographs of 2012-2026 (Wikimedia Commons). Proportions follow the survey, small parts are simplified.
 const rubble=paint(1024,1024,c=>{c.fillStyle='#8d7c68';c.fillRect(0,0,1024,1024);
 for(let y=0,r=0;y<1024;r++){let h=26+rand()*26|0;if(y+h>1010)h=1024-y;for(let x=0;x<1024;){let w=34+rand()*78|0;if(x+w>1000)w=1024-x;c.fillStyle=pick(['#a08d74','#b39d80','#977f66','#a98a6c','#8d8375','#c0ab8c','#9a7562','#b7a68f']);c.beginPath();c.roundRect(x+2,y+2,w-4,h-4,5+rand()*7);c.fill();c.fillStyle='#ffffff18';c.fillRect(x+6,y+3,w-12,3);x+=w}y+=h}
@@ -1433,6 +1433,80 @@ put(drum,gx,18.55,.28,1.28,.16,1.28,0x2c2628,pi/2);put(drum,gx,18.55,.38,1.12,.0
 // Small dormers
 for(let [x,y] of [[-18.5,1],[-14,1],[-16,2],[2,1],[8,1],[14.5,1],[5,2.3],[12,2.3]]){let Y=8.6+y*2.6,Z=-.4-y*1.9;box(at(x),Y+.55,Z-.6,1.5,1.05,1.9,0x7c4a3b);smallWindow(at(x),Y+.55,Z+.36,1,.7,0xffffff,0x7c4a3b);box(at(x),Y+1.2,Z-.5,1.9,.12,2.5,tiles.get(0xb5543e),.3)}
 });
+// Gartentor, OSM 43447332. Local x follows Krämerstraße through the tower.
+// LoD2 gives a short ridge at 26.4 m and eaves around 21.5 m.
+district(0,0,-126,-25.35,-.225,1,()=>{
+const oak=0x66332c,sand=0xc6aa88,arch=ogive(4.6,3.05,2.1,-.8);
+const base=stonePlate([[-4.5,-.8],...arch,[4.5,-.8],[4.5,6],[-4.5,6]],7.6);
+put(base,-3.8,0,0,1,1,1,dressed,0,pi/2);
+for(let s of [-1,1])solid(0,s*3.4,7.6,2.2,21.5);
+box(0,12,0,7.6,12,9,ochre);
+box(0,19.7,0,8,3.5,9.4,0xeee2cf);
+// The stone surround follows the same pointed arch as the opening.
+const rim=stonePlate([...ogive(5.5,3.05,2.6,-.6),...ogive(4.6,3.05,2.1,-.6).reverse()],.18);
+for(let s of [-1,1]){
+put(rim,s*3.79,0,0,1,1,1,sand,0,s*pi/2);
+for(let t of [-1,1]){
+for(let i=0;i<18;i++)put(trimCube,s*(3.52-.14*(i%2)),.49+i,t*(4.08+.14*(i%2)),.64+.28*(i%2),.97,.92-.28*(i%2),i%3?0xab9377:sand);
+}
+box(s*1.95,23,s*.82,.68,4,.72,sand);
+box(s*1.95,25,s*.82,.85,.18,.89,0x714939)
+}
+// Four elevations, with paired lights between the diagonal braces.
+for(let side=0;side<4;side++){
+let a=side*pi/2,r=side%2?4:4.7,w=side%2?9.4:8;
+const beam=(u,y,v,b,h,d,c,tilt=0)=>put(trimCube,cos(a)*u+sin(a)*(r+v),y,cos(a)*(r+v)-sin(a)*u,b,h,d,c,0,a,tilt);
+for(let y of [17.98,19.24,20.86,21.4])beam(0,y,.04,w+.25,.19,.19,oak);
+for(let i=-4;i<=4;i++)beam(i*w/8,19.7,.04,.16,3.55,.18,oak);
+for(let i=-4;i<4;i++){
+let u=(i+.5)*w/8;
+beam(u,18.61,.045,.14,hypot(w/8,1.26),.14,oak,(i%2?1:-1)*atan2(w/8,1.26));
+if(abs(i+.5)===1.5||abs(i+.5)===2.5){
+beam(u,20.05,.05,w/8-.14,1.46,.08,0x35414a);
+beam(u,20.05,.11,.06,1.45,.05,trim);beam(u,20.32,.11,w/8-.16,.06,.05,trim)
+}else beam(u,20.05,.04,.14,hypot(w/8,1.62),.15,oak,Math.sign(u)*atan2(w/8,1.62))
+}
+for(let [u,y,b,h] of [[0,16.3,.58,.76],[-1.42,14.7,.72,1.08],[1.42,14.7,.72,1.08],[-1.42,10,.64,.98],[1.42,10,.64,.98],[0,7.5,.4,.72]]){
+beam(u,y,-.19,b+.26,h+.25,.12,sand);beam(u,y,-.11,b,h,.07,0x302d2a);
+beam(u,y-h/2,-.08,b+.32,.1,.25,0x998672);
+if(!lite)beam(u,y,-.05,.05,h,.05,oak)
+}}
+box(0,21.51,0,8.85,.19,10.18,oak);
+const hip=new T.CylinderGeometry(1,1,1,4,1,false,pi/4),p=hip.attributes.position;
+for(let i=0;i<p.count;i++){
+let top=p.getY(i)>0;
+p.setXYZ(i,top?0:p.getX(i)*6.26,top?26.4:21.59,p.getZ(i)*(top?1.84:7.2))
+}
+hip.computeVertexNormals();put(hip,0,0,0,1,1,1,tiles.get(0xb5543e))
+});
+// Zunftbrunnen at Oberamteistraße. Twelve bronze niches around a fluted column.
+const mappedFountains=[[13.2,31.6],[60,-106.1]];
+function guildFountain(x,z){
+district(0,0,x,z,0,1,()=>{
+const patina=0x41574c,edge=0x866944,brass=0xc59655;
+for(let [y,r,h,c] of [[.06,1.46,.15,0x82766c],[.54,1.04,1,patina],[1.02,1.23,.1,edge],[1.4,.91,.75,0x352f26],[1.81,1.22,.1,edge],[2.25,.44,.84,patina],[2.04,.55,.09,edge],[2.68,.53,.09,edge]])
+put(drum,0,y,0,r,h,r,c);
+for(let i=0;i<12;i++){
+let a=i*pi/6;
+const part=(g,u,y,r,w,h,d,c,tilt=0)=>put(g,r*sin(a)+u*cos(a),y,r*cos(a)-u*sin(a),w,h,d,c,0,a,tilt);
+part(trimCube,.28,1.41,1.04,.055,.73,.32,patina);
+part(trimCube,0,2.3,.44,.052,.77,.06,edge);
+let lean=(i%3-1)*.21;
+part(trimCube,0,1.4,1.06,.15,.29,.12,brass,lean);
+part(lite?trimCube:ball,-lean*.18,1.61,1.07,lite?.135:.08,lite?.155:.096,lite?.135:.083,brass);
+for(let s of [-1,1]){
+part(trimCube,s*.055,1.18,1.07,.062,.23,.08,edge,s*.08);
+part(trimCube,s*.122,1.43,1.09,.052,.22,.07,brass,s*(.42+i%3*.38));
+}
+if(!lite){
+part(trimCube,.19,1.47,1.16,.028,.34,.03,edge,-.25);
+part(trimCube,.23,1.63,1.16,i%2?.13:.06,.055,.05,brass);
+part(trimCube,0,1.09,1.08,.48,.045,.28,edge)
+}}
+solid(0,0,2.15,2.15,2.73)
+})
+}
+guildFountain(...mappedFountains[1]);
 district(72,0,200,145.6,-0.215,1,()=>{
 // Tübinger Tor: ochre tower with grey quoins, timbered inner face with clock, gabled outer arch, oak gallery and copper lantern.
 const quoin=[0x9d9384,0x8b8174,0xa79c8b],dado=8.1;
@@ -1621,7 +1695,43 @@ const signals=[],lampInk=[0,1].map(()=>[0x3a1b1e,0x3d3118,0x17331f].map(c=>new T
 function signalState(g){let t=(clock.value+(g?10:0))%20;return t<7.6?2:t<9.2?1:0}
 function signalStep(){for(let g of [0,1]){let on=signalState(g);for(let j=0;j<3;j++)lampInk[g][j].color.copy(j===on?lampOn[j]:lampOff[j])}}
 const go=new T.MeshBasicMaterial({color:0x35ff8a}),halt=new T.MeshBasicMaterial({color:0xff3b2e});go.color.multiplyScalar(1.8);halt.color.multiplyScalar(1.8);
-for(let [k,x,z,dir] of geo.props){
+// Listplatz, facing the town with the station behind him. Shared meshes only.
+function listMonument(x,z){
+district(0,0,x,z,2.86,1,()=>{
+const green=0x456b5b,light=0x658976,shade=0x304c44;
+for(let [y,w,h,c] of [[.08,2.42,.22,0x897d73],[.28,2.08,.2,0xa29687],[.52,1.8,.29,0x978779],[1.56,1.52,1.8,0xc0ad98],[2.5,1.75,.14,0x887565],[2.63,1.94,.14,0xbda991],[2.76,1.55,.13,shade]])
+box(0,y,0,w,h,w,c);
+put(bit,0,1.74,.77,1.19,.28,.036,sign('FRIEDRICH LIST','#a59580','#342e27'));
+for(let s of [-1,1]){
+put(drum,s*.205,3.43,s*.1,.146,1.18,.16,shade,0,0,s*.08);
+orb(s*.25,2.91,s*.1+.09,.15,.11,.27,green);
+orb(s*.31,4.59,0,.16,.34,.19,green,0,0,s*.22);
+orb(s*.17,4.39+s*.1,.26,.32,.11,.12,light,0,0,s*.26);
+if(!lite)orb(s*.37,4.44-s*.1,.24,.1,.09,.11,light)
+}
+put(drum,0,3.95,-.08,.44,.68,.33,green);
+orb(0,4.51,0,.41,.61,.29,green);
+orb(0,5.21,.04,.235,.31,.235,light);
+orb(0,5.34,-.03,.25,.23,.23,shade);
+orb(0,5.2,.26,.054,.072,.062,light);
+put(drum,.72,4.68,.37,.025,1.12,.025,shade,0,0,-.96);
+solid(0,0,2.08,2.08,5.57)
+})
+}
+// Render names on both sides, using the existing shared sign atlas even on phones.
+const stopLabels=new Map(),placedStops=[];
+function stopPlate(x,z,a,name){
+placedStops.push([x,z]);
+if(!name)return;
+let label=name.replace(/^Reutlingen /,'').replace(/\s*\/\s*/g,'/').replace('Bstg. ','');
+if(!stopLabels.has(label)){
+let scale=texScale;texScale=1;
+stopLabels.set(label,sign(label,'#faf4db','#164c3a'));texScale=scale
+}
+put(bit,x,2.01,z,clamp(label.length*.082,.85,1.85),.29,.06,stopLabels.get(label),0,-a)
+}
+const fountainBasin=new T.CylinderGeometry(1,1.03,1,8);
+for(let [k,x,z,dir,stopName] of geo.props){
 let [s,d]=roadAt(x,z),a=s?s.a:0;
 if(k==='s'){ // signals are mapped on the carriageway: stand them on both kerbs
 if(!s||s.w<5||d>4)continue;let phase=abs(cos(a))>.707?0:1;signals.push({x,z,a,g:phase});
@@ -1636,10 +1746,11 @@ if(k==='b'){for(let j=-1;j<=1;j++)put(bit,x-sin(r)*j*.15,.46,z+cos(r)*j*.15,1.8,
 for(let q of [-1,1])put(bit,x+cos(r)*q*.75,.23,z+sin(r)*q*.75,.07,.46,.45,ink,0,-r);solid(x,z,1.8,.6,1,r)}
 else if(k==='l'){put(bit,x,2.6,z,.12,5.2,.12,steel);put(bit,x,5.2,z,.5,.12,.5,ink);put(bit,x,5.09,z,.4,.1,.4,glow);put(disc,x,.11,z,6.5,6.5,1,aura,-pi/2);solid(x,z,.2,.2,5)}
 else if(k==='w'){put(bit,x,.5,z,.36,.75,.36,0x3e5b4d);put(bit,x,.9,z,.42,.07,.42,ink);solid(x,z,.4,.4,.9)}
-else if(k==='h'){put(bit,x,1.35,z,.08,2.7,.08,steel);put(bit,x,2.5,z,.62,.62,.05,stopSign,0,-a);put(bit,x,1.45,z,.42,.6,.05,trim,0,-a);solid(x,z,.2,.2,2.7)}
+else if(k==='h'){stopPlate(x,z,a,stopName);put(bit,x,1.35,z,.08,2.7,.08,steel);put(bit,x,2.5,z,.62,.62,.05,stopSign,0,-a);put(bit,x,1.45,z,.42,.6,.05,trim,0,-a);solid(x,z,.2,.2,2.7)}
 else if(k==='p'){put(bit,x,.95,z,.62,.72,.42,0xf5c518);put(bit,x,.3,z,.3,.6,.3,0x4a4a50);put(bit,x,1.16,z,.44,.05,.44,ink);solid(x,z,.6,.45,1.3)}
 else if(k==='c'){for(let j=-2;j<=2;j++){let X=x+cos(a)*j*.8,Z=z+sin(a)*j*.8;if(wallHit(X,Z,.3)||!clearOfTraffic(X,Z,.3))continue;for(let q of [-1,1])put(bit,X-sin(a)*q*.32,.4,Z+cos(a)*q*.32,.05,.8,.05,0xb4b8bd);put(bit,X,.8,Z,.05,.05,.69,0xb4b8bd,0,-a);solid(X,Z,.1,.7,.8,a)}}
-else if(k==='f'&&hypot(x-13,z-31)>12&&hypot(x-48,z+111)>5){let c8=new T.CylinderGeometry(1,1.03,1,8);put(c8,x,.1,z,1.65,.2,1.65,dressed);put(c8,x,.42,z,1.35,.8,1.35,dressed);put(c8,x,.84,z,1.42,.12,1.42,0xa99b86);put(c8,x,.905,z,1.18,.02,1.18,0x16343a);put(c8,x,1.3,z,.3,.9,.3,dressed);for(let [y,r,h] of [[1.8,.4,.14],[2.4,.17,1.1],[2.95,.3,.14],[3.1,.22,.2]])put(drum,x,y,z,r,h,r,0xa99b86);put(cone,x,3.55,z,.2,.8,.2,0xa99b86);orb(x,3.98,z,.11,.13,.11,0xc9a14a);for(let j=0;j<4;j++)box(x+cos(j*pi/2)*.42,1.45,z+sin(j*pi/2)*.42,.4,.05,.05,ink,0,-j*pi/2);solid(x,z,2.6,2.6,2)}
+else if(k==='f'&&hypot(x-13,z-31)>12&&hypot(x-48,z+111)>5){mappedFountains.push([x,z]);let c8=fountainBasin;put(c8,x,.1,z,1.65,.2,1.65,dressed);put(c8,x,.42,z,1.35,.8,1.35,dressed);put(c8,x,.84,z,1.42,.12,1.42,0xa99b86);put(c8,x,.905,z,1.18,.02,1.18,0x16343a);put(c8,x,1.3,z,.3,.9,.3,dressed);for(let [y,r,h] of [[1.8,.4,.14],[2.4,.17,1.1],[2.95,.3,.14],[3.1,.22,.2]])put(drum,x,y,z,r,h,r,0xa99b86);put(cone,x,3.55,z,.2,.8,.2,0xa99b86);orb(x,3.98,z,.11,.13,.11,0xc9a14a);for(let j=0;j<4;j++)box(x+cos(j*pi/2)*.42,1.45,z+sin(j*pi/2)*.42,.4,.05,.05,ink,0,-j*pi/2);solid(x,z,2.6,2.6,2)}
+else if(k==='a'&&hypot(x+234.2,z-315)<1)listMonument(x,z);
 else if(k==='a'&&hypot(x-13,z-31)>12){box(x,.45,z,1,.9,1,0xa8957f);box(x,1.6,z,.42,1.5,.42,0x5d7568,0,x);orb(x,2.55,z,.27,.32,.27,0x5d7568);solid(x,z,1,1,2.6)}
 else if(k==='e'){put(bit,x,.75,z,.4,1.5,.28,0xe9ecee,0,-a);put(bit,x,1.2,z,.28,.3,.3,0x2f8f62,0,-a);solid(x,z,.4,.3,1.5)}}
 const needles=[0x34502f,0x2c4631,0x40592f].map(c=>new T.MeshStandardMaterial({roughness:.86,color:c})),fir=new T.ConeGeometry(1,1,9,1);
@@ -3793,10 +3904,28 @@ once(3,()=>atGarage()&&ride?openGarage():interact());once(2,honk);once(8,phone)}
 const map=$('map').getContext('2d');
 const atlas=document.createElement('canvas');atlas.width=4200*texScale;atlas.height=3840*texScale;
 const pen=atlas.getContext('2d');pen.scale(2*texScale,2*texScale);pen.translate(560,936);
+// Simplified OSM boundaries in local metres. Check bounds before testing edges.
+const localPlaces=[["Unter den Linden",[[-166,702],[-178,728],[-240,814],[-302,790],[-305,784],[-327,771],[-330,776],[-333,775],[-331,772],[-335,775],[-361,769],[-485,704],[-504,685],[-531,665],[-549,637],[-548,632],[-500,596],[-477,567],[-393,542],[-385,542],[-379,563],[-341,644],[-313,661],[-280,628]]],["Listplatz",[[-242,367],[-240,330],[-243,324],[-240,312],[-236,310],[-184,324],[-195,378],[-234,380],[-234,369]]],["Planie",[[-116,-283],[-112,-300],[-274,-326],[-276,-314]]],["Planie",[[-423,-338],[-282,-314],[-280,-327],[-421,-351]]],["Planie",[[-554,-362],[-433,-339],[-431,-354],[-552,-378]]],["Volkspark",[[818,251],[790,259],[776,235],[715,248],[719,271],[645,286],[606,288],[586,72],[688,45],[697,73],[731,72],[745,127],[788,202],[793,230],[806,239],[818,243]]],["Pomologie",[[406,92],[417,-11],[414,-55],[421,-83],[471,-177],[542,-119],[591,-94],[656,-75],[717,-66],[718,27],[478,83]]],["Ringelbachstraße Park",[[332,-554],[357,-562],[377,-655],[322,-671]]],["Bürgerpark",[[244,220],[206,271],[178,275],[162,292],[152,313],[142,321],[133,336],[135,350],[226,368],[266,379],[267,373],[256,361],[257,316],[348,301],[345,276],[338,251],[285,152],[279,151],[263,158],[236,176]]]].map(([name,p])=>{
+let xs=p.map(q=>q[0]),zs=p.map(q=>q[1]);
+return {name,p,left:min(...xs),right:max(...xs),top:min(...zs),bottom:max(...zs)}
+});
+function localPlace(x,z){
+if(hypot(x+234.2,z-315)<9)return 'Friedrich-List-Denkmal';
+for(let q of localPlaces){
+if(x<q.left||x>q.right||z<q.top||z>q.bottom)continue;
+let inside=false,p=q.p;
+for(let i=0,j=p.length-1;i<p.length;j=i++){
+let [a,b]=p[i],[u,v]=p[j];
+if((b>z)!==(v>z)&&x<a+(u-a)*(z-b)/(v-b))inside=!inside
+}
+if(inside)return q.name
+}}
 function lineOnMap(path,fill,w=0){
 pen.beginPath();for(let [x,z] of path)pen.lineTo(x,z);
 if(!w){pen.fillStyle=fill;pen.fill()}else{pen.lineWidth=w;pen.strokeStyle=fill;pen.lineCap='round';pen.lineJoin='round';pen.stroke()}}
 for(let [k,poly] of geo.areas)lineOnMap(poly,{w:'#2ba5c3',f:'#2c4a40',g:'#36534a',a:'#3d3a55',t:'#6b4f58',r:'#3a3142',v:'#7c6266'}[k]);
+for(let q of localPlaces)if(q.name!=='Listplatz')lineOnMap(q.p,'#39715b');
+for(let [k,poly] of geo.areas)if(k==='w')lineOnMap(poly,'#2ba5c3');
 for(let [k,w,p] of geo.paths)lineOnMap(p,k?'#6d6076':'#5d5874',k?1.1:w*.8);
 for(let path of geo.river)lineOnMap(path,'#2ba5c3',10);
 for(let path of geo.rails)lineOnMap(path,'#78667f',2);
@@ -3804,8 +3933,19 @@ for(let l of geo.lots)lineOnMap(l[0],l[5]==='g'||l[5]==='o'?'#463e55':l[5]==='p'
 for(let sq of geo.squares)lineOnMap(sq,'#997064');
 for(let [name,w,path] of geo.roads)lineOnMap(path,name==='Spreuerhofstraße'||name==='Lüftestraße'?'#69f6dc':name==='Wilhelmstraße'||name==='Katharinenstraße'?'#e4ad85':'#988ca2',w+1);
 lineOnMap([[37,-132],[-9,-153]],'#65516a',19);
+pen.save();pen.font='bold 6px Arial';pen.textAlign='center';pen.textBaseline='middle';
+for(let [x,z] of placedStops){
+pen.beginPath();pen.arc(x,z,3.7,0,2*pi);pen.fillStyle='#ffe377';pen.fill();
+pen.fillStyle='#164c3a';pen.fillText('H',x,z+.25)
+}
+pen.restore();
+// Paint only basins that actually made it into the scene, once per atlas.
+for(let [x,z] of mappedFountains){
+pen.beginPath();pen.arc(x,z,1.85,0,2*pi);pen.fillStyle='#57c9d8';pen.fill();
+pen.lineWidth=.85;pen.strokeStyle='#28213b';pen.stroke()
+}
 let expanded=false;
-const landmarks=[[home.x,home.z,'V','Villa Karle'],[-256,390,'H','Hauptbahnhof'],[289,242,'K','Stadthalle'],[37,-132,'✝','Marienkirche'],[200,146,'T','Tübinger Tor'],[-56,-295,'S','Spreuerhofstraße'],[32,24,'M','Marktplatz'],[-126,-26,'G','Gartentor'],[505,-880,'+','Klinikum am Steinenberg'],[-60,-511,'A','Achalmbad'],[-225,817,'F','Friedhof Unter den Linden']];
+const landmarks=[[home.x,home.z,'V','Villa Karle'],[-256,390,'H','Hauptbahnhof'],[289,242,'K','Stadthalle'],[37,-132,'✝','Marienkirche'],[200,146,'T','Tübinger Tor'],[-56,-295,'S','Spreuerhofstraße'],[32,24,'M','Marktplatz'],[-126,-26,'G','Gartentor'],[505,-880,'+','Klinikum am Steinenberg'],[-60,-511,'A','Achalmbad'],[-331,689,'F','Friedhof Unter den Linden']];
 function visitHill(){
 if(mission||wanted||job){toast('Erst den Auftrag oder die Fahndung beenden.');return}
 for(let [e,q] of [[11.2,16.5],[11.6,22],[11.7,28],[11.6,34]]){let {x,z}=nearHome(e,q),a=-home.a;
@@ -3845,7 +3985,7 @@ c.strokeStyle='#ff568a';c.lineWidth=expanded?5:1.55;c.setLineDash(expanded?[10,8
 if(marker.visible)dot(destination.x,destination.z,'◆','#ff4188',8,true);
 c.translate(p.x,p.z);c.rotate(ride?ride.a:yaw);c.scale((expanded?1:1.75)/zoom,(expanded?1:1.75)/zoom);c.beginPath();c.moveTo(0,-9);c.lineTo(6,7);c.lineTo(0,4);c.lineTo(-6,7);c.closePath();c.strokeStyle='#161126';c.lineWidth=2;c.stroke();c.fillStyle='#68ffe6';c.fill();c.restore();
 if(expanded){c.save();c.scale(c.canvas.width/400,c.canvas.width/400);c.font='9px Arial';c.textAlign='right';c.fillStyle='#fff';c.fillText('© OpenStreetMap-Mitwirkende · LGL, www.lgl-bw.de',394,c.canvas.height/(c.canvas.width/400)-5);c.restore()}
-$('place').textContent=hiding(p)?'Spreuerhofstraße':dist(p,{x:200,z:146})<11?'Tübinger Tor':plaza(p)?'Marktplatz':roadAt(p.x,p.z)[0]?.name||'Reutlingen · Altstadt';if(greyAt(p.x,p.z))$('place').textContent+=' · beige';
+$('place').textContent=hiding(p)?'Spreuerhofstraße':hypot(p.x+126,p.z+25.35)<12?'Gartentor':hypot(p.x-60,p.z+106.1)<8?'Zunftbrunnen':dist(p,{x:200,z:146})<11?'Tübinger Tor':plaza(p)?'Marktplatz':localPlace(p.x,p.z)||roadAt(p.x,p.z)[0]?.name||'Reutlingen · Altstadt';if(greyAt(p.x,p.z))$('place').textContent+=' · beige';
 $('speed').innerHTML=ride?Math.round(abs(ride.v)*3.6)+' <small>KM/H</small>':'';
 $('stars').innerHTML='<b>'+'★'.repeat(wanted)+'</b>'+'☆'.repeat(3-wanted)+(wanted&&hiddenTime?' <small>'+Math.ceil((15-hiddenTime)/(hiding(p)?9:1))+'s</small>':'');
 $('prompt').innerHTML=!ride&&nearest()?'<b>'+(touch?'EIN':'E / F')+'</b> Einsteigen':nearBiz>=0&&!owns(nearBiz)&&(!ride||abs(ride.v)<6)?'<b>E</b> '+trade[nearBiz][0]+' · '+trade[nearBiz][1]+' DM':ride&&atGarage()&&abs(ride.v)<6?'<b>E</b> Garage · Lack, Wagen, Turbo':'';
