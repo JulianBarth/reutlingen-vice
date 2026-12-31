@@ -142,6 +142,30 @@ body.alb{--mint:#c5ed97;--pink:#ffc975}
 body.alb #scenery [aria-pressed=true]{background:linear-gradient(115deg,#e6f4a9,#90dfb0);color:#10372e}
 body.alb #rose stop:first-child{stop-color:#fff2b0}body.alb #rose stop:last-child{stop-color:#72d69b}
 body.alb #cover{background:linear-gradient(90deg,#081e24e8,#1126297a 33%,transparent 64%),linear-gradient(0deg,#071d25a6,transparent 28%)}
+/* Alb: paper, wood and loden instead of neon */
+body.alb{background:#1d2a22;color:#fbf4e2}
+body.alb #tips,body.alb #msg,body.alb #goal,body.alb #prompt,body.alb #tasks div,body.alb #talk:not([hidden]),body.alb #coach,body.alb #dial,body.alb #fm{background:#26301fe6;border-color:#d6a24a}
+body.alb #hud{text-shadow:0 1px 3px #10180e}
+body.alb #tasks .ok{border-color:#9ccb62;color:#dcefb8}
+body.alb #speed,body.alb #cash,body.alb #chain,body.alb #rankup:not([hidden]),body.alb #place2,body.alb #panel h2{font-family:Georgia,"Times New Roman",serif;font-style:normal;font-weight:700}
+body.alb #speed{color:#fff8e6;text-shadow:0 2px 5px #0c140b}
+body.alb #cash{color:#f3dfae;text-shadow:0 1px 4px #0c140b}
+body.alb #stars b{text-shadow:none}body.alb #place{text-shadow:0 1px 3px #000}
+body.alb #chain{color:#f3d58a;text-shadow:0 1px 4px #000}body.alb #chain i{color:#c5dc8e}
+body.alb #map{border-color:#d9c79c;box-shadow:0 4px 18px #0b120a99}
+body.alb #turbo{background-image:linear-gradient(90deg,#8fb657,#e0a03c)}body.alb #turbo.hot{box-shadow:0 0 0 1px #fff}
+body.alb #rank i{background-image:linear-gradient(90deg,#8fb657,#e0a03c)}
+body.alb #dial i{background-image:linear-gradient(90deg,#8fb657,#e0a03c,#b4472e)}
+body.alb #rankup:not([hidden]){color:#3b2a18;text-shadow:none;background:#f3e8cc;padding:.45em 1em .5em;border-radius:3px;box-shadow:0 0 0 5px #f3e8cc,0 0 0 7px #7b5a33,0 12px 34px #0009}
+body.alb #rankup small{color:#6a7a3f;text-shadow:none;margin:3px 0}
+body.alb.cut #talk{background:none;text-shadow:0 2px 6px #000}
+body.alb #place2{color:#f8ecd0;text-shadow:0 2px 6px #000}
+body.alb #panel{text-shadow:none;background:#f3e8cc;color:#33281a;border:2px solid #7b5a33;border-radius:5px;box-shadow:0 14px 50px #0009,inset 0 0 60px #c9a86640}
+body.alb #panel h2{color:#4e5f2c;text-shadow:none}body.alb #panel p{color:#54442f}body.alb #panel p:last-child{color:#7c6a4e}
+body.alb #panel button{background:#7b5a3318;color:#33281a}body.alb #panel button:hover,body.alb #panel button:focus-visible{background:#8fae5452}
+body.alb #panel button b{color:#8a5a22}body.alb #panel button small{color:#66553c}
+body.alb #panel textarea{background:#fffaf0;color:#33281a;border-color:#7b5a33}
+body.alb #panel button.close,body.alb #touch button.on{background:#8a5a22;color:#fff}
 body.touch #scenery{bottom:calc(5vh + 12px)}
 @media(orientation:portrait){body.touch #scenery{bottom:auto;top:max(12px,env(safe-area-inset-top));left:50%;right:auto;transform:translateX(-50%)}}
 @media(max-height:500px){#scenery button{min-width:89px;height:30px;font-size:11px}}
@@ -172,9 +196,9 @@ body.touch #tripStart{margin-top:8px;padding:.6em .9em}
 <path fill="#66ffe6" d="M37 56H50V130H37zm20 0H65V130H57z"/>
 <text x="80" y="128" textLength="420" lengthAdjust="spacingAndGlyphs" font-size="92" fill="#fff6de" stroke="#fff6de" stroke-width="3">REUTLINGEN</text>
 <text x="31" y="290" textLength="493" lengthAdjust="spacingAndGlyphs" font-size="178" fill="url(#rose)" stroke="url(#rose)">VICE</text></g>
-<text fill="#fff6de" x="0" y="342" font-size="23" letter-spacing="5" textLength="462" lengthAdjust="spacingAndGlyphs">SONNE · NEON · SPÄTZLE</text>
+<text id="motto" fill="#fff6de" x="0" y="342" font-size="23" letter-spacing="5" textLength="462" lengthAdjust="spacingAndGlyphs">SONNE · NEON · SPÄTZLE</text>
 </svg>
-<div id="duel" hidden></div><button id="play" disabled>STADT WIRD GEBAUT …</button><button disabled id="sunday">▶　SONNTAGSRUHE MIT OMA</button> <button id="tripStart" disabled>TÜBINGEN &amp; ALB</button><button id="share">↗ SPIEL TEILEN</button><div id="edition">V 1.12　 /　 REUTLINGEN 1986</div></div><div id="scenery" role="group" aria-label="Grafikstil">
+<div id="duel" hidden></div><button id="play" disabled>STADT WIRD GEBAUT …</button><button disabled id="sunday">▶　SONNTAGSRUHE MIT OMA</button> <button id="tripStart" disabled>TÜBINGEN &amp; ALB</button><button id="share">↗ SPIEL TEILEN</button><div id="edition">V 1.14　 /　 REUTLINGEN 1986</div></div><div id="scenery" role="group" aria-label="Grafikstil">
 <button disabled id="miamiStyle" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 22"><path d="M7 20Q13 12 11 6M2 9Q5 3 11 6Q6 1 4 3M11 6Q14 0 19 3M11 6Q19 3 22 10M11 6Q17 7 16 13M11 6Q6 7 5 13M2 20H21"/></svg>Miami</button>
 <button disabled id="albStyle" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 22"><path d="M1 18L6 15L10 8L15 8L20 16L23 18ZM11 8V3H15V8M11 4H15M3 11V6M1 9L3 5L5 9"/></svg>Alb</button></div><nav id="views" aria-label="Ansicht wechseln"><button id="prev" aria-label="Vorige Ansicht">‹</button><span id="viewname">Wilhelmstraße</span><button id="next" aria-label="Nächste Ansicht">›</button></nav></section>
 <section hidden id="hud"><canvas id="tbMini" width="260" height="260" aria-label="Stadtplan öffnen"></canvas><canvas id="glass" hidden width="1280" height="720"></canvas><div id="coach" hidden></div><div id="fm" hidden></div><div id="dial" hidden></div><canvas id="map" width="400" height="400"></canvas><div id="place"></div><div id="stars"></div><div id="speed"></div><div id="goal"></div><div id="msg"></div><div id="prompt"></div><div id="tips"><b>J</b> Autotelefon · <b>Y</b> Kontrollpunkt<br><b>I</b> Cockpit · <b>U</b> Automatik / Manuell<br><b>, / .</b> Gänge<br><b>W + Leertaste</b> Burnout im Stand<br><b>WASD / Pfeile</b> Bewegen & fahren<br><b>Shift</b> Turbo · zu Fuß Sprint<br><b>Leertaste</b> Handbremse, driften<br><b>E / F</b> Ein- & aussteigen, Garage<br><b>Maus</b> Umsehen · <b>Esc</b> Maus lösen<br><b>O</b> Radio · <b>B</b> Hupen · <b>C</b> Tanzen · <b>P</b> Regen · <b>V</b> Brezel werfen · <b>N</b> Ton<br><b>T</b> Abendrot / Neonnacht, unterwegs vorspulen · <b>X</b> Kamera<br><b>L</b> Heim: Villa Karle<br><b>M</b> Brezel-Express · <b>K</b> Zum Zug<br><b>Q</b> Auftrag abbrechen · <b>R</b> Startpunkt<br><b>Tab</b> Stadtplan · <b>G</b> Grafik · <b>⇧G</b> Stil · <b>H</b> Hilfe</div><button id="help">?</button><div id="cash"></div><div id="rank"></div><div id="tasks" hidden></div><div id="rankup" hidden></div><div id="talk" hidden></div><div id="place2"></div><div id="credits" hidden><div><h1>REUTLINGEN VICE</h1><p>Karle <i>als er selbst</i></p><p>Erwin „Don“ Maultasche <i>in Beige</i></p><p>Oma <i>Stromversorgung</i></p><p>Benni <i>Teig und Tempo</i></p><p>Frau Häberle <i>Reinigung</i></p><p>Der Fremde im weißen Anzug <i>du</i></p><p>Schafe <i>Mäh</i></p><p>Kein Flamingo kam zu Schaden.</p><p>Gartenzwerge schon.</p><h2>Ade, und fahr rechts!</h2></div></div><div id="turbo" hidden></div><div id="chain"></div><div id="arrest" hidden>VERHAFTUNG</div><div id="flash"></div><div id="routeUI" hidden><div id="routePlace"></div><div id="routeGoal"></div><div id="routeInfo"></div><i><span id="routeBar"></span></i></div><div id="panel" hidden></div><div id="touch"><div id="stick" aria-label="Lenken und gehen"><i></i></div><button id="tGas" data-key="KeyW">GAS</button><button id="tBrake" data-key="KeyS">BREMSE<br>RÜCK</button><button id="tDrift" data-key="Space">DRIFT</button><button id="tTurbo" data-key="ShiftLeft">TURBO</button><button id="tUse" aria-label="Ein- und aussteigen, Garage">EIN<br>AUS</button><button id="tHorn" data-press="KeyB">HUPE</button><div id="tBar"><button data-press="KeyJ" aria-label="Autotelefon">📱</button><button data-press="Tab" aria-label="Stadtplan">🗺</button><button id="tMore" aria-label="Menü">☰</button></div><button id="tSkip" data-press="Space">Weiter ▸▸</button><button id="tShot" data-press="Enter">FOTO</button><button id="tLook">LOOK</button><button id="tFocus" data-press="KeyV">FOKUS</button><button id="tCard" data-press="KeyP">POST&shy;KARTE</button><button id="tBack" data-press="KeyX">✕</button></div></section>
@@ -269,7 +293,8 @@ try{albStyle.value=+(localStorage.getItem('alb.scenery')==='alb')}catch{}
 function showStyle(){
 document.body.classList.toggle('alb',!!albStyle.value);
 $('albStyle').setAttribute('aria-pressed',String(!!albStyle.value));
-$('miamiStyle').setAttribute('aria-pressed',String(!albStyle.value))
+$('miamiStyle').setAttribute('aria-pressed',String(!albStyle.value));
+$('motto').textContent=albStyle.value?'SCHAFE · MOST · SPÄTZLE':'SONNE · NEON · SPÄTZLE'
 }
 showStyle();
 const storm={value:0},bolt={value:0};
@@ -2955,8 +2980,8 @@ const BONE=['pelvis','spine','chest','neck','head','jaw','uarmL','farmL','handL'
 const folkPars=T.ShaderChunk.lights_physical_pars_fragment.replace('vec3 irradiance = dotNL * directLight.color;','vec3 irradiance=dotNL*directLight.color;if(kind<.5){vec3 w=vec3(.26,.12,.08);irradiance=max(vec3(0.),(dot(geometryNormal,directLight.direction)+w)/((1.+w)*(1.+w)))*directLight.color;}');
 function folkMaterial(look,h){let m=new T.MeshStandardMaterial({roughness:.8,side:T.DoubleSide}),c=v=>new T.Color(v),pal=[look.tone,0xf2ece6,look.hair,0x120d0c,look.top,look.jacket??look.top,look.legs,look.shoe??0x1d1a1c,look.sole??0x17131a,look.accent??0x2a2528,look.metal??0xd8ac4c,0xe9e1d3,look.frame??0x120f14,look.lens??0x0d0a12,look.hat??0xdccca4,look.stocking??0xb98a6d,0xffffff].map(c);
 let u=m.userData.u={whiskers:{value:['don','karle'].includes(look.who)?1:0},pal:{value:pal},lid1:{value:0},eyeInk:{value:c(look.eye??0x4a3322)},lipInk:{value:c(look.lip??0x9c4a42)},faceAt:{value:new T.Vector4(h.eye[1],h.J[4][2],look.beard??0,look.lipK??.5)},style:{value:new T.Vector4(look.print??0,look.shine??0,look.denim??0,look.linen??1)},ink2:{value:c(look.print2??0xff6fae)},ink3:{value:c(look.print3??0x19b8b0)}};
-m.onBeforeCompile=s=>{Object.assign(s.uniforms,u);s.uniforms.neonAt=neonAt;s.vertexShader='attribute vec4 ink,lid;uniform float lid1;flat varying float kind;varying vec4 vInk;varying vec3 vOwn;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nkind=ink.x;vInk=vec4(ink.y/255.,ink.z/255.,ink.w/255.,lid.w/255.);vOwn=position;if(kind<.5||kind>2.5&&kind<3.5)transformed+=(lid.xyz-128.)/127.*.016*lid1;');
-s.fragmentShader='flat varying float kind;varying vec4 vInk;varying vec3 vOwn;uniform vec3 pal[17],eyeInk,lipInk,ink2,ink3;uniform vec4 faceAt,style;uniform float whiskers,neonAt;float bump=0.,bumpK=0.,rough=.9,metal=0.;\n'+noiseLib+`
+m.onBeforeCompile=s=>{Object.assign(s.uniforms,u);s.uniforms.neonAt=neonAt;s.uniforms.albStyle=albStyle;s.vertexShader='attribute vec4 ink,lid;uniform float lid1;flat varying float kind;varying vec4 vInk;varying vec3 vOwn;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nkind=ink.x;vInk=vec4(ink.y/255.,ink.z/255.,ink.w/255.,lid.w/255.);vOwn=position;if(kind<.5||kind>2.5&&kind<3.5)transformed+=(lid.xyz-128.)/127.*.016*lid1;');
+s.fragmentShader='flat varying float kind;varying vec4 vInk;varying vec3 vOwn;uniform vec3 pal[17],eyeInk,lipInk,ink2,ink3;uniform vec4 faceAt,style;uniform float whiskers,neonAt,albStyle;float bump=0.,bumpK=0.,rough=.9,metal=0.;\n'+noiseLib+`
 vec3 leafPrint(vec2 q,vec3 base){vec3 c=base;for(int k=0;k<2;k++){float s=k==0?7.5:11.;vec2 g=q*s+float(k)*vec2(3.7,1.9),id=floor(g),f=fract(g)-.5;float a=wh(id+float(k)*9.)*6.283,co=cos(a),si=sin(a);f+=(vec2(wh(id+3.),wh(id+5.))-.5)*.35;f=mat2(co,-si,si,co)*f;float r=length(f),t=atan(f.y,f.x);
 float leaf=k==0?.36*(.55+.45*abs(cos(t*2.5)))*(.8+.2*abs(sin(t*14.))):.24+.07*cos(t*5.);float m=smoothstep(.02,-.02,r-leaf);c=mix(c,k==0?ink3*(.75+.5*smoothstep(.0,.3,r)):mix(ink2,vec3(1.,.85,.4),smoothstep(.09,.04,r)),m);}return c;}
 `+s.fragmentShader.replace('#include <lights_physical_pars_fragment>',folkPars).replace('#include <color_fragment>',`
@@ -3009,7 +3034,7 @@ if(near>.02&&bumpK>0.){vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition),r1=c
 float through=max(0.,dot(normalize(vViewPosition),(viewMatrix*vec4(.098,.35,1.,0.)).xyz));
 if(kind<.5)totalEmissiveRadiance+=vec3(.21,.055,.023)*rimLight*through*(1.-neonAt);
 if(kind>1.5&&kind<2.5)totalEmissiveRadiance+=vec3(.42,.21,.085)*rimLight*through*(1.-neonAt);
-if(neonAt>0.){vec3 e=normalize(vViewPosition);float f=pow(1.-max(0.,dot(normal,e)),2.6);totalEmissiveRadiance+=neonAt*o*(diffuseColor.rgb*(vec3(.17,.12,.20)+.16*max(0.,dot(normal,normalize(vec3(.2,.5,.8)))))+f*(vec3(1.,.16,.52)*max(0.,.25+normal.x)+vec3(.06,.62,.75)*max(0.,.25-normal.x))*.55);}}`)};
+if(neonAt>0.){vec3 e=normalize(vViewPosition);float f=pow(1.-max(0.,dot(normal,e)),2.6);totalEmissiveRadiance+=neonAt*o*(diffuseColor.rgb*(mix(vec3(.17,.12,.20),vec3(.17,.145,.11),albStyle)+.16*max(0.,dot(normal,normalize(vec3(.2,.5,.8)))))+f*(mix(vec3(1.,.16,.52),vec3(.62,.36,.13),albStyle)*max(0.,.25+normal.x)+mix(vec3(.06,.62,.75),vec3(.24,.27,.24),albStyle)*max(0.,.25-normal.x))*.55);}}`)};
 m.customProgramCacheKey=()=>'folk';return m}
 const skins=[[0xd9a07c,0xa85a4c],[0xe6b594,0xb5645a],[0xc98d68,0x96503f],[0xb87a55,0x87463a]],hairs=[0x1d1512,0x3a261a,0x5d4028,0x8a6238,0x2a1c16,0x6f665f];
 // Who walks through town: figure, clothes, colours
@@ -3115,9 +3140,9 @@ for(let i=0;i<14;i++){let s=list[i]?.[1];if(s){airLights[i].set(s[0],s[1],s[2],.
 let best=[];for(let [,s] of list){if(best.length>=4)break;if(best.every(b=>hypot(b[0]-s[0],b[2]-s[2])>6))best.push(s)}
 for(let l of roaming)if(!best.includes(l.userData.next))l.userData.next=null;
 for(let s of best)if(!roaming.some(l=>l.userData.next===s)){let l=roaming.find(l=>!l.userData.next);if(l)l.userData.next=s}}
-for(let l of roaming){let u=l.userData;if(u.spot!==u.next){l.intensity=all?0:max(0,l.intensity-dt*90);if(!l.intensity&&u.next){u.spot=u.next;l.position.set(u.spot[0],u.spot[1],u.spot[2]);l.color.setHex(u.spot[3])}}
+for(let l of roaming){let u=l.userData;if(u.spot!==u.next){l.intensity=all?0:max(0,l.intensity-dt*90);if(!l.intensity&&u.next){u.spot=u.next;l.position.set(u.spot[0],u.spot[1],u.spot[2]);l.color.setHex(albStyle.value?0xffb566:u.spot[3])}}
 if(u.spot===u.next&&u.next){let goal=(2+19*night);l.intensity=all?goal:l.intensity+clamp(goal-l.intensity,-dt*60,dt*60)}}
-if(cut){let s=cut.shots[cut.i],c=cast[s?.on]||(s?.on?player:null);if(c){let g=ground(c.x,c.z),dx=camera.position.x-c.x,dz=camera.position.z-c.z,d=hypot(dx,dz)||1,k=.35+.65*night,put=(l,x,y,z,col,v)=>{l.visible=true;l.position.set(x,g+y,z);l.color.setHex(col);l.intensity=v*k;l.userData.spot=l.userData.next=null};put(roaming[0],c.x+(dx*.8+dz*.75)/d*1.9,2.5,c.z+(dz*.8-dx*.75)/d*1.9,0xffd2ae,17);put(roaming[1],c.x-(dx*.8+dz*.7)/d*1.7,2.6,c.z-(dz*.8-dx*.7)/d*1.7,0x3fd8ff,20);put(roaming[2],c.x-(dx*.7-dz)/d*1.8,2.1,c.z-(dz*.7+dx)/d*1.8,0xff4fa8,15)}}}
+if(cut){let s=cut.shots[cut.i],c=cast[s?.on]||(s?.on?player:null);if(c){let g=ground(c.x,c.z),dx=camera.position.x-c.x,dz=camera.position.z-c.z,d=hypot(dx,dz)||1,k=.35+.65*night,put=(l,x,y,z,col,v)=>{l.visible=true;l.position.set(x,g+y,z);l.color.setHex(col);l.intensity=v*k;l.userData.spot=l.userData.next=null};put(roaming[0],c.x+(dx*.8+dz*.75)/d*1.9,2.5,c.z+(dz*.8-dx*.75)/d*1.9,0xffd2ae,17);put(roaming[1],c.x-(dx*.8+dz*.7)/d*1.7,2.6,c.z-(dz*.8-dx*.7)/d*1.7,albStyle.value?0xffe3bd:0x3fd8ff,albStyle.value?11:20);put(roaming[2],c.x-(dx*.7-dz)/d*1.8,2.1,c.z-(dz*.7+dx)/d*1.8,albStyle.value?0xffa65a:0xff4fa8,albStyle.value?11:15)}}}
 // Two moods: magic hour and neon night. Everything that glows or tints follows one number, 0 to 1.
 let nightGoal=0,moodAt=0;
 const nightly=(m,day,dark)=>moods.push(k=>{m.opacity=day+(dark-day)*k});
@@ -3152,7 +3177,7 @@ function applyMood(k){night=k;for(let f of moods)f(k);probeX=Infinity;faceIndex=
 function moodStep(dt){
 if(time-moodAt>300)setMood(nightGoal?0:1);
 if(night!==nightGoal){let k=clamp(night+Math.sign(nightGoal-night)*dt/2.4,0,1);if(abs(k-nightGoal)<.004)k=nightGoal;let hold=probeX;applyMood(k);if(k!==nightGoal)probeX=hold}}
-function setMood(k){nightGoal=k;moodAt=time;toast(k?'Neonnacht über der Achalm':'Abendrot über Reutlingen')}
+function setMood(k){nightGoal=k;moodAt=time;toast(albStyle.value?k?'Nacht über der Achalm':'Klarer Tag über der Alb':k?'Neonnacht über der Achalm':'Abendrot über Reutlingen')}
 const tubeColours=tubes.map(m=>m.color.clone()),poolColours=tubePools.map(m=>m.color.clone());
 function styleLighting(){
 refreshSkyLight();
@@ -3164,9 +3189,12 @@ applyMood(night);lastSectorX=Infinity;fresh=true;renderer.shadowMap.needsUpdate=
 }
 function setScenery(value){
 if(value===albStyle.value)return;
-albStyle.value=value;airTable.value=airTables[value];showStyle();styleLighting();
+// A story belongs to its scenery: put it down here, pick up the other one there.
+if(active){if(cut){cut.o.end=null;endCut()}if(tale)taleEnd();if(job?.story)endJob();lines=[];lineUntil=0}
+for(let f of flamingos){f.t.visible=false;f.o.visible=false}herdUntil=fires.until=time;
+albStyle.value=value;pickSaga();airTable.value=airTables[value];showStyle();styleLighting();
 try{localStorage.setItem('alb.scenery',value?'alb':'miami')}catch{}
-if(!active)cover();else toast(value?'Alb · Laubbäume & klare Sicht':'Miami · Palmen & Neon')
+if(!active){$('play').textContent=saga().resume?.auto?'WEITERSPIELEN':'SPIELEN';cover()}else{crownAngel();drab.growing.clear();refreshQuarters();if(trip){trip.oldDrab=drab.on.value;drab.on.value=0}toast(value?'Alb · Eigene Geschichte: J · Autotelefon':'Miami · Palmen & Neon')}
 }
 styleLighting();
 let outlook=0;
@@ -3182,7 +3210,7 @@ const views=[
 ['Zunftbrunnen',.48,[54.4,1.68,-104.6],[60,1.45,-106.1]]
 ];
 function cover(){
-let [label,lens,pos,target,k=0]=views[outlook];if(night!==k)applyMood(k);$('viewname').textContent=label;
+let [label,lens,pos,target,k=0]=views[outlook];if(night!==k)applyMood(k);$('viewname').textContent=albStyle.value&&label==='Neonnacht'?'Nacht':label;
 camera.fov=2*Math.atan(lens*max(1,1.52/camera.aspect))*180/pi;
 camera.updateProjectionMatrix();camera.position.set(pos[0],pos[1]+ground(pos[0],pos[2]),pos[2]);camera.lookAt(target[0],target[1]+ground(target[0],target[2]),target[2]);
 for(let c of cars)if(c.o.visible=distView(c)<135)crewUp(c,distView(c));
@@ -3205,7 +3233,7 @@ cover();
 const touch=matchMedia('(pointer:coarse)').matches||/[?&]touch\b/.test(location.search);document.body.classList.toggle('touch',touch);
 let stickPad=null,steer=0,slip=0,camSpeed=0,camBoost=0,boom=5.2,keys={},active=false,yaw=spawn.a,pitch=.29,free=0,wanted=0,hiddenTime=0,crimeAt=-10,messageUntil=0,mission=0,destination=null,cops=[],muted=false,ctx,master,motor,siren,skid;
 const me=()=>ride||player,dist=(a,b)=>hypot(a.x-b.x,a.z-b.z),down=(...codes)=>codes.some(k=>keys[k]);
-function toast(s){if(touch)s=s.replace('J · Autotelefon · H · alle Tasten','📱 Autotelefon · ☰ Menü').replace('H · alle Tasten','☰ Menü').replace('J · Weiter mit Karle　 H · Hilfe','📱 Weiter mit Karle　 ☰ Menü').replace('Y · Kontrollpunkt laden　 J · Telefon','☰ Kontrollpunkt laden　 📱 Telefon');$('msg').textContent=s;messageUntil=time+3}
+function toast(s){if(albStyle.value)s=s.replace('Radio Neon','Radio Achalm');if(touch)s=s.replace('J · Autotelefon · H · alle Tasten','📱 Autotelefon · ☰ Menü').replace('H · alle Tasten','☰ Menü').replace(/J · Weiter mit (Karle|Oma)　 H · Hilfe/,'📱 Weiter mit $1　 ☰ Menü').replace('Y · Kontrollpunkt laden　 J · Telefon','☰ Kontrollpunkt laden　 📱 Telefon');$('msg').textContent=s;messageUntil=time+3}
 function tone(type,f,volume=0,duration=0,delay=0){
 if(!ctx)return;let o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+delay;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(volume,t);o.connect(g).connect(master);if(duration&&synth){g.connect(synth.fx||=(()=>{let x=ctx.createGain();x.gain.value=.3;let y=ctx.createGain();y.gain.value=.55;x.connect(y).connect(master);let d=ctx.createDelay(.6),b=ctx.createGain();d.delayTime.value=.19;b.gain.value=.35;x.connect(d).connect(y);d.connect(b).connect(d);return x})())}o.start(t);if(duration){g.gain.exponentialRampToValueAtTime(.0001,t+duration);o.stop(t+duration)}return {o,g}}
 function audio(){try{ctx=new AudioContext();master=ctx.createGain();master.connect(ctx.destination);master.gain.value=muted?0:.45;motor=tone('sawtooth',55);{let q=ctx.createBiquadFilter();q.type='lowpass';q.frequency.value=620;motor.g.disconnect();motor.g.connect(q).connect(master);motor.q=q;motor.sub=ctx.createOscillator();motor.sub.type='square';let u=ctx.createGain();u.gain.value=.6;motor.sub.connect(u).connect(motor.g);motor.sub.start()}radioSetup();siren=tone('square',435);{let q=ctx.createBiquadFilter();q.type='lowpass';q.frequency.value=1500;siren.g.disconnect();siren.g.connect(q).connect(master);siren.g.connect(synth.hallIn)}skid=tone('sine',1)}catch{ctx=null}}
@@ -3335,7 +3363,7 @@ let leg=-1,lastHorn=-10,horns=0;
 function honk(){if(time-lastHorn<.65)return;lastHorn=time;if(job?.quiet)job.noise+=23;if(job?.listen)job.honked=true;
 if(ride){if(!hoot()){tone('sawtooth',395,.17,.48);tone('square',494,.09,.43)}}
 else{tone('sine',996,.3,.2);tone('sine',1280,.2,.3,.09)}
-++horns;hornCrowd();if(people.some(q=>dist(q,me())<20))did('Hupe');if(horns%6===0)toast(ride?'Vom Hupen wird’s au net breiter.':'Ohne Auto selber hupen spart Sprit.')}
+++horns;hornCrowd();greetSheep();if(people.some(q=>dist(q,me())<20))did('Hupe');if(horns%6===0)toast(ride?'Vom Hupen wird’s au net breiter.':'Ohne Auto selber hupen spart Sprit.')}
 function nextStop(){
 let [x,z]=stops[leg];destination={x,z};marker.visible=true;marker.position.set(x,0,z);
 toast(['Zum Zug! · Oma hat das Gruppenticket.','Oma fragt, ob du schon da bist.','Langsam! Des isch a Fußgängerzone.','Oma hat belegte Weckle dabei.','Weiter zur Karlstraße!','Links zum Listplatz. Oma winkt schon.','Zum Bahnhof! Gleis steht noch nicht fest.'][leg]);tone('triangle',550+leg*58,.38,.42)}
@@ -3348,7 +3376,7 @@ try{let key='alb.station.best';if(+elapsed<+(localStorage.getItem(key)||114)){lo
 book.cash+=600;save();toast((record?'Rekord! ':'')+elapsed+' s · Zug fällt aus. Oma fährt mit dir. · +600 DM');
 leg=-1;mission=0;marker.visible=false;
 [659,523,784,1046].forEach((f,j)=>tone('triangle',f,.34,.6,j*.16))}
-function startMission(){if(job)return void busy();markerInk.color.setHex(0xff2788);beamInk.color.setHex(0xff3d99);leg=-1;mission=65;destination={x:48.8,z:-111};marker.visible=true;marker.position.set(destination.x,0,destination.z);toast('Brezel-Express · Frische Brezeln abholen!')}
+function startMission(){if(job)return void busy();markerInk.color.setHex(inkOf(0xff2788));beamInk.color.setHex(inkOf(0xff3d99));leg=-1;mission=65;destination={x:48.8,z:-111};marker.visible=true;marker.position.set(destination.x,0,destination.z);toast('Brezel-Express · Frische Brezeln abholen!')}
 function delivery(dt){if(marker.visible)marker.position.y=ground(marker.position.x,marker.position.z);if(!mission)return;mission=max(0,mission-dt);arrow.position.y=4.3+sin(time*4)*.43;
 if(leg>=0){stationRun();return}
 if(!mission){toast('Zeit abgelaufen · M für einen neuen Versuch');marker.visible=false;return}
@@ -3428,6 +3456,8 @@ let boosting=false;
 const book={cash:0,flamingos:[],best:{},paint:0,model:5,tuned:0,station:0};
 try{Object.assign(book,JSON.parse(localStorage.getItem('alb.vice')||'{}'))}catch{}
 if(!Number.isFinite(book.cash))book.cash=0;if(!Array.isArray(book.flamingos))book.flamingos=[];
+// Story progress: the Alb scenery has its own campaign and keeps it apart from the neon one.
+const saga=()=>albStyle.value?(book.alb||={}):book;
 station=book.station||0;
 let saveWarned=false;
 function save(){book.station=station;try{localStorage.setItem('alb.vice',JSON.stringify(book))}catch{if(!saveWarned){saveWarned=true;toast('Speicher voll oder gesperrt · Spielstand nur für diese Sitzung')}}}
@@ -3536,7 +3566,7 @@ else{c.lift=0;c.climb=(c.climb||0)+(rate-(c.climb||0))*min(1,dt*9);if(abs(c.v)>1
 function driveStyle(c,dt){let speed=hypot(c.v,c.slide);
 if(abs(c.slide)>3.2&&speed>9){style(abs(c.slide)*speed*dt*.55,'Drift');turbo=min(1,turbo+dt*.17)}
 if(speed>15)for(let o of cars){if(o===c||!(o.ai||o.pol||o.rival)||time<(o.passed||0))continue;let d=dist(o,c);if(d<3.5&&d>2.1&&!overlaps(c,c.x,c.z,c.a,o)){o.passed=time+4;style(45,'Knapp vorbei',1);turbo=min(1,turbo+.12);tone('sine',1500,.12,.12)}}
-turbo=min(1,turbo+dt*.012)}
+turbo=min(1,turbo+dt*.012);if(albStyle.value&&speed>14&&abs(c.slide)<1.2)did('Kurve',dt)}
 // Pedestrians jump clear.
 const shouts=['He! Des isch koi Rennstrecke!','Ha noi, so goht’s fei net!','Jetzetle, aber langsam!','Dir geb i glei Miami!','Brems, du Dackel!'];let shoutAt=0;
 function dodge(p,dt){if(!ride||abs(ride.v)<5)return false;let dx=p.x-ride.x,dz=p.z-ride.z,d=hypot(dx,dz);if(d>13)return false;let s=Math.sign(ride.v),f=(dx*sin(ride.a)-dz*cos(ride.a))*s,side=dx*cos(ride.a)+dz*sin(ride.a);
@@ -3545,8 +3575,9 @@ if(f<5&&time>shoutAt){shoutAt=time+7;toast(pick(shouts))}return true}
 // Jobs from the car telephone.
 let job=null;
 const nearHome=(e,s)=>{let [x,z]=home.world(e,s);return {x,z}},garage=nearHome(11.2,14.5);
-function aim(p,colour=0xff2788){destination={x:p.x,z:p.z};marker.visible=true;marker.position.set(p.x,ground(p.x,p.z),p.z);markerInk.color.setHex(colour);beamInk.color.setHex(colour);guideAt=0}
-function endJob(text){if(job?.story&&book.resume){book.resume.auto=false;save()}let festive=job?.festival;if(job?.clean)job.clean();job=null;if(festive)refreshQuarters();mission=0;leg=-1;marker.visible=false;guide=[];if(text)toast(text)}
+const inkOf=c=>albStyle.value?({0xff2788:0xe0922a,0xff2f92:0xe0922a,0xff3d99:0xe0922a,0x35f0e0:0x86b544})[c]??c:c;
+function aim(p,colour=0xff2788){colour=inkOf(colour);destination={x:p.x,z:p.z};marker.visible=true;marker.position.set(p.x,ground(p.x,p.z),p.z);markerInk.color.setHex(colour);beamInk.color.setHex(colour);guideAt=0}
+function endJob(text){if(job?.story&&saga().resume){saga().resume.auto=false;save()}let festive=job?.festival;if(job?.clean)job.clean();job=null;if(festive)refreshQuarters();mission=0;leg=-1;marker.visible=false;guide=[];if(text)toast(text)}
 function busy(){if(job?.life){endJob();return false}if(job||mission){toast('Erst den laufenden Auftrag beenden · Q bricht ab');return true}return false}
 function record(key,value,lower=false){let old=book.best[key];if(old===undefined||(lower?value<old:value>old)){book.best[key]=value;save();return true}return false}
 function hotGoods(){let pick1=closest({x:332,z:228});job={name:'Heiße Ware',i:0,text:'Koffer an der Stadthalle holen',step(){let p=me();
@@ -3584,7 +3615,7 @@ aim(line,0x35f0e0);toast(ride?'Fahr zur Startlinie in der Lüftestraße.':'Nimm 
 function dropCar(c){scene.remove(c.o);for(let m of c.o.children)if(m.userData.rest)m.geometry.dispose();c.body.geometry.dispose();let i=cars.indexOf(c);if(i>=0)cars.splice(i,1)}
 function swapCar(type,colour){let old=ride,c=car(old.x,old.z,old.a,type,colour);if(old===first)first=c;dropCar(old);ride=c;c.mine=true;sync(c)}
 function flamingoCount(){return book.flamingos.length+'/20'}
-function collect(){let p=me();for(let f of flamingos){let has=book.flamingos.includes(f.i);f.o.visible=!has&&dist(f,camera.position)<240;if(has||!f.o.visible)continue;f.m.rotation.y=time*1.4;f.m.position.y=.12*sin(time*2.4);f.h.quaternion.copy(camera.quaternion);
+function collect(){if(albStyle.value)return thistles();let p=me();for(let f of flamingos)f.t.visible=false;for(let f of flamingos){let has=book.flamingos.includes(f.i);f.o.visible=!has&&dist(f,camera.position)<240;if(has||!f.o.visible)continue;f.m.rotation.y=time*1.4;f.m.position.y=.12*sin(time*2.4);f.h.quaternion.copy(camera.quaternion);
 if(dist(f,p)<(ride?3.4:2.2)){book.flamingos.push(f.i);let n=book.flamingos.length;turbo=1;earn(n===20?10000:250,n===20?'Alle Flamingos! Du bist Reutlingen Vice.':'Neon-Flamingo '+n+'/20')}}}
 let flash=0;
 function speedTrap(){flash=max(0,flash-.02);if(!ride)return;for(let c of speedCams)if(time>c.next&&dist(c,ride)<c.w/2+3){let k=Math.round(abs(ride.v)*3.6);if(k<70)continue;c.next=time+6;flash=1;ticket={k,name:c.name};did('Blitzer');offend('blitz');tone('sine',2100,.2,.09);
@@ -3679,7 +3710,7 @@ function closePanel(){document.body.classList.remove("nav");panel=null;$('panel'
 function choose(i){let row=panel?.rows[i];if(!row)return;closePanel();row[2]()}
 // Radio Achalm. Only locally installed voices are eligible, with a caption-only fallback.
 let airAt=27,airEnd=-1,airIndex=0,announcer=null;
-const spots=[
+let spots=[
 ['DJ Spätzle','Verkehr auf der B 28. Es steht alles. Wir melden uns wieder, wenn sich die Meldung ändert.'],
 ['Autohaus Häberle','Unsere Preise sind verhandelbar. Aber mir machet’s net.'],
 ['Kommissar Häberle','Der Fahrer vom weißen Cabrio möge bitte langsamer fahren. Mein Kaffee ist bis oben voll.'],
@@ -3767,8 +3798,8 @@ aim(box_,0xffcf51);for(let t of [-1,1])for(let k of [-1,1]){
 let o=new T.Mesh(cone,markerInk),x=box_.x+t*1.65,z=box_.z+k*2.9;o.scale.set(.24,.57,.24);o.position.set(x,ground(x,z)+.29,z);scene.add(o);parts.push(o)}
 }else aimNext()}
 
-function phone(){let b=book.best,go=f=>()=>{if(!busy())f()};openPanel('Autotelefon','Kontostand '+book.cash+' DM · Flamingos '+flamingoCount(),[...(chapters[book.story||0]?[['★ Onkel Karle: '+chapters[book.story||0].name,'Akt '+(actOf(book.story||0)+1)+', '+acts[actOf(book.story||0)][0]+' · Kapitel '+((book.story||0)+1)+' von '+chapters.length,go(()=>wanted?toast('Erst die Polizei loswerden.'):storyCall())]]:[]),
-['★ Neckar gegen Echaz',talesLeft(),taleMenu],
+function phone(){let b=book.best,go=f=>()=>{if(!busy())f()};openPanel('Autotelefon','Kontostand '+book.cash+' DM · '+huntName()+hunted(),[...(chapters[saga().story||0]?[[(albStyle.value?'★ Oma: ':'★ Onkel Karle: ')+chapters[saga().story||0].name,'Akt '+(actOf(saga().story||0)+1)+', '+acts[actOf(saga().story||0)][0]+' · Kapitel '+((saga().story||0)+1)+' von '+chapters.length,go(()=>wanted?toast('Erst die Polizei loswerden.'):storyCall())]]:[]),
+['★ '+talesTitle(),talesLeft(),taleMenu],
 ['☀ Ein ganz normaler Tag',(L=>L?weekdays[L.day%7]+' · brav seit '+L.streak+' Tagen'+(L.on?' · läuft':''):'Arbeit, Vesper, Feierabend. Ohne Polizei')(book.life),lifeMenu],
 ['Tübingen & Alb','Über die Tübinger Straße hinaus oder hier starten',tourMenu],
 ['Regionalkarte','Tübingen, Reutlingen und die Alb',regionMap],
@@ -3783,8 +3814,8 @@ function phone(){let b=book.best,go=f=>()=>{if(!busy())f()};openPanel('Autotelef
 ['Essen auf Rädern','Heiße Maultaschen in den Norden und Süden'+(b.essen?' · Rekord '+b.essen+' DM':''),go(meals)],
 ['Kaffeefahrt','Oma im Sessel auf dem Dach'+(b.coffee?' · Rekord '+b.coffee+' %':' · nichts verschütten'),go(coffee)],
 ['Kehrwoche','Besen an die Stoßstange, Frau Häberle schaut zu',go(sweep)],
-['Was bisher g’schah','Karle, der Don und d’ Kassetta',recap],
-['Farben: '+(book.vivid?'immer bunt':'wie in der Geschichte'),'Umschalten: beige Viertel oder überall Neon',()=>{book.vivid=!book.vivid;save();refreshQuarters();phone()}],
+['Was bisher g’schah',albStyle.value?'Oma, d’ Schof ond d’r Dr. Glatt':'Karle, der Don und d’ Kassetta',recap],
+...(albStyle.value?[]:[['Farben: '+(book.vivid?'immer bunt':'wie in der Geschichte'),'Umschalten: beige Viertel oder überall Neon',()=>{book.vivid=!book.vivid;save();refreshQuarters();phone()}]]),
 ['Navi: Nach Tübingen','Zur Ausfahrt an der Tübinger Straße',go(()=>{aim({x:exits[0].x-sin(exits[0].a)*13,z:exits[0].z+cos(exits[0].a)*13},0xf6c433);homeward=false;toast('Navi: Tübinger Straße, dann B 28')})],
 ['Navi: Villa Karle','Garage: Lackierung, Wagen, Turbo',go(()=>{aim(garage,0x35f0e0);homeward=true;toast('Navi: Villa Karle')})]])}
 let homeward=false;
@@ -3793,7 +3824,7 @@ function openGarage(){if(wanted){toast('Erst die Polizei loswerden.');return}
 if(!ride){toast('Komm mit einem Auto wieder.');return}
 let next=(book.paint+1)%(paints.length-(book.gold?0:1)),m=(models.findIndex(m=>m[1]===ride.type)+1)%models.length,price=[1500,3000,6000][book.tuned];
 const pay=(n,f)=>()=>{if(book.cash<n){toast('Dafür fehlen '+(n-book.cash)+' DM.');return}book.cash-=n;f();save();tone('triangle',520,.3,.3);openGarage()};
-openPanel('Villa Karle','Kontostand '+book.cash+' DM · Flamingos '+flamingoCount(),[
+openPanel('Villa Karle','Kontostand '+book.cash+' DM · '+huntName()+hunted(),[
 ['Lackierung: '+paints[next][0],'150 DM',pay(150,()=>{book.paint=next;swapCar(ride.type===2?3:ride.type,paints[next][1])})],
 ['Wagen: '+models[m][0],'400 DM',pay(400,()=>{book.model=models[m][1];swapCar(models[m][1],paints[book.paint][1])})],
 ['Hupe: '+hooters[((book.horn||0)+1)%hooters.length][0],'100 DM · jetzt: '+hooters[book.horn||0][0],pay(100,()=>{book.horn=((book.horn||0)+1)%hooters.length;hoot()})],
@@ -3877,7 +3908,7 @@ if(crowd.length>2&&time-partyAt>45){partyAt=time;did('Tanz');earn(40*crowd.lengt
 // The flamingos you have found waddle along behind you.
 const flock=Array.from({length:8},(_,i)=>{let m=new T.Mesh(flamingoGeo,hotPink);m.scale.setScalar(.5);m.visible=false;scene.add(m);return {m,i}}),trail=[];
 function stepFlock(){if(ride){trail.length=0;return}let l=trail[0];if(!l||dist(l,player)>.25){trail.unshift({x:player.x,z:player.z,a:player.a});if(trail.length>60)trail.pop()}}
-function drawFlock(){for(let {m,i} of flock){let q=trail[5+i*4];m.visible=!!q&&!ride&&i<book.flamingos.length;if(!m.visible)continue;let t=time*8+i;m.position.x+=(q.x-m.position.x)*.2;m.position.z+=(q.z-m.position.z)*.2;if(hypot(m.position.x-q.x,m.position.z-q.z)>6)m.position.set(q.x,0,q.z);m.position.y=ground(m.position.x,m.position.z)+abs(sin(t))*.05;m.rotation.set(0,-q.a,sin(t)*.13)}}
+function drawFlock(){for(let {m,i} of flock){let q=trail[5+i*4];m.visible=!!q&&!ride&&!albStyle.value&&i<book.flamingos.length;if(!m.visible)continue;let t=time*8+i;m.position.x+=(q.x-m.position.x)*.2;m.position.z+=(q.z-m.position.z)*.2;if(hypot(m.position.x-q.x,m.position.z-q.z)>6)m.position.set(q.x,0,q.z);m.position.y=ground(m.position.x,m.position.z)+abs(sin(t))*.05;m.rotation.set(0,-q.a,sin(t)*.13)}}
 // Swimming pools: bomb once per pool for money, every time for the splash.
 let wetAt=-9;
 function poolStep(){let p=me();for(let i=0;i<pools.length;i++){let q=pools[i],dx=p.x-q.x,dz=p.z-q.z,u=dx*cos(q.t)+dz*sin(q.t),v=-dx*sin(q.t)+dz*cos(q.t);if(abs(u)>q.l/2||abs(v)>q.b/2)continue;if(ride)ride.v*=.985;if(time-wetAt<2.5){wetAt=max(wetAt,time-1.5);return}wetAt=time;did('Pool');burst(p.x,p.z,70,[0x9fe8f0,0xe8fbff,0x4fc3d3],7,.12);tone('sawtooth',90,.35,.5);tone('sine',300,.25,.3,.1);shake=min(.7,shake+.4);
@@ -3980,12 +4011,13 @@ if(time<eventAt||job||mission||wanted||thief||!ride||abs(ride.v)<3)return;if(!ev
 function startEvent(i){let h=happenings[i];event={...h,left:h.time,text:h.name};event.start(event);toast(h.news);[523,784,659,988].forEach((f,k)=>tone('triangle',f,.18,.16,k*.09))}
 // ---- Ranks, small goals, ramps, a thief and the wrong side of the road -----------------------------
 const ranks=[[0,'Reigschmeckter'],[2000,'Viertelesschlotzer'],[6000,'Kehrwochenprofi'],[14000,'Brezelbaron'],[28000,'Lederstraßen-Legende'],[55000,'Schultes ehrenhalber'],[100000,'Vice-König von Reutlingen']];
+const rankName=i=>albStyle.value&&i===6?'Hüter der Alb':ranks[i][1];
 const rankOf=()=>{let i=0;while(ranks[i+1]&&(book.fame||0)>=ranks[i+1][0])i++;return i},tip=()=>1+rankOf()*.1;
-let raisedAt=-99;function fame(n){let old=rankOf();book.fame=(book.fame||0)+n;let now=rankOf();if(now>old){raisedAt=time;turbo=1;flash=.6;[523,659,784,1047,1319].forEach((f,i)=>tone('triangle',f,.36,.5,i*.1));burst(me().x,me().z,60,[0xff4fa3,0x35f0e0,0xffd76a,0xffffff],9,.1,1.2);$('rankup').innerHTML='<small>Neuer Rang</small>'+ranks[now][1]+'<small>Trinkgeld jetzt +'+now*10+' %</small>'}}
-const wishes=[['Drift','Drifte für 300 Punkte',300,250],['Knapp vorbei','Fünfmal knapp vorbeifahren',5,300],['Schanze','Zwei Schanzen springen',2,350],['Geisterfahrer','8 Sekunden auf der falschen Seite',8,300],['Müll','Zehn Sachen umfahren',10,250],['Rot','Zweimal bei Rot durch',2,200],['Blitzer','Einmal blitzen lassen',1,250],['Hupe','Passanten viermal anhupen',4,150],['Tanz','Einen Flashmob starten',1,250],['Pool','Einmal in den Pool',1,300],['Zwerg','Einen Gartenzwerg fliegen lassen',1,250],['Luft','3 Sekunden Flugzeit sammeln',3,300],['Foto','Ein Foto machen (X)',1,200]];
-let tasks=[],taskDeck=[];function newTask(){if(!taskDeck.length)taskDeck=wishes.map((_,i)=>i).sort(()=>Math.random()-.5);let k=taskDeck.findIndex(i=>!tasks.some(t=>t.i===i)),i=taskDeck.splice(max(0,k),1)[0];return {i,got:0,done:0}}
+let raisedAt=-99;function fame(n){let old=rankOf();book.fame=(book.fame||0)+n;let now=rankOf();if(now>old){raisedAt=time;turbo=1;flash=.6;[523,659,784,1047,1319].forEach((f,i)=>tone('triangle',f,.36,.5,i*.1));burst(me().x,me().z,60,[0xff4fa3,0x35f0e0,0xffd76a,0xffffff],9,.1,1.2);$('rankup').innerHTML='<small>Neuer Rang</small>'+rankName(now)+'<small>Trinkgeld jetzt +'+now*10+' %</small>'}}
+const wishes=[['Drift','Drifte für 300 Punkte',300,250],['Knapp vorbei','Fünfmal knapp vorbeifahren',5,300],['Schanze','Zwei Schanzen springen',2,350],['Geisterfahrer','8 Sekunden auf der falschen Seite',8,300],['Müll','Zehn Sachen umfahren',10,250],['Rot','Zweimal bei Rot durch',2,200],['Blitzer','Einmal blitzen lassen',1,250],['Hupe','Passanten viermal anhupen',4,150],['Tanz','Einen Flashmob starten',1,250],['Pool','Einmal in den Pool',1,300],['Zwerg','Einen Gartenzwerg fliegen lassen',1,250],['Luft','3 Sekunden Flugzeit sammeln',3,300],['Foto','Ein Foto machen (X)',1,200],['Distel','Eine Silberdistel finden',1,300],['Schaf','Dreimal bei Schafen hupen',3,250],['Kurve','20 Sekunden über 50, ohne zu rutschen',20,300]];
+let tasks=[],taskDeck=[];function newTask(){if(!taskDeck.length)taskDeck=wishes.map((_,i)=>i).filter(i=>i<13||albStyle.value).sort(()=>Math.random()-.5);let k=taskDeck.findIndex(i=>!tasks.some(t=>t.i===i)),i=taskDeck.splice(max(0,k),1)[0];return {i,got:0,done:0}}
 for(let i=0;i<3;i++)tasks.push(newTask());
-function did(key,n=1){if(job?.story&&!book.story)return;for(let j=0;j<3;j++){let t=tasks[j],w=wishes[t.i];if(w[0]!==key||t.done)continue;t.got+=n;if(t.got>=w[2]){t.got=w[2];t.done=time+2.5;earn(w[3],'Geschafft: '+w[1])}}}
+function did(key,n=1){if(job?.story&&!saga().story)return;for(let j=0;j<3;j++){let t=tasks[j],w=wishes[t.i];if(w[0]!==key||t.done)continue;t.got+=n;if(t.got>=w[2]){t.got=w[2];t.done=time+2.5;earn(w[3],'Geschafft: '+w[1])}}}
 // Ramps stand between the lanes and work both ways.
 const ramps=[];{const wood=paint(256,256,c=>{for(let i=0;i<8;i++){c.fillStyle=['#a8713f','#b98050','#9b6636'][i%3];c.fillRect(0,i*32,256,31);c.fillStyle='#3a2212';c.fillRect(0,i*32+31,256,1);for(let k=0;k<14;k++){c.fillStyle='#5a371c50';c.fillRect(rand()*256,i*32+rand()*30,30+rand()*60,1)}}c.fillStyle='#ff2f92';for(let k of [0,1])for(let i=0;i<4;i++){c.beginPath();let y=40+i*58;c.moveTo(64+k*128-46,y+26);c.lineTo(64+k*128,y);c.lineTo(64+k*128+46,y+26);c.lineTo(64+k*128+46,y+42);c.lineTo(64+k*128,y+16);c.lineTo(64+k*128-46,y+42);c.fill()}},.5),edge=new T.MeshBasicMaterial({color:0x35f0e0});wood.map.rotation=pi/2;edge.color.multiplyScalar(1.7);
 let shape=new T.Shape();shape.moveTo(-3.1,0);shape.quadraticCurveTo(-1.6,.12,-.35,1.0);shape.lineTo(.35,1.0);shape.quadraticCurveTo(1.6,.12,3.1,0);let g=new T.ExtrudeGeometry(shape,{depth:1.9,bevelEnabled:false,curveSegments:10});g.translate(0,0,-.95);g.rotateY(pi/2);
@@ -4013,7 +4045,7 @@ if(time<thiefAt||job||mission||wanted||event||!ride)return;let c=cars.filter(c=>
 let oma=Math.random()<.45,old=parent;c.thief=true;c.sack=group();if(oma)throne(c.sack,false);
 else for(let k=0;k<3;k++){let g=new T.TorusGeometry(.3,.1,8,18);put(g,(k-1)*.42,.34,0,1,1,1,0xb8702c);put(g,(k-1)*.42,.52,.12,.62,.62,1,0x9a5a20)}joinParts(c.sack);parent=old;c.sack.position.set(0,carRoof(c),.3);c.o.add(c.sack);thief={c,oma,hits:0,left:75};toast(oma?'Turbo-Oma auf dem Autodach! Überhol se, wenn d’ kosch.':'Brezeldieb! Dreimal rammen: 1200 DM.');[880,660,880,660].forEach((f,i)=>tone('square',f,.16,.14,i*.16))}
 function playStep(dt){viceStep(dt);stuntStep(dt);lawStep(dt);thiefStep(dt);eventStep(dt);for(let j=0;j<3;j++)if(tasks[j].done&&time>tasks[j].done)tasks[j]=newTask()}
-function playHud(){roadHud();let i=rankOf(),n=ranks[i+1],p=n?((book.fame||0)-ranks[i][0])/(n[0]-ranks[i][0]):1;$('rank').innerHTML='<span>'+ranks[i][1]+'</span><i style="--fill:'+p.toFixed(3)+'"></i>';$('rankup').hidden=time-raisedAt>4;
+function playHud(){roadHud();let i=rankOf(),n=ranks[i+1],p=n?((book.fame||0)-ranks[i][0])/(n[0]-ranks[i][0]):1;$('rank').innerHTML='<span>'+rankName(i)+'</span><i style="--fill:'+p.toFixed(3)+'"></i>';$('rankup').hidden=time-raisedAt>4;
 $('tasks').hidden=!!job||!!mission||!!panel||expanded||!$('tips').hidden;$('tasks').innerHTML=tasks.map(t=>{let w=wishes[t.i];return '<div class="'+(t.done?'ok':'')+'"><span>'+w[1]+'</span><b>'+(t.done?'✓':Math.floor(t.got)+'/'+w[2])+'</b></div>'}).join('')+(thief?'<div class="hot"><span>'+(thief.oma?'Turbo-Oma überholen':'Brezeldieb rammen')+' · '+Math.round(dist(thief.c,me()))+' m</span><b>'+(thief.oma?'':thief.hits+'/3 · ')+Math.ceil(thief.left)+' s</b></div>':'')+(event?'<div class="hot"><span>'+event.text+'</span><b>'+Math.ceil(event.left)+' s</b></div>':'')+(points&&!wanted?'<div class="law"><span>Punkte in Flensburg</span><b>'+'●'.repeat(points)+'○'.repeat(max(0,FULL-points))+'</b></div>':'')}
 // ---- Weather: rain with streaks, ripples and lightning; people open umbrellas ----------------------
 const weatherNow={wet:0,goal:0,next:110,bolt:0,boltAt:0};let rainNoise=null;
@@ -4054,7 +4086,7 @@ const rockets=[];let rocketsLeft=0,rocketAt=0;function party2(n){rocketsLeft=n}
 function rocketStep(dt){if(rocketsLeft&&time>rocketAt){rocketAt=time+.28+Math.random()*.3;rocketsLeft--;let p=me(),a=yaw+(Math.random()-.5)*1.3,d=26+Math.random()*26;rockets.push({x:p.x+sin(a)*d,z:p.z-cos(a)*d,y:1,v:15+Math.random()*4});tone('sine',500+Math.random()*300,.1,.6)}
 for(let i=rockets.length-1;i>=0;i--){let r=rockets[i];r.v-=dt*8;r.y+=r.v*dt;if(Math.random()<dt*40)burst(r.x,r.z,1,[0xffd9a0],.4,.07,r.y);if(r.v<2){let c=pick([[0xff4fa3,0xffc0dc],[0x35f0e0,0xffffff],[0xffd23c,0xff8a3c],[0xa566ff,0xff6fb4]]),g=ground(r.x,r.z);skyBloom(r.x,g+r.y,r.z,c);tone('triangle',70,.35,.5);rockets.splice(i,1)}}sparkStep(dt)}
 // ---- Winning the town back, district by district --------------------------------------------------
-const grey=i=>!job?.festival&&!book.vivid&&!(book.lit||[]).includes(i),greyAt=(x,z)=>grey(quarterAt(x,z))?1:0,litCount=()=>(book.lit||[]).length;
+const grey=i=>!albStyle.value&&!job?.festival&&!book.vivid&&!(book.lit||[]).includes(i),greyAt=(x,z)=>grey(quarterAt(x,z))?1:0,litCount=()=>(book.lit||[]).length;
 const drabMap=document.createElement('canvas');drabMap.width=175;drabMap.height=160;
 function refreshQuarters(){let c=drabMap.getContext('2d');c.clearRect(0,0,175,160);for(let i=0;i<175;i++)for(let j=0;j<160;j++){let q=quarterAt(-560+i*12+6,-936+j*12+6);if(grey(q)){c.fillStyle='#cbb98fb8';c.fillRect(i,j,1,1)}}
 quarters.forEach((q,i)=>{if(!drab.growing.has(i))drab.wave.value[i]=grey(i)?-1:1e6});drab.on.value=quarters.some((q,i)=>grey(i))||drab.growing.size?1:0}
@@ -4080,8 +4112,8 @@ const switchBox=(()=>{let old=parent,o=group();box(0,.75,0,.9,1.4,.42,0x6f7a72);
 function placeFuse(p){for(let r=2.4;r<9;r+=.5)for(let k=0;k<14;k++){let a=k*.449,x=p.x+sin(a)*r,z=p.z-cos(a)*r;if(!wallHit(x,z,.8)&&(clearOfTraffic(x,z,.6)||r>7)){switchBox.o.position.set(x,ground(x,z),z);switchBox.o.rotation.y=-atan2(p.x-x,z-p.z);switchBox.x=x;switchBox.z=z;switchBox.wide=1.1;switchBox.o.visible=true;switchBox.t=0;return}}}
 const fuseBox=(text,p,q)=>({text,start(j){let c=p();aim(c,0x35f0e0);placeFuse(c);j.hold=0},step(j,dt){switchBox.arm.rotation.z=.9*(1-2*clamp(j.hold/.9,0,1));switchBox.glow.visible=time*4%1<.5;if(dist(me(),destination)<7&&still()){j.hold+=dt;j.text='Hebel umlegen …';if(j.hold>.9){tone('square',90,.4,.25);tone('triangle',1320,.3,.3,.05);sparkle(switchBox.x,1.2,switchBox.z,26);return true}}else j.hold=max(0,j.hold-dt*2);return false},end(j){lightScene(q,null,{x:destination.x,z:destination.z})}});
 // Drive someone's car about: ram it, or follow it unseen.
-function prey(text,hits,colour,quip,o={}){return {text,start(j){j.quips=o.quips;let c=o.wagon?wagon(j,o):cars.filter(c=>c.ai&&!c.push&&dist(c,me())>30&&dist(c,me())<330).sort((a,b)=>dist(a,me())-dist(b,me()))[0];j.hits=0;j.need=hits;j.left=o.secs||110;if(!c)return;c.thief=true;j.prey=c;if(!o.wagon){let old=parent;c.sack=group();for(let k of [-.45,0,.45]){put(drum,k,.2,0,.2,.4,.2,0xd8cba8);put(drum,k,.42,0,.17,.04,.17,colour)}put(cube,0,.02,0,1.5,.05,.7,0x6b5a3c);joinParts(c.sack);parent=old;c.sack.position.set(0,carRoof(c),.3);c.o.add(c.sack)}say(c,quip,3,2.2);aim(c,0xff2f92)},
-step(j,dt){let c=j.prey;if(!c||!cars.includes(c)){this.start(j);return false}if(o.wagon)j.left-=0;else j.left-=dt;if(j.left<=0){j.fail='Entwischt. Karle seufzt am Telefon.';return}destination.x=c.x;destination.z=c.z;marker.position.set(c.x,ground(c.x,c.z),c.z);j.text=text+' · '+(o.wagon?'♥'.repeat(max(0,hits-j.hits))+'♡'.repeat(min(hits,j.hits)):j.hits+'/'+hits+' · '+Math.ceil(j.left)+' s');if(o.wagon)wagonStep(j,c,dt,o);if(j.hits>=hits||ride===c){j.free();c.nap=time+8;say(c,o.last||'Mein schönes Beige!',4,2.2);burst(c.x,c.z,50,[0xd8cba8,0xe8dcc0,0xb8a888],8,.13,1);if(o.wagon){sparkle(c.x,1.2,c.z,60);c.dying=time+9;crashUntil=time+.7}return true}}}}
+function prey(text,hits,colour,quip,o={}){return {text,start(j){j.quips=o.quips;j.bits=o.bits;let c=o.wagon?wagon(j,o):cars.filter(c=>c.ai&&!c.push&&dist(c,me())>30&&dist(c,me())<330).sort((a,b)=>dist(a,me())-dist(b,me()))[0];j.hits=0;j.need=hits;j.left=o.secs||110;if(!c)return;c.thief=true;j.prey=c;if(!o.wagon){let old=parent;c.sack=group();for(let k of [-.45,0,.45]){put(drum,k,.2,0,.2,.4,.2,0xd8cba8);put(drum,k,.42,0,.17,.04,.17,colour)}put(cube,0,.02,0,1.5,.05,.7,0x6b5a3c);joinParts(c.sack);parent=old;c.sack.position.set(0,carRoof(c),.3);c.o.add(c.sack)}say(c,quip,3,2.2);aim(c,0xff2f92)},
+step(j,dt){let c=j.prey;if(!c||!cars.includes(c)){this.start(j);return false}if(o.wagon)j.left-=0;else j.left-=dt;if(j.left<=0){j.fail=o.fail||'Entwischt. Karle seufzt am Telefon.';return}destination.x=c.x;destination.z=c.z;marker.position.set(c.x,ground(c.x,c.z),c.z);j.text=text+' · '+(o.wagon?'♥'.repeat(max(0,hits-j.hits))+'♡'.repeat(min(hits,j.hits)):j.hits+'/'+hits+' · '+Math.ceil(j.left)+' s');if(o.wagon)wagonStep(j,c,dt,o);if(j.hits>=hits||ride===c){j.free();c.nap=time+8;say(c,o.last||'Mein schönes Beige!',4,2.2);burst(c.x,c.z,50,o.bits||[0xd8cba8,0xe8dcc0,0xb8a888],8,.13,1);if(o.wagon){sparkle(c.x,1.2,c.z,60);c.dying=time+9;crashUntil=time+.7}return true}}}}
 // The Don's painting wagon: a van with a roller as wide as the road.
 function wagon(j,o={}){let s=streetSegments.filter(s=>s.w>=5&&s.l>16&&!shut(s)&&dist(s,me())>42&&dist(s,me())<190&&s.name!=='Wilhelmstraße'&&s.name!=='Marktplatz'&&junctions.get(s.path[s.i].join(','))?.length>1).sort((a,b)=>dist(a,me())-dist(b,me()))[0]||lanes[0],c=car(s.x,s.z,0,4,o.ink??0xe2d3ab,true);onLane(c,s);c.wagon=true;let old=parent;c.sack=group();for(let k of [-1,1]){rod(k*1.02,.55,2.25,k*1.02,.62,2.95,.05,0x5b5f66);rod(k*.5,1.0,2.2,k*1.02,.62,2.95,.035,0x5b5f66)}for(let i=0;i<3;i++)put(drum,(i-1)*.5,2.25,-.1+i%2*.5,.23,.5,.23,[0xd8cba8,0xe9ddbd,0xc9b88c][i]);put(cube,0,2.0,.15,1.6,.05,1.5,0x6b5a3c);joinParts(c.sack);parent=old;c.o.add(c.sack);
 let roll=new T.Mesh(new T.CylinderGeometry(.36,.36,2.0,28,6),rollerMat);roll.rotation.z=pi/2;let turn=new T.Group();turn.add(roll);turn.position.set(0,.4,2.95);roll.castShadow=true;c.sack.add(turn);c.roll=turn;j.spill=time+2;j.temper=0;return c}
@@ -4099,10 +4131,10 @@ function spillStep(dt){if(splatUntil&&time>splatUntil){splat.hidden=true;splatUn
 if(ride&&!s.pink&&!(ride.lift>0)&&time>slipperyAt&&hypot(ride.x-s.x,ride.z-s.z)<s.r+.5&&abs(ride.v)>6){slipperyAt=time+1.6;ride.slide=clamp(ride.slide+(Math.random()<.5?-1:1)*(4+abs(ride.v)*.16),-13,13);slip=1;splash();tone('sawtooth',120,.25,.35);burst(ride.x,ride.z,22,[0xd8cba8,0xf0e6c8],5,.1,.3);toast(pick(['Beige auf d’r Scheib! Wer macht sowas?','Frisch gestrichen. Rutscht wie Schmierseif.','Eierschale, seidenmatt. Und glatt.']))}}}
 function wagonStep(j,c,dt,o){let k=j.hits/j.need;if(c.roll)c.roll.rotation.x-=c.v*dt/.36;if(time>j.spill&&c.v>3){j.spill=time+(o.rage?2.3-1.3*k:3.2);spill(c.x-sin(c.a)*3.6,c.z+cos(c.a)*3.6,1.5+k*.8)}
 if(o.rage&&k>=.34&&j.temper<1){j.temper=1;say(c,o.cries?.[0]||'Jetzt kommt die zweite Schicht!',3,2.6);wanted=max(wanted,1);crimeAt=time;toast((o.boss||'Der Don')+' hat die Polizei gerufen!')}if(o.rage&&k>=.67&&j.temper<2){j.temper=2;say(c,o.cries?.[1]||'GRUNDIERUNG!',3,2.6);for(let i=0;i<5;i++){let a=i*1.26;spill(c.x+sin(a)*4,c.z-cos(a)*4,1.6)}}}
-function tail(text,secs,quip){return {text,start(j){let c=cars.filter(c=>c.ai&&!c.push&&c.type!==4&&dist(c,me())>28&&dist(c,me())<330).sort((a,b)=>dist(a,me())-dist(b,me()))[0];if(!c)return;j.mark=c;j.seen=j.near=0;j.lost=12;let old=parent;c.sack=group();put(drum,0,.1,0,.34,.05,.34,0xe9ddbd);put(drum,0,.2,0,.2,.2,.2,0xe9ddbd);put(drum,0,.16,0,.205,.05,.205,0x7a3f22);joinParts(c.sack);parent=old;c.sack.position.set(0,carRoof(c),.1);c.o.add(c.sack);aim(c,0xffc23d);toast('Bleib dran, aber net auf d’ Stoßstang. 12 bis 55 Meter.')},
+function tail(text,secs,quip,o={}){return {text,start(j){let c=cars.filter(c=>c.ai&&!c.push&&c.type!==4&&dist(c,me())>28&&dist(c,me())<330).sort((a,b)=>dist(a,me())-dist(b,me()))[0];if(!c)return;j.mark=c;j.seen=j.near=0;j.lost=12;let old=parent;c.sack=group();put(drum,0,.1,0,.34,.05,.34,0xe9ddbd);put(drum,0,.2,0,.2,.2,.2,0xe9ddbd);put(drum,0,.16,0,.205,.05,.205,0x7a3f22);joinParts(c.sack);parent=old;c.sack.position.set(0,carRoof(c),.1);c.o.add(c.sack);aim(c,0xffc23d);toast('Bleib dran, aber net auf d’ Stoßstang. 12 bis 55 Meter.')},
 step(j,dt){let c=j.mark;if(!c||!cars.includes(c)){this.start(j);return}let d=dist(c,me());destination.x=c.x;destination.z=c.z;marker.position.set(c.x,ground(c.x,c.z),c.z);
 if(d<12)j.near+=dt*(d<8?1.6:1);else j.near=max(0,j.near-dt*.5);if(d>=12&&d<55){j.seen+=dt;j.lost=min(12,j.lost+dt)}else if(d>=55)j.lost-=dt;j.text=text+' · '+Math.min(100,Math.floor(j.seen/secs*100))+' % · '+(d<12?'ZU NAH!':d>55?'verlierst ihn: '+Math.ceil(j.lost)+' s':Math.round(d)+' m');
-if(d<12&&time>(j.warn||0)){j.warn=time+4;say(c,pick(['Fährt der mir nach?','Der weiße Anzug schon wieder …','Hat der koi Hoim?']),2.4,2.2)}if(j.near>5)j.fail='Er hot di g’seha. Mit dem Anzug au koi Wonder.';if(j.lost<=0)j.fail='Weg isch er.';if(j.seen>=secs){j.free();c.nap=time+5;say(c,quip,3.5,2.2);return true}}}}
+if(d<12&&time>(j.warn||0)){j.warn=time+4;say(c,pick(o.warn||['Fährt der mir nach?','Der weiße Anzug schon wieder …','Hat der koi Hoim?']),2.4,2.2)}if(j.near>5)j.fail=o.seen||'Er hot di g’seha. Mit dem Anzug au koi Wonder.';if(j.lost<=0)j.fail='Weg isch er.';if(j.seen>=secs){j.free();c.nap=time+5;say(c,quip,3.5,2.2);return true}}}}
 // Things to collect: tubes, postcards, film reels.
 const tubeBits=[],lostThings={tube:[],card:[],reel:[],bill:[]};{let add=(k,g,m,n)=>{for(let i=0;i<n;i++){let q=new T.Mesh(g,Array.isArray(m)&&!m.multi?m[i%m.length]:m);q.rotation.z=k==='reel'?0:.35;q.visible=false;scene.add(q);lostThings[k].push(q);tubeBits.push(q)}};add('tube',new T.CylinderGeometry(.07,.07,1.5,10),tubes,8);
 add('bill',new T.BoxGeometry(.62,.86,.03),paint(200,280,c=>{c.fillStyle='#f3efe2';c.fillRect(0,0,200,280);c.fillStyle='#2c2f36';c.font='900 24px Arial';c.fillText('QUITTUNG',28,42,144);c.fillRect(28,54,144,3);for(let i=0;i<5;i++){c.fillStyle='#8d9096';c.fillRect(28,80+i*22,70+i*17%50,6);c.fillRect(142,80+i*22,30,6)}c.save();c.translate(112,226);c.rotate(-.22);c.strokeStyle=c.fillStyle='#c8324e';c.lineWidth=5;c.strokeRect(-66,-27,132,54);c.font='900 23px Arial';c.textAlign='center';c.fillText('SCHALTER 3',0,8,118);c.restore()},1,false),6);
@@ -4110,8 +4142,8 @@ lostThings.sack=[];add('sack',tailBag(),new T.MeshStandardMaterial({color:0xffdf
 function tailBag(){return new T.LatheGeometry([[0,-.6],[.39,-.52],[.48,-.17],[.37,.22],[.061,.47],[.16,.65],[0,.59]].map(([x,y])=>new T.Vector2(x,y)),11)}
 let face=paint(300,200,c=>{let g=c.createLinearGradient(0,0,0,200);g.addColorStop(0,'#ff8a5c');g.addColorStop(.55,'#ff4fa3');g.addColorStop(.56,'#e9d8a8');g.addColorStop(1,'#dcc68c');c.fillStyle=g;c.fillRect(0,0,300,200);c.fillStyle='#ffe27a';c.beginPath();c.arc(210,92,36,0,7);c.fill();c.strokeStyle='#fff';c.lineWidth=12;c.strokeRect(6,6,288,188);c.fillStyle='#fff';c.font='italic 900 40px Arial';c.fillText('Grüß di, Karle!',22,170,250)},1,false);add('card',new T.BoxGeometry(.95,.64,.03),face,8);
 let reel=new T.CylinderGeometry(.42,.42,.12,28);reel.rotateX(pi/2);add('reel',reel,paint(128,128,c=>{c.fillStyle='#c9ced6';c.fillRect(0,0,128,128);c.fillStyle='#1a1424';for(let i=0;i<5;i++){c.beginPath();c.arc(64+36*cos(i*1.257),64+36*sin(i*1.257),13,0,7);c.fill()}c.beginPath();c.arc(64,64,8,0,7);c.fill()},1,false),8)}
-function gather(text,kind,n,o={}){return {text:'',start(j){j.clock=o.clock;j.got=0;let c=o.at?.()||me(),far=o.far||430,list=nodes.filter(q=>dist(q,c)>(o.at?0:45)&&dist(q,c)<far&&!plaza(q)),out=[];for(let gap of [130,85,50,25])for(let q of [...list].sort(()=>Math.random()-.5))if(out.length<n&&out.every(o=>dist(o,q)>gap))out.push(q);lostThings[kind].forEach((m,i)=>{let q=out[i];m.visible=!!q;if(q)m.position.set(q.x,ground(q.x,q.z)+1.2,q.z)});j.dots=lostThings[kind];j.need=min(n,out.length)},
-step(j,dt){let p=me(),near=null,d0=1e9;for(let m of lostThings[kind]){if(!m.visible)continue;m.rotation.y+=dt*2.4;let d=hypot(m.position.x-p.x,m.position.z-p.z);if(d<(ride?3.6:2)){m.visible=false;j.got++;burst(p.x,p.z,16,[0xff4fa3,0x35f0e0,0xffffff],5,.08,1);tone('triangle',500+j.got*80,.24,.2);o.found?.(j.got);continue}if(d<d0){d0=d;near=m.position}}if(near&&(!destination||destination.x!==near.x))aim(near,0x35f0e0);j.text=text+' · '+j.got+'/'+j.need;return j.got>=j.need}}}
+function gather(text,kind,n,o={}){return {text:'',start(j){j.clock=o.clock;j.got=0;let c=o.at?.()||me(),far=o.far||430,list=nodes.filter(q=>dist(q,c)>(o.at?0:45)&&dist(q,c)<far&&!plaza(q)),out=[];for(let gap of [130,85,50,25])for(let q of [...list].sort(()=>Math.random()-.5))if(out.length<n&&out.every(o=>dist(o,q)>gap))out.push(q);lostThings[kind].forEach((m,i)=>{let q=out[i];m.visible=!!q;if(q)m.position.set(q.x,ground(q.x,q.z)+(m.userData.low??1.2),q.z)});j.dots=lostThings[kind];j.need=min(n,out.length)},
+step(j,dt){let p=me(),near=null,d0=1e9;for(let m of lostThings[kind]){if(!m.visible)continue;m.rotation.y+=dt*(m.userData.low===0?.7*sin(time*1.3+m.position.x):2.4);let d=hypot(m.position.x-p.x,m.position.z-p.z);if(d<(ride?3.6:2)){m.visible=false;j.got++;burst(p.x,p.z,16,albStyle.value?[0xe9e0cb,0x86a35a,0xc9a866]:[0xff4fa3,0x35f0e0,0xffffff],5,.08,1);tone('triangle',500+j.got*80,.24,.2);o.found?.(j.got);continue}if(d<d0){d0=d;near=m.position}}if(near&&(!destination||destination.x!==near.x))aim(near,0x35f0e0);j.text=text+' · '+j.got+'/'+j.need;return j.got>=j.need}}}
 const melt=(text,p,rate,talk1)=>({text:'',start(j){aim(p(),0xff2f92);j.ice=100;scratched=false;talk(talk1)},step(j,dt){j.ice-=dt*rate;if(scratched){scratched=false;j.ice-=rate?9:16;toast(pick(rate?['Stracciatella isch jetzt Soße.','D’ Waffla send he!']:['Klirr! Des hot ma g’hört.','Vorsicht! Glas!']))}j.text=text+' · '+max(0,Math.ceil(j.ice))+' %';if(j.ice<=0)j.fail=rate?'Alles g’schmolza. D’ Tauba freuet sich.':'Tausend Scherba. Karle hot kurz g’weint.';if(dist(me(),destination)<6.5&&(rate||still())){j.bonus=Math.round(j.ice*8);return true}}});
 const shake_=(text='Polizei abhängen · V wirft Brezeln',stars=0)=>({text,start(){marker.visible=false;if(stars){wanted=stars;hiddenTime=0;crimeAt=time}},step:()=>!wanted});
 const holdOut=(secs,stars)=>({text:'',start(j){marker.visible=false;j.hold=0;wanted=stars;crimeAt=time;hiddenTime=0},step(j,dt){j.hold+=dt;if(wanted<stars){wanted=stars;crimeAt=time}hiddenTime=0;j.text='Lenk sie ab · noch '+max(0,Math.ceil(secs-j.hold))+' s';return j.hold>=secs},end(){wanted=1;hiddenTime=5}});
@@ -4127,13 +4159,13 @@ const evidence=(text,p,line,ink=0xe2d3ab)=>({text,start(j){let c=p();aim(c,0xffc
 // One against one through the streets, against the Don's nephew.
 function smoothLine(list){let out=[],run=0;for(let i=0;i+1<list.length;i++){let a=list[i],b=list[i+1],l=dist(a,b);for(let d=0;d<l;d+=3)out.push({x:a.x+(b.x-a.x)*d/l,z:a.z+(b.z-a.z)*d/l,s:run+d});run+=l}for(let r=0;r<3;r++)out=out.map((q,i)=>i&&i<out.length-1?{...q,x:(out[i-1].x+2*q.x+out[i+1].x)/4,z:(out[i-1].z+2*q.z+out[i+1].z)/4}:q);
 out.forEach((q,i)=>{let a=out[max(0,i-1)],b=out[min(out.length-1,i+1)],c=out[max(0,i-5)],d=out[min(out.length-1,i+5)];q.a=atan2(b.x-a.x,a.z-b.z);q.bend=abs(angle(atan2(d.x-q.x,q.z-d.z)-atan2(q.x-c.x,c.z-q.z)))});out.total=run;return out}
-function duel(name,way,pace,ink,type=0){return {text:'Zum Start',start(j){let pts=way.map(([x,z])=>corner(x,z)),nodes_=[pts[0]];for(let i=1;i<pts.length;i++)nodes_.push(...route(pts[i-1],pts[i]).slice(1));j.line=smoothLine(nodes_);j.phase=0;aim(j.line[2],0x35f0e0);let c=car(0,0,0,type,ink);Object.assign(c,{rival:true,s:9});j.extra=c;this.put(j,c)},
+function duel(name,way,pace,ink,type=0,boast_='Mei Onkel zahlt d’ Reifa!'){return {text:'Zum Start',start(j){let pts=way.map(([x,z])=>corner(x,z)),nodes_=[pts[0]];for(let i=1;i<pts.length;i++)nodes_.push(...route(pts[i-1],pts[i]).slice(1));j.line=smoothLine(nodes_);j.phase=0;aim(j.line[2],0x35f0e0);let c=car(0,0,0,type,ink);Object.assign(c,{rival:true,s:9});j.extra=c;this.put(j,c)},
 put(j,c){let q=j.line[min(j.line.length-1,Math.floor(c.s/3))],n=j.line[min(j.line.length-1,Math.floor(c.s/3)+1)],f=c.s/3%1;c.x=q.x+(n.x-q.x)*f+cos(q.a)*1.3;c.z=q.z+(n.z-q.z)*f+sin(q.a)*1.3;c.a+=angle(q.a-c.a)*(c.set?.14:1);c.set=true;sync(c)},
-step(j,dt){let c=j.extra,p=me();if(!j.phase){if(ride&&dist(p,j.line[2])<8&&hypot(ride.v,ride.slide)<9){j.phase=1;j.count=3.4;say(c,'Mei Onkel zahlt d’ Reifa!',3,1.9);yaw=j.line[2].a}return}
+step(j,dt){let c=j.extra,p=me();if(!j.phase){if(ride&&dist(p,j.line[2])<8&&hypot(ride.v,ride.slide)<9){j.phase=1;j.count=3.4;say(c,boast_,3,1.9);yaw=j.line[2].a}return}
 if(j.phase===1){let b=Math.ceil(j.count);j.count-=dt;if(ride)ride.v=ride.slide=0;if(Math.ceil(j.count)!==b){toast(j.count>0?''+Math.ceil(j.count):'LOS!');tone('square',j.count>0?440:880,.25,j.count>0?.2:.5)}if(j.count<=0){j.phase=2;aim(j.line[j.line.length-1],0xff2f92)}return}
 let m=1e9,mine=0;for(let q of j.line){let d=dist(q,p);if(d<m){m=d;mine=q.s}}let q=j.line[min(j.line.length-1,Math.floor(c.s/3))],goal=pace*(1-clamp(q.bend*.62,0,.62))*clamp(1-(c.s-mine)/380,.74,1.2);c.v+=clamp(goal-c.v,-16*dt,8*dt);let s=c.s,old=[c.x,c.z,c.a];c.s+=c.v*dt;this.put(j,c);if(ride&&overlaps(c,c.x,c.z,c.a,ride)){[c.x,c.z,c.a]=old;c.s=s;c.v*=.6;sync(c)}
 j.text=(mine>c.s?'Vorn':'Hinten')+' · '+Math.round(abs(mine-c.s))+' m · Ziel in '+Math.max(0,Math.round(j.line.total-mine))+' m';if(dist(p,destination)<9)return true;if(c.s>=j.line.total)j.fail=name+' war schneller. Und er hot g’wonka.'}}}
-const chapters=[
+let chapters=[
 {name:'Licht an!',pay:400,scene:[['Karle','Bua, guck nauf d’ Stroß. Alles beige! Des war d’r Don, heut Nacht.','Wilhelmstraße'],['Karle','Am Marktplatz stoht a Sicherungskasta. Leg den Hebel um!']],plan:()=>[fuseBox('Zum Sicherungskasten am Marktplatz',()=>corner(31,-42),0),{...shake_('Polizei! Zu viel Farbe. Häng sie ab · V wirft Brezeln'),start(){marker.visible=false;wanted=1;hiddenTime=0;crimeAt=time;if(!book.snackGift){book.snackGift=true;book.cash+=40;save()}talk('Du|Des war bloß a Schalter!','Karle|Gib Gas, Bua! Farb isch heut verboten!')}}],done:['Karle|Oi Viertel leuchtet. Fehlet no zehn.']},
 {name:'Der weiße Anzug',pay:900,talk:['Karle|Hol mein weißa Anzug aus d’r Autowäsch. Frag net.'],plan:()=>[{...stage('Karles Anzug abholen',spotOf(1)),end:()=>talk('Du|Der isch ja pink.','Karle|Der WAR weiß. Bring en hoim, und zwar flott!')},timed(stage('Anzug zu Karle',homeward_),150)],done:['Karle|Sitzt wie ang’gosse. Du schaffsch jetzt für mi.']},
 {name:'Miami schmilzt',pay:1300,q:5,talk:['Karle|D’Eismaschin en d’r Disco isch he. 40 Kugla, sofort!','Oma|Und oi Kugel Walnuss für mi.'],plan:()=>[stage('Eis bei Eis Miami laden',spotOf(0)),melt('Eis zur Disco',spotOf(3),.95,'Karle|Net schüttla! Und net trödla!')],done:['Karle|Halb flüssig isch au a Konzept. Guter Mo!']},
@@ -4163,20 +4195,20 @@ const chapters=[
 {name:'Schalter drei',pay:4800,scene:[['Herr Grau','Rosa ist im Haushaltsplan nicht vorgesehen. Türkis auch nicht. Freude: gestrichen.','Amt für Strom und Ordnung'],['Herr Grau','Die Akte Karle und Erwin bleibt geschlossen. Schalter drei macht Mittag. Bis März.'],['Karle','A Beamter mit Dienstwaga. Fahr em nach, aber ohne Hupe!','Bei Karle'],['Don Maultasche','Und halten Sie Abstand. Er führt Buch darüber.','','Erwin']],plan:()=>[tail('Herrn Grau folgen',32,'Vermerk: Wetter zu bunt.'),evidence('Zum grauen Dienstwagen',()=>corner(me().x+sin(me().a)*130,me().z-cos(me().a)*130),'Kofferraum voller Kuverts mit Blümla!',0x8b9198),shake_('Er hat Formular 7b ausgefüllt! Häng die Polizei ab',2)],done:['Oma|Meine Blümla! Die han i selber neig’malt!','Erwin|Zwanzig Jahre Kuverts. Er hat nicht einmal eines geöffnet.']},
 {name:'Rosa Grundierung',pay:5200,before(){dimQuarter(3)},scene:[['Herr Grau','Der Bahnhof ist ab sofort Steingrau. Einspruch bitte schriftlich, in dreifacher Trauer.','Amt für Strom und Ordnung'],['Karle','Erwin! Der Bahnhof isch wieder beige!','Bei Karle'],['Don Maultasche','Beige? Das ist STEINGRAU, du Banause. Das ist seelenlos!','','Erwin'],['Karle','I seh koin Onterschied.'],['Don Maultasche','Deshalb habe ich dich verlassen. Junger Mann: In der Fabrik steht Rosa. Viel Rosa.','','Erwin']],plan:()=>[{...stage('Rosa Farbe in der Spätzlefabrik laden',spotOf(5)),end:()=>talk('Erwin|Vierzig Eimer. Ich habe sie seit 1979. Fragen Sie nicht.','Karle|Fahr oifach. D’ Farb lauft henta raus. Des isch Absicht!')},pinkRun('Rosa durchs Bahnhofsviertel',[[-150,215],[-215,300],[-256,370],[-300,330]]),fuseBox('Sicherungskasten am Bahnhof',()=>corner(-235,345),3)],done:['Erwin|Ich habe etwas Rosa gestrichen. Und mir geht es … gut?','Karle|Willkomma drhoim, Erwin.']},
 {name:'Zwei Stühle',pay:12000,scene:()=>[['Herr Grau','Ich versetze mich. Nach Bielefeld. Mit der Kasse.','Amt für Strom und Ordnung'],picked('benni')==='kehrwoche'?['Benni','I dät ja helfa. Aber heut isch mei Treppahaus dra.','Bei Karle']:['Benni','I stell mi mit em Teigspoiler quer! Der kommt bloß halb so schnell davo!','Bei Karle'],['Don Maultasche','Karle. Früher hatten wir zwei Stühle vor der Eisdiele.','','Erwin'],['Karle','I han se no. Oiner wackelt. Bua, hol ons des Geld, mir holet d’ Stühl!']],plan:()=>[prey('Herr Grau',picked('benni')==='kehrwoche'?8:5,0x8b9198,'Dieser Vorgang ist nicht genehmigt!',{wagon:true,rage:true,ink:0x8b9198,boss:'Herr Grau',cries:['Ich eröffne ein Verfahren!','DIENSTAUFSICHT!'],quips:['Das kommt in die Akte!','Nur mit Termin!','Ich bin in der Mittagspause!','Mein Stempel!','Widerspruch!'],last:'Ich … nehme Urlaub.'}),stage('Die Kasse zu Eis Miami bringen',spotOf(0))],finale:()=>lastScene(),done:[]}];
-const picked=k=>book.choice?.[k];
+const picked=k=>saga().choice?.[k];
 // Older saves counted six chapters.
 if(!book.lit){let n=min(6,book.story||0);book.story=[0,2,3,5,7,11,24][n];book.lit=chapters.slice(0,book.story).flatMap(c=>c.q===undefined?[]:[c.q]);if(book.story)book.lit.push(0);if(n>5)book.lit=quarters.map((_,i)=>i)}
-const mood_=()=>{let n=book.story||0;return [2,3,5,7,11,14,19,24,28].filter(k=>n>=k).length};
-const acts=[['Alles beige',0],['Röhren und Rivalen',5],['Post von Erwin',12],['Stromausfall',19],['Schalter drei',24]],actOf=n=>acts.findLastIndex(a=>n>=a[1]),live=v=>typeof v==='function'?v():v||[];
+const mood_=()=>{let n=saga().story||0;return [2,3,5,7,11,14,19,24,28].filter(k=>n>=k).length};
+let acts=[['Alles beige',0],['Röhren und Rivalen',5],['Post von Erwin',12],['Stromausfall',19],['Schalter drei',24]],actOf=n=>acts.findLastIndex(a=>n>=a[1]),live=v=>typeof v==='function'?v():v||[];
 // Three decisions. They are asked before the chapter with that number, also in saves that are already past it.
-const asks=[
+let asks=[
 [13,'karte','Sechs Karten, keine Antwort','Karle dreht einen Stift in der Hand. „Was schreib i dem jetzt z’rück, Bua?“',[['ehrlich','„Du fehlsch mir, Erwin.“','Karle schluckt. Aber er schreibt’s.'],['frech','„Dei Stuhl wackelt emmer no.“','So reden Männer in Reutlingen über Gefühle.'],['stumm','Gar nix schreiba','Karle legt den Stift weg. Oma sieht’s.']]],
 [19,'benni','Was wird aus Benni?','Er steht da, mit dem Teigbart in der Hand, und schaut auf die Eiskarte.',[['team','Einstellen','Er kennt die Pläne vom Don. Und er will Eis.'],['kehrwoche','Zur Kehrwoche verdonnern','Frau Häberle hat schon einen Besen für ihn.']]],
 [27,'geld','Zwanzig Jahre Stromgeld','Wenn ihr die Kasse kriegt: Wohin mit dem Geld?',[['oma','Zurück an Oma','Sie hat’s bar bezahlt. Mit Blümla.'],['stadt','Neon für die ganze Stadt','Damit’s nie wieder dunkel wird.'],['eis','Freies Eis für alle','Bis die Kasse leer ist. Oder der Winter kommt.']]]];
-function ask([,key,title,note,rows]){openPanel(title,note,rows.map(([v,name,info])=>[name,info,()=>{(book.choice||={})[key]=v;save();storyCall()}]))}
+function ask([,key,title,note,rows]){openPanel(title,note,rows.map(([v,name,info])=>[name,info,()=>{(saga().choice||={})[key]=v;save();storyCall()}]))}
 // Rebuild transient mission actors from the current stage, never serialise scene objects.
 function checkpoint(chapter,part){
-let p=me();book.resume={chapter,part,auto:true,x:p.x,z:p.z,a:p.a,car:!!ride,stars:wanted,night:nightGoal,wet:weatherNow.goal};save()}
+let p=me();saga().resume={chapter,part,auto:true,x:p.x,z:p.z,a:p.a,car:!!ride,stars:wanted,night:nightGoal,wet:weatherNow.goal};save()}
 function restorePlace(cp){
 if(!Number.isFinite(cp.x+cp.z+cp.a))return;
 for(let c of cops){c.retire=true}
@@ -4191,26 +4223,27 @@ Object.assign(p,{x,z,a:cp.a,v:0,slide:0,lift:0,oldV:0,gear:1,dip:0,roll_:0,braki
 ride=cp.car?p:null;player.o.visible=!ride;sync(p);yaw=p.a;pitch=.25;steer=slip=rush=free=0;turbo=1;fresh=true;guideAt=0;keys={}
 }
 function roadHud(){
-let coach=$('coach'),dial=$('dial'),firstJob=job?.story&&!book.story;
+let coach=$('coach'),dial=$('dial'),firstJob=job?.story&&!saga().story;
 coach.hidden=!firstJob||!$('tips').hidden||!!cut;
 if(!coach.hidden)coach.innerHTML=touch?(wanted?'☰ Brezel werfen<br>15 s außer Sicht bleiben':!ride?'EIN · Ins Auto steigen':dist(ride,destination)<22?'Bremsen und am Schalter halten':abs(ride.v)<3?'GAS halten · links lenken':'Zum Lichtkegel'):wanted?'V · Brezel werfen<br>15 s außer Sicht bleiben oder zu Fuß in die Spreuerhofstraße':!ride?'E · Ins Auto steigen':dist(ride,destination)<22?'S · Bremsen und am Schalter halten':abs(ride.v)<3?'W · Gas　 A / D · Lenken':'Zum Lichtkegel · S bremst';
 dial.hidden=!ride||cut||!(book.stick||cockpit||ride.burn);
 if(!dial.hidden){let rpm=Math.round(engineRPM(ride));dial.innerHTML=(ride.burn?'BURNOUT':ride.v<-.2?'R':(book.stick?'M':'D')+(ride.gear||1))+'　'+rpm+' U/min<i style="--rest:'+max(0,100-rpm/72)+'%"></i>'}
 }
 
+const giver=()=>albStyle.value?'Oma':'Karle';
 function storyCall(){
-let n=book.story||0,c=chapters[n];if(!c)return;let open=asks.find(a=>n>=a[0]&&!picked(a[1]));if(open)return ask(open);
-let list=c.plan(),cp=book.resume?.chapter===n?book.resume:null,k=cp&&list[cp.part]?cp.part:0;
+let n=saga().story||0,c=chapters[n];if(!c)return;let open=asks.find(a=>n>=a[0]&&!picked(a[1]));if(open)return ask(open);
+let list=c.plan(),cp=saga().resume?.chapter===n?saga().resume:null,k=cp&&list[cp.part]?cp.part:0;
 if(cp)restorePlace(cp);else c.before?.();
-job={name:c.name,story:true,text:'',limit:undefined,next(){let s=list[k];checkpoint(n,k);this.clock=undefined;this.text=s.text;s.start?.(this)},free(){let c=this.prey||this.mark;if(!c)return;c.thief=false;c.sack?.removeFromParent();c.sack=null;this.prey=this.mark=null},
+job={name:c.name,story:true,text:'',limit:undefined,next(){let s=list[k];checkpoint(n,k);this.clock=undefined;this.text=s.text;if(s.dusk)nightGoal=1;s.start?.(this)},free(){let c=this.prey||this.mark;if(!c)return;c.thief=false;c.sack?.removeFromParent();c.sack=null;this.prey=this.mark=null},
 keep(){return [this.prey&&{x:this.prey.x,z:this.prey.z,wide:2.6},this.mark&&{x:this.mark.x,z:this.mark.z,wide:2.6},this.extra&&{x:this.extra.x,z:this.extra.z,wide:2.6},switchBox.o.visible&&switchBox,...(this.blobs||[])]},photo(){return list[k]?.photo?.(this)},
-ram(o){if(o===this.mark){this.near=(this.near||0)+3}if(o===this.prey&&time>(this.hitAt||0)){this.hitAt=time+.9;this.hits++;style(70,'Treffer!',1);burst(o.x,o.z,20,[0xd8cba8,0xe8dcc0],6,.11,1);sparkle(o.x,.9,o.z,18);if(o.push&&o.wagon){o.push.vx*=.3;o.push.vz*=.3;o.push.spin*=.2}say(o,pick(this.quips||['Mein Eierschalenweiß!','Vorsicht, Creme!','Des war Sand, net Beige!','Zwei Schichten!','Das trocknet noch!']),2,2.2)}},
-step(dt){let s=list[k];if(!s||cut)return;if(this.clock!==undefined){this.clock-=dt;this.limit=this.clock;if(this.clock<=0)this.fail='Zu spät. Karle hot aufg’legt.'}else this.limit=undefined;let ok=!this.fail&&s.step(this,dt);if(this.fail){let f=this.fail;endJob();talk('Karle|'+f);toast(f+' · Y zum Kontrollpunkt');return}
-if(ok){s.end?.(this);if(this.extra){let c=this.extra;this.extra=null;if(c!==ride)dropCar(c)}if(!s.keepFuse&&!cut)switchBox.o.visible=false;k++;if(k<list.length){this.next();tone('triangle',784,.2,.15);tone('triangle',1047,.2,.2,.1)}else{let pay=c.pay+(this.bonus||0),p={x:me().x,z:me().z};endJob();delete book.resume;book.story=n+1;c.end?.();earn(pay,c.name);let finish=()=>{if(c.finale)c.finale();else{card('Kapitel '+(n+1)+' geschafft',c.name,'+'+Math.round(pay*tip())+' DM');talk(...live(c.done))}};if(c.q!==undefined&&grey(c.q)){let q=quarters[c.q];lightScene(c.q,finish,corner(q[1],q[2]))}else if(cut){let e=cut.o.end;cut.o.end=()=>{e?.();finish()}}else finish()}}},
+ram(o){if(o===this.mark){this.near=(this.near||0)+3}if(o===this.prey&&time>(this.hitAt||0)){this.hitAt=time+.9;this.hits++;style(70,'Treffer!',1);burst(o.x,o.z,20,this.bits||[0xd8cba8,0xe8dcc0],6,.11,1);sparkle(o.x,.9,o.z,18);if(o.push&&o.wagon){o.push.vx*=.3;o.push.vz*=.3;o.push.spin*=.2}say(o,pick(this.quips||['Mein Eierschalenweiß!','Vorsicht, Creme!','Des war Sand, net Beige!','Zwei Schichten!','Das trocknet noch!']),2,2.2)}},
+step(dt){let s=list[k];if(!s||cut)return;if(this.clock!==undefined){this.clock-=dt;this.limit=this.clock;if(this.clock<=0)this.fail=albStyle.value?'Zu spät. Jetzt send se scho beim Vesper.':'Zu spät. Karle hot aufg’legt.'}else this.limit=undefined;let ok=!this.fail&&s.step(this,dt);if(this.fail){let f=this.fail;endJob();talk(giver()+'|'+f);toast(f+' · Y zum Kontrollpunkt');return}
+if(ok){s.end?.(this);if(this.extra){let c=this.extra;this.extra=null;if(c!==ride)dropCar(c)}if(!s.keepFuse&&!cut)switchBox.o.visible=false;k++;if(k<list.length){this.next();tone('triangle',784,.2,.15);tone('triangle',1047,.2,.2,.1)}else{let pay=c.pay+(this.bonus||0),p={x:me().x,z:me().z};endJob();delete saga().resume;saga().story=n+1;c.end?.();earn(pay,c.name);let finish=()=>{if(c.finale)c.finale();else{card('Kapitel '+(n+1)+' geschafft',c.name,'+'+Math.round(pay*tip())+' DM');talk(...live(c.done))}};if(c.q!==undefined&&grey(c.q)){let q=quarters[c.q];lightScene(c.q,finish,corner(q[1],q[2]))}else if(cut){let e=cut.o.end;cut.o.end=()=>{e?.();finish()}}else finish()}}},
 clean(){this.free();this.drop?.();if(this.extra&&this.extra!==ride)dropCar(this.extra);switchBox.o.visible=false;for(let m of tubeBits)m.visible=false}};
 if(cp){job.next();toast('Weiter · '+c.name+' · Abschnitt '+(k+1));return}
 checkpoint(n,0);openChapter(n,()=>{card('Akt '+(actOf(n)+1)+' · Kapitel '+(n+1)+' von '+chapters.length,c.name);if(c.talk)talk(...c.talk);if(c.hint)setTimeout(()=>toast(c.hint),2600);job?.next()})}
-function viceStep(dt){quarterStep(dt);spillStep(dt);for(let c of cars)if(c.dying&&time>c.dying&&c!==ride&&dist(c,me())>40)dropCar(c);tapeStep(dt);newsStep(dt);bizStep(dt);if(!cut)talkStep();rocketStep(dt)}
+function viceStep(dt){quarterStep(dt);spillStep(dt);for(let c of cars)if(c.dying&&time>c.dying&&c!==ride&&dist(c,me())>40)dropCar(c);tapeStep(dt);farmStep(dt);newsStep(dt);bizStep(dt);if(!cut)talkStep();rocketStep(dt)}
 // ---- Cutscenes: letterbox, camera moves, four characters, tapes, radio news and credits --------------
 Object.assign(castLook,{
 'Prüfer Ziegler':{...castLook.Karle,jacket:0x154374,legs:0x142444,top:0x7bbdea,hair:0x492919,lens:0x392937},
@@ -4227,7 +4260,7 @@ rest(p);let B=p.B;for(let {upper,lower,end,arm,side} of p.limbs)if(arm){upper.ro
 B.head.rotation.x=-.10;p.o.position.copy(angelAt);p.o.rotation.y=-1.991;p.o.scale.setScalar(1.78);p.mesh.geometry=p.h.geo[0];p.o.visible=true;
 let old_=parent,g=group();for(let i of [-1,1]){put(new T.SphereGeometry(1,18,12),i*.036,0,0,.034,.028,.009,0x0b0a10);put(new T.TorusGeometry(1,.09,6,28),i*.036,0,.001,.034,.028,.012,0xff2f92);rod(i*.063,.006,0,i*.076,.004,.10,.0035,0xff2f92)}rod(-.008,.004,-.002,.008,.004,-.002,.0035,0xff2f92);joinParts(g);parent=old_;
 let J=p.h.J[4],E=p.h.eye;g.position.set(0,E[1]-J[1],E[2]-J[2]-.026);B.head.add(g);p.shades=g;return p})();
-const crownAngel=()=>{angel.shades.visible=(book.story||0)>=24};
+const crownAngel=()=>{angel.shades.visible=!albStyle.value&&(book.story||0)>=24};
 const cast={};for(let name of ['Karle','Don Maultasche','Oma','Frau Häberle','Prüfer Ziegler','Kommissar Häberle','Der Tübinger','Immobilien-Horst']){let c=human(0,-900-Object.keys(cast).length*3,false,castLook[name]);c.name=name;c.o.visible=false;cast[name]=c}giveBroom(cast['Frau Häberle']);
 var cut=null;const extras=()=>Object.values(cast);
 // Stand people on free ground in a small arc around a point.
@@ -4253,9 +4286,9 @@ sky1([190,64,120],[118,46,34],church,church,{secs:3.9,place:'Reutlingen, 1986',w
 sky1([47.5,2.3,-193],[46.4,2.9,-183],[52,8.6,-160],[50,9.5,-158],{secs:3.4,who:'Karle',say:'Dann isch oiner komma, dem war des z’viel. Der mag’s … beige.'}),
 {on:'Don Maultasche',far:2.2,who:'Don Maultasche',say:'Eine Stadt ist wie eine Maultasche. Außen schlicht. Innen: meins.',go(){stageCast(['Don Maultasche'],at(5),bizSpots[5].a+pi);applyMood(1)},place:'Spätzlefabrik Echaz'},
 {on:'Du',far:4.4,h:1.2,who:'Karle',secs:5,go(){applyMood(0)},say:'Und jetzt kommsch du. Weißer Anzug, koi Plan. Genau mein Mo.'},
-{on:'Du',far:2.3,side:-.5,who:'Karle',secs:3.4,say:'Los goht’s. Hol ons d’ Farb z’rück.'}],{night:0,end(){if(!book.story&&!job){if(!ride&&nearest()===first)interact();storyCall()}}})}
+{on:'Du',far:2.3,side:-.5,who:'Karle',secs:3.4,say:'Los goht’s. Hol ons d’ Farb z’rück.'}],{night:0,end(){if(!saga().story&&!job){if(!ride&&nearest()===first)interact();storyCall()}}})}
 // Before each chapter: a word with Karle, or a look at what the Don is up to.
-const openers={
+let openers={
 1:()=>[{on:'Karle',far:3.2,place:'Villa Karle',say:'Do bisch ja! I ben d’r Karle. Früher König vom Eis, heut Rentner mit Sonnabrill.'},{on:'Karle',side:-.4,say:'Erste Regel: Ohne Anzug koi Vice. Meiner isch en d’r Autowäsch.'},{on:'Karle',side:-.4,say:'Wer hot di eigentlich g’schickt?'},{on:'Karle',who:'Du',side:-.4,say:'A Anzeig en d’r Zeitung. „Fahrer gesucht, Anzug wird gestellt.“'},{on:'Oma',far:1.7,say:'Ähem. I muss nach de Maultascha gucka.'}],
 2:()=>[{on:'Karle',say:'Des Eis Miami, des hen mir z’zwoit aufg’macht. Vor zwanzig Johr. I und … egal.'},{on:'Oma',side:-.35,say:'Sag’s halt! Du und d’r Maultasche!'},{on:'Karle',far:1.6,say:'Fahr, Bua. ’s Eis wartet net, und i red net drüber.'}],
 4:()=>[{on:'Don Maultasche',far:3,place:'Währenddessen in der Spätzlefabrik',say:'Vierzig Eimer Elfenbein. Bis Sonntag ist die Wilhelmstraße still.'},{on:'Karle',place:'Villa Karle',say:'Vierzig Oimer! Halt den Lieferanta auf, bevor mir d’ Auga einschlofet!'}],
@@ -4264,10 +4297,10 @@ const openers={
 22:()=>{let k=picked('karte');return [{on:'Don Maultasche',far:2.6,place:'Spätzlefabrik, kurz vor Mitternacht',say:'Karle hat das Licht geliebt. Und nicht gemerkt, dass ich die Rechnung zahle.'},{on:'Don Maultasche',side:-.4,say:k==='ehrlich'?'Er hat geschrieben. „Du fehlsch mir.“ Sieben Jahre zu spät. Ich hatte etwas im Auge.':k==='frech'?'Er hat geschrieben. „Dei Stuhl wackelt.“ Eine Unverschämtheit. Ich habe sie gerahmt.':'Er hat meine Karten gelesen. Und nichts geschrieben. Natürlich nicht.'},{on:'Don Maultasche',far:1.7,say:'Heute Nacht streiche ich den Marktplatz. Persönlich. Drei Schichten.'},{on:'Karle',place:'Villa Karle',say:'Acht Treffer, Bua. Und wenn er schempft: Des isch sei Art zom Hallo saga.'},{on:'Karle',side:-.4,say:'Bring en mir hoim. Mit Beula, aber hoim.'}]},
 23:()=>[{on:'Karle',far:2.4,place:'Villa Karle',say:'I han a Hemd bügelt, Bua. Zom erschta Mol seit 1979. Wie seh i aus?'},{on:'Oma',side:-.35,say:'Wie a Flamingo vor d’r Prüfung. Er kommt scho.'},{on:'Karle',far:1.6,say:'Leg du d’r Hebel um. Wenn’s hell isch, muss i en a’gucka. Des isch d’r Plan.'}]};
 // Where each one stands: at home, in the Don's factory, or outside the office of Herr Grau.
-const sets={home:n=>n?[homeSpot(),facingHome()]:[{x:46.5,z:-176},openSpace({x:46.5,z:-176},pi,6,1.6)],fabrik:()=>[at(5),bizSpots[5].a+pi],amt:()=>{let p=corner(330,330);return [p,openSpace(p,0,6,1.6)]}};
-const setOf=(s,n)=>s.on==='Herr Grau'?'amt':s.on==='Don Maultasche'&&n<24||s.on==='Benni'&&n<19?'fabrik':'home';
+const sets={home:n=>n?[homeSpot(),facingHome()]:[{x:46.5,z:-176},openSpace({x:46.5,z:-176},pi,6,1.6)],fabrik:()=>[at(5),bizSpots[5].a+pi],amt:()=>{let p=corner(330,330);return [p,openSpace(p,0,6,1.6)]},wiese:()=>{let p=orchard();return [p,openSpace(p,0,6,1.6)]}};
+const setOf=(s,n)=>albStyle.value?s.on==='Dr. Glatt'&&n<11?'amt':/Gottlob|Rösle|Jakob|Glatt/.test(s.on)?'wiese':'home':s.on==='Herr Grau'?'amt':s.on==='Don Maultasche'&&n<24||s.on==='Benni'&&n<19?'fabrik':'home';
 function openChapter(n,then){let c=chapters[n],shots=openers[n]?.()||live(c.scene).map(([on,say_,place,who],i)=>({on,who,say:say_,place,side:i%2?-.4:.35,far:place?2.5:1.8}));if(!shots.length)return then();let k=actOf(n),was=night;if(acts[k][1]===n)shots[0].place='Akt '+(k+1)+' · '+acts[k][0];
-cutscene(shots,{setup(){for(let key in sets){let who=[...new Set(shots.filter(s=>setOf(s,n)===key).map(s=>s.on))];if(who.length)stageCast(who,...sets[key](n))}for(let s of shots){let old=s.go,dark=setOf(s,n)!=='home'||n>21&&n<24;s.go=()=>{applyMood(dark?1:was);old?.()}}},night:setOf(shots[0],n)!=='home'?1:night,end:then})}
+cutscene(shots,{setup(){for(let key in sets){let who=[...new Set(shots.filter(s=>setOf(s,n)===key).map(s=>s.on))];if(who.length)stageCast(who,...sets[key](n))}for(let s of shots){let old=s.go,dark=!albStyle.value&&(setOf(s,n)!=='home'||n>21&&n<24);s.go=()=>{applyMood(dark?1:was);old?.()}}},night:!albStyle.value&&setOf(shots[0],n)!=='home'?1:night,end:then})}
 function finaleScene(){crownAngel();let p={x:39,z:20},k=book.choice||{};cutscene([
 {on:'Don Maultasche',far:3.4,place:'Marktplatz',say:'Ihr habt alles wieder eingeschaltet. Es ist … laut.'},
 {on:'Karle',side:-.4,say:'Du hosch die Röhra selber g’macht, Erwin. 1966. Für onser Eisdiele.'},
@@ -4298,11 +4331,11 @@ sky1([p.x+sin(a)*7,2.4,p.z-cos(a)*7],[p.x+sin(a)*26,24,p.z-cos(a)*26],[p.x,1.4,p
 const tapes=[['1964','Karle|Aufnahme läuft? Also: Heut hen d’r Erwin und i a Eisdiele g’mietet. Mir hen boide koi Ahnung.'],['1966','Karle|D’r Erwin hot a Neonröhr boga. Von Hand! Die ganz Lederstraß isch rausg’sprunga.'],['1971','Don Maultasche|Test, Test. Karle bestellt schon wieder Flamingos. Aus Plastik. Hundert Stück.'],['1975','Don Maultasche|Stromrechnung: viertausend Mark. Karle sagt, Licht koscht nix, wenn mr’s net a’guckt.'],['1979','Karle|D’r Erwin isch ganga. Hot bloß en Zettel g’schrieba: Mir ist zu bunt.'],['1986','Oma|Hallo? Isch des a? I zahl denne zwoi d’ Stromrechnung seit zwanzig Johr. Saget nix.']];
 const tapeMeshes=[];{let wants=[[60,-60],[-120,120],[300,120],[-300,250],[700,150],[1300,300]],g=new T.BoxGeometry(.52,.34,.09),face=paint(256,168,c=>{c.fillStyle='#17131f';c.fillRect(0,0,256,168);c.fillStyle='#ff5fae';c.fillRect(16,14,224,96);c.fillStyle='#fff6e4';c.fillRect(24,22,208,30);c.fillStyle='#17131f';c.font='900 22px Arial';c.textAlign='center';c.fillText('KARLE & ERWIN',128,45);for(let x of [84,172]){c.fillStyle='#17131f';c.beginPath();c.arc(x,82,20,0,7);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(x,82,8,0,7);c.fill()}},1,false);
 wants.forEach(([x,z],i)=>{let n=[...nodes].filter(n=>!plaza(n)).sort((a,b)=>hypot(a.x-x,a.z-z)-hypot(b.x-x,b.z-z))[0],m=new T.Mesh(g,face);m.position.set(n.x,ground(n.x,n.z)+1.15,n.z);scene.add(m);tapeMeshes.push(m)})}
-function tapeStep(dt){let p=me(),got=book.tapes||=[];tapeMeshes.forEach((m,i)=>{m.visible=!got.includes(i);if(!m.visible)return;m.rotation.y+=dt*1.8;if(hypot(m.position.x-p.x,m.position.z-p.z)<(ride?3:1.8)){got.push(i);save();burst(p.x,p.z,18,[0xff5fae,0xfff6e4,0x35f0e0],5,.08,1);let next=tapes[got.length-1];card('Kassette '+got.length+'/6',next[0]);talk(next[1]);earn(200,'Kassette '+got.length+'/6');if(got.length===6)setTimeout(()=>earn(3000,'Alle Kassetta: Jetzt woisch, wie’s war'),6500)}})}
+function tapeStep(dt){let p=me(),got=book.tapes||=[];tapeMeshes.forEach((m,i)=>{m.visible=!albStyle.value&&!got.includes(i);if(!m.visible)return;m.rotation.y+=dt*1.8;if(hypot(m.position.x-p.x,m.position.z-p.z)<(ride?3:1.8)){got.push(i);save();burst(p.x,p.z,18,[0xff5fae,0xfff6e4,0x35f0e0],5,.08,1);let next=tapes[got.length-1];card('Kassette '+got.length+'/6',next[0]);talk(next[1]);earn(200,'Kassette '+got.length+'/6');if(got.length===6)setTimeout(()=>earn(3000,'Alle Kassetta: Jetzt woisch, wie’s war'),6500)}})}
 // Radio and passers-by follow the story.
-const news={1:'Radio Neon: „Am Marktplatz brennt wieder Licht. Anwohner berichten von guter Laune.“',2:'Radio Neon: „Ein Unbekannter im weißen Anzug wurde gesichtet. Modisch gewagt.“',3:'Radio Neon: „Disco Achalm Nights serviert halbflüssiges Eis. Kritiker sprechen von Kunst.“',5:'Radio Neon: „Beige Pfütze auf der Straße. Die Polizei bittet um Geschmackshinweise.“',7:'Radio Neon: „Das Neon ist zurück! Ein Herr M. möchte sich nicht äußern.“',9:'Radio Neon: „Rennen am Gartentor. Der Verlierer fuhr mit dem Bus heim.“',11:'Radio Neon: „Maultaschenrezept verschwunden. Verdächtig: alle mit Hunger.“',12:'Radio Neon: „Riesige Farbwalze gefunden. Der Besitzer möge sich bitte schämen.“',15:'Radio Neon: „Nachtschicht am Steinenberg wieder bunt. Patienten verlangen Sonnenbrillen.“',18:'Radio Neon: „Tanzverbot aufgehoben. Es hat ohnehin niemand zugehört.“',20:'Radio Neon: „Elf von elf Vierteln leuchten! Wir melden: nichts zu befürch… krrrk.“',21:'Radio Neon: „Stromausfall am Marktplatz. Diese Sendung läuft auf Omas Autobatterie.“',23:'Radio Neon: „Zwei ältere Herren schreien sich an. Zeugen halten es für Freundschaft.“',24:'Radio Neon: „Karle und Erwin wieder vereint! Stromrechnung folgt.“',26:'Radio Neon: „Amt für Strom und Ordnung wegen Mittagspause durchsucht.“',28:'Radio Neon: „Herr Grau fegt. Karle und Erwin sitzen. Mehr Nachrichten braucht heute keiner.“'};
+let news={1:'Radio Neon: „Am Marktplatz brennt wieder Licht. Anwohner berichten von guter Laune.“',2:'Radio Neon: „Ein Unbekannter im weißen Anzug wurde gesichtet. Modisch gewagt.“',3:'Radio Neon: „Disco Achalm Nights serviert halbflüssiges Eis. Kritiker sprechen von Kunst.“',5:'Radio Neon: „Beige Pfütze auf der Straße. Die Polizei bittet um Geschmackshinweise.“',7:'Radio Neon: „Das Neon ist zurück! Ein Herr M. möchte sich nicht äußern.“',9:'Radio Neon: „Rennen am Gartentor. Der Verlierer fuhr mit dem Bus heim.“',11:'Radio Neon: „Maultaschenrezept verschwunden. Verdächtig: alle mit Hunger.“',12:'Radio Neon: „Riesige Farbwalze gefunden. Der Besitzer möge sich bitte schämen.“',15:'Radio Neon: „Nachtschicht am Steinenberg wieder bunt. Patienten verlangen Sonnenbrillen.“',18:'Radio Neon: „Tanzverbot aufgehoben. Es hat ohnehin niemand zugehört.“',20:'Radio Neon: „Elf von elf Vierteln leuchten! Wir melden: nichts zu befürch… krrrk.“',21:'Radio Neon: „Stromausfall am Marktplatz. Diese Sendung läuft auf Omas Autobatterie.“',23:'Radio Neon: „Zwei ältere Herren schreien sich an. Zeugen halten es für Freundschaft.“',24:'Radio Neon: „Karle und Erwin wieder vereint! Stromrechnung folgt.“',26:'Radio Neon: „Amt für Strom und Ordnung wegen Mittagspause durchsucht.“',28:'Radio Neon: „Herr Grau fegt. Karle und Erwin sitzen. Mehr Nachrichten braucht heute keiner.“'};
 // Between chapters somebody rings the car phone.
-const calls={1:['Oma|Hallo? Isch des des Telefon em Auto? I wollt bloß wissa, ob’s goht.','Du|Wer isch do?','Oma|Niemand! Fahr vorsichtig!'],
+let calls={1:['Oma|Hallo? Isch des des Telefon em Auto? I wollt bloß wissa, ob’s goht.','Du|Wer isch do?','Oma|Niemand! Fahr vorsichtig!'],
 3:['Karle|Bua, mir hen no a Eis em Kofferraum vergessa. Riech mol. … Älles klar.'],
 4:['Don Maultasche|Junger Mann. Sie haben mein Auto fotografiert. Von der schlechten Seite.','Du|Woher hen Sie mei Nummer?','Don Maultasche|Sie steht auf Karles Garage. In Pink.'],
 6:['Oma|I spür mei Gsicht wieder! Morga nomol? I back au en Kucha. Mit Gurt.'],
@@ -4319,16 +4352,113 @@ const calls={1:['Oma|Hallo? Isch des des Telefon em Auto? I wollt bloß wissa, o
 26:['Herr Grau|Hier spricht Schalter drei. Ihr Auto ist zu bunt. Sie erhalten Post. In etwa neun Jahren.'],
 28:['Erwin|Junger Mann, hier Erwin. Karle hat hundert Flamingos bestellt.','Karle|Zwoihondert!','Erwin|… Ich habe die Rechnung schon bezahlt.','Oma|I AU!']};
 const gossip=[['Hosch g’hört? D’r Karle isch wieder em G’schäft.','Der Don Maultasche hot onser Garage beige g’stricha. Bei Nacht!'],['Der em weißa Anzug schafft für d’r Karle.','Beige isch koi Farb, des isch a Zustand.'],['Des Eis en d’r Disco war flüssig. Dreimol han i’s trunka.','D’r Don isch sauer, sagt mei Schwager.'],['Uf d’r Stroß isch alles beige. Eklig!','D’ Lichter send heut so schwach …'],['Endlich wieder Neon! I seh mein Hond wieder.','D’r Don hot a Rezept em Tresor, saget se.'],['Wer klaut denn a Rezept? Des ko doch jeder!','Heut Nacht passiert ebbes, i spür’s em Knia.'],['D’r Benni hot em Klinikum Eis g’schnorrt. Mit Streusel!','Der Karle hot heut Post g’lesa. Und koi Wort g’sagt.'],['D’r Strom schwankt. D’r Don au.','I han a Taschalamp kauft. A rosane.'],['Des isch doch der von d’r Zeitung! Vice!','Karle und d’r Don essed wieder z’samma Eis. Schee, gell?','A bissle Pink an de Ränder, des hot was.'],['D’r Herr Grau hot bei mir g’kehrt. Mit Durchschlag!','Drei Stühl standet jetzt do. Älle wackelt.']];
-let quiet=0,newsFor=-1;function newsStep(dt){let n=book.story||0;if(newsFor<0)newsFor=n;if(job||mission||cut||wanted||lines.length||time<lineUntil){quiet=0;return}quiet+=dt;if(n!==newsFor&&quiet>9){newsFor=n;if(news[n]){toast(news[n]);messageUntil=time+7;quiet=0}}
-if(quiet>17&&newsFor===n&&calls[n]&&(book.called||0)<n){book.called=n;save();silenceDJ();for(let i=0;i<4;i++)tone('square',i%2?1180:940,.09,.12,i*.16);toast('☎ Autotelefon');talk(...live(calls[n]))}}
+let quiet=0,newsFor=-1;function newsStep(dt){let n=saga().story||0;if(newsFor<0)newsFor=n;if(job||mission||cut||wanted||lines.length||time<lineUntil){quiet=0;return}quiet+=dt;if(n!==newsFor&&quiet>9){newsFor=n;if(news[n]){toast(news[n]);messageUntil=time+7;quiet=0}}
+if(quiet>17&&newsFor===n&&calls[n]&&(saga().called||0)<n){saga().called=n;save();silenceDJ();for(let i=0;i<4;i++)tone('square',i%2?1180:940,.09,.12,i*.16);toast('☎ Autotelefon');talk(...live(calls[n]))}}
 const drabTalk=['Beige isch au schee. Hot mr mir g’sagt.','I find mei Haus nemme. Alle send gleich.','Früher war do a rosa Flamingo.','Mei Hond bellt d’ Wand a.','Eierschale. Überall Eierschale.','D’ Ampel isch jetzt hellbeige, mittelbeige, dunkelbeige.','I han heut nix g’fühlt.'];
-const chatter=()=>Math.random()<.45?greyAt(me().x,me().z)&&Math.random()<.5?pick(drabTalk):pick(gossip[mood_()]):pick(small);
-const told=['Reutlingen ist beige, und du legst am Marktplatz den ersten Hebel um.','Du holst Karles weißen Anzug. Er ist pink. Oma muss plötzlich nach den Maultaschen sehen.','Vierzig Kugeln Eis retten die Disco, mehr oder weniger fest.','Du folgst einem Hut und findest den Streichwagen vom Don.','Der Farblieferant ist gestoppt. Jetzt kennt der Don deine Nummer.','Oma sitzt auf dem Dach und will schneller fahren.','Die gestohlenen Neonröhren sind zurück. Gebogen hat sie einst der Don selbst.','Das Kino Flamingo hat seine Filmrollen wieder.','Benni, der Neffe vom Don, verliert das Rennen ums Gartentor.','Du lenkst die Polizei ab, während Karle in der Fabrik ein altes Foto findet.','Das Maultaschenrezept ist zurück. Karle und der Don haben es zusammen geschrieben.','Der Streichwagen ist Schrott, der Buckel bunt.',
+const chatter=()=>albStyle.value?pick(Math.random()<.5?albGossip[min(3,Math.floor((saga().story||0)/4))]:albSmall):Math.random()<.45?greyAt(me().x,me().z)&&Math.random()<.5?pick(drabTalk):pick(gossip[mood_()]):pick(small);
+let told=['Reutlingen ist beige, und du legst am Marktplatz den ersten Hebel um.','Du holst Karles weißen Anzug. Er ist pink. Oma muss plötzlich nach den Maultaschen sehen.','Vierzig Kugeln Eis retten die Disco, mehr oder weniger fest.','Du folgst einem Hut und findest den Streichwagen vom Don.','Der Farblieferant ist gestoppt. Jetzt kennt der Don deine Nummer.','Oma sitzt auf dem Dach und will schneller fahren.','Die gestohlenen Neonröhren sind zurück. Gebogen hat sie einst der Don selbst.','Das Kino Flamingo hat seine Filmrollen wieder.','Benni, der Neffe vom Don, verliert das Rennen ums Gartentor.','Du lenkst die Polizei ab, während Karle in der Fabrik ein altes Foto findet.','Das Maultaschenrezept ist zurück. Karle und der Don haben es zusammen geschrieben.','Der Streichwagen ist Schrott, der Buckel bunt.',
 'Sechs Postkarten verraten es: Der Don heißt Erwin und war Karles bester Freund.','Das Klinikum bekommt Eis, der Oberarzt Streusel.','Am Steinenberg geht das Licht an.','Benni verliert wieder. Eigentlich will er nur ein Eis.','Das Achalmbad bleibt blau.','Gegen das Tanzverbot hilft nur Tanzen.','Der Spitzel war Benni, mit einem Bart aus Teig.',
 'Alle elf Viertel leuchten. Dann flackert es.','Der Don kündigt den Strom. Der Marktplatz ist wieder dunkel.','Oma holt Erwins erste Röhre aus dem Schrank und gesteht: Die Anzeige, auf die du gekommen bist, war von ihr.','Du bringst den Don nach Hause. Mit Beulen.','Karle und Erwin versöhnen sich auf dem Marktplatz.',
 'Oma und Erwin haben den Strom zwanzig Jahre lang doppelt bezahlt. Kassiert hat Schalter 3.','Im Dienstwagen von Herrn Grau liegen Omas Kuverts. Er hat auch das Beige verkauft.','Erwin rückt sein geheimes Rosa heraus, und du streichst damit das Bahnhofsviertel.','Herr Grau fegt jetzt. Vor Eis Miami stehen wieder zwei Stühle.'];
-function recap(){let n=book.story||0,k=(book.tapes||[]).length;openPanel('Was bisher g’schah',n?told[n-1]:'No nix. Ruf d’r Karle a!',[...acts.filter(a=>n>a[1]).map(([name,from],i)=>{let end=min(n,acts[i+1]?.[1]??chapters.length),all=(acts[i+1]?.[1]??chapters.length)-from;return ['Akt '+(i+1)+': '+name,(end-from)+' von '+all+' Kapiteln',()=>openPanel('Akt '+(i+1)+': '+name,told.slice(from,end).join(' '),[['Zurück','Was bisher g’schah',recap]])]}),
+function recap(){let n=saga().story||0,k=albStyle.value?0:(book.tapes||[]).length;openPanel('Was bisher g’schah',n?told[n-1]:'No nix. Ruf '+(albStyle.value?'d’ Oma':'d’r Karle')+' a!',[...acts.filter(a=>n>a[1]).map(([name,from],i)=>{let end=min(n,acts[i+1]?.[1]??chapters.length),all=(acts[i+1]?.[1]??chapters.length)-from;return ['Akt '+(i+1)+': '+name,(end-from)+' von '+all+' Kapiteln',()=>openPanel('Akt '+(i+1)+': '+name,told.slice(from,end).join(' '),[['Zurück','Was bisher g’schah',recap]])]}),
 ...(k?[['Kassetten anhören',k+' von 6 gefunden',()=>openPanel('Karle & Erwin',k<6?'Die anderen liegen noch in der Stadt (♪ auf der Karte).':'Alle sechs. Jetzt woisch, wie’s war.',[...tapes.slice(0,k).map(([year,line])=>['Kassette '+year,line.split('|')[0],()=>talk(line)]),['Zurück','Was bisher g’schah',recap]])]]:[]),['Zurück','Zum Autotelefon',phone]])}
+// ---- The Alb story: sheep, cider and wind. Shown instead of the neon story while the scenery is set to Alb ----
+Object.assign(castLook,{
+'Schäfer Gottlob':{who:'don',top:0xd8cdb4,jacket:0x56583f,legs:0x5a4632,shoe:0x3a2619,sole:0x22170f,accent:0x4a3a28,hat:0x3d3a2c,hair:0xc4beb2,tone:0xc88f6a,beard:.8},
+'Rösle':{who:'haeberle',top:0x9a4034,legs:0x3f4a5c,accent:0xf0e6d0,print:3,print2:0x7a2e26,shoe:0x3a2a20,hair:0x8a6a48,tone:0xdca584,lip:0x9c4a4a,lipK:.4,stocking:0xb78e74,eye:0x4d6a4a},
+'Dr. Glatt':{who:'mehmet',top:0xe4e8ea,jacket:0x44505e,legs:0x363f4a,shoe:0x1c1a1c,hair:0x4a4038,tone:0xdcb394,beard:.05,eye:0x6a7a86},
+Jakob:{who:'tom',top:0x8a9a62,print:3,print2:0xd8c890,legs:0x4d5a6c,shoe:0x5a4030,sole:0x2a2018,hair:0xa8794a,tone:0xe6b594,lip:0xb5645a,beard:.15,eye:0x4f6f86}});
+Object.assign(voices,{'Schäfer Gottlob':'#cfd8a0','Rösle':'#f0a98a','Dr. Glatt':'#b9c7d8',Jakob:'#f2cf7d'});
+const albWear={top:0xc9b48a,jacket:0x55603f,legs:0x6d5238,shoe:0x4a3020,sole:0x2a1c12},viceWear=Object.fromEntries(Object.keys(albWear).map(k=>[k,castLook.hero[k]]));
+function dressHero(){let w=albStyle.value?albWear:viceWear,ink=m=>['top','jacket','legs','shoe','sole'].forEach((k,i)=>m.userData.u.pal.value[4+i].setHex(w[k]));Object.assign(castLook.hero,w);ink(player.mesh.material);for(let [k,p] of crew)if(k.startsWith('hero|'))ink(p.mesh.material)}
+// Several coloured parts in one mesh, without textures.
+function inOne(parts){let pos=[],nor=[],col=[],c=new T.Color();for(let [g,k,x=0,y=0,z=0,w=1,h=1,d=1,rx=0,ry=0,rz=0] of parts){let q=g.index?g.toNonIndexed():g.clone();q.applyMatrix4(new T.Matrix4().compose(new V(x,y,z),new T.Quaternion().setFromEuler(new T.Euler(rx,ry,rz,'YXZ')),new V(w,h,d)));c.setHex(k);pos.push(...q.attributes.position.array);nor.push(...q.attributes.normal.array);for(let i=0;i<q.attributes.position.count;i++)col.push(c.r,c.g,c.b);q.dispose()}
+let g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('normal',new T.Float32BufferAttribute(nor,3));g.setAttribute('color',new T.Float32BufferAttribute(col,3));return g}
+const farmInk=new T.MeshStandardMaterial({vertexColors:true,roughness:.92});
+// A sheep looks along -z, like the cars.
+const sheepGeo=(()=>{let r=new T.IcosahedronGeometry(1,1),s=new T.SphereGeometry(1,10,8),l=new T.CylinderGeometry(1,.8,1,7),wool=0xe9e0cb,dark_=0x2e2722,p=[[s,wool,0,.66,.02,.30,.29,.47]];
+for(let i=0;i<20;i++){let y=1-i/19*1.75,q=Math.sqrt(max(0,1-y*y)),a=i*2.4;p.push([r,i%3?wool:0xdad0b8,cos(a)*q*.25,.67+y*.22,.02+sin(a)*q*.41,.145,.135,.155,i,i*2,0])}
+p.push([s,dark_,0,.86,-.60,.105,.125,.19,-.35],[r,wool,0,.99,-.50,.12,.09,.12]);for(let k of [-1,1])p.push([s,dark_,k*.15,.90,-.52,.085,.03,.045,0,0,k*-.35],[s,0xf5f0e2,k*.07,.90,-.69,.02,.02,.02]);
+for(let x of [-1,1])for(let z of [-.27,.29])p.push([l,dark_,x*.15,.2,z,.042,.42,.042]);return inOne(p)})();
+const appleGeo=(()=>{let s=new T.SphereGeometry(1,9,7),c=new T.CylinderGeometry(1,.8,1,14),p=[[c,0x9a6d3c,0,0,0,.44,.5,.44],[c,0x6d4824,0,.24,0,.47,.06,.58]];for(let i=0;i<13;i++){let a=i*2.4,r=.09*Math.sqrt(i);p.push([s,[0xb8321f,0xd8a72c,0x9aa83a][i%3],cos(a)*r,.33+(i<5?.09:0),sin(a)*r,.12,.115,.12])}return inOne(p)})();
+const thistleGeo=(()=>{let k=new T.ConeGeometry(1,1,4),s=new T.SphereGeometry(1,14,8),p=[[s,0xc9a866,0,.12,0,.25,.09,.25]];for(let i=0;i<30;i++){let a=i/30*2*pi,r=.40;p.push([k,i%2?0xf6f2e6:0xe2dcc8,sin(a)*r,.12+.05*(i%2),cos(a)*r,.045,.46,.018,pi/2-.22,a,0])}for(let i=0;i<13;i++){let a=i/13*2*pi;p.push([k,i%2?0x5c7a44:0x47653a,sin(a)*.58,0,cos(a)*.58,.13,.62,.03,pi/2+.1,a,0])}
+return inOne(p)})();
+// Silver thistles take the place of the flamingos.
+for(let f of flamingos){f.t=new T.Mesh(thistleGeo,farmInk);f.t.position.set(f.x,ground(f.x,f.z)+.85,f.z);f.t.scale.setScalar(1.25);f.t.visible=false;f.t.castShadow=true;scene.add(f.t)}
+function thistles(){let p=me(),got=saga().thistles||=[];for(let f of flamingos){f.o.visible=false;f.t.visible=!got.includes(f.i)&&dist(f,camera.position)<240;if(!f.t.visible)continue;f.t.rotation.set(.55,time*.8,0,'YXZ');f.t.position.y=ground(f.x,f.z)+.85+.08*sin(time*2+f.i);
+if(dist(f,p)<(ride?3.4:2.2)){got.push(f.i);let n=got.length;turbo=1;did('Distel');burst(p.x,p.z,22,[0xf6f2e6,0xc9a866,0x5c7a44],5,.08,.8);earn(n===20?10000:250,n===20?'Alle Silberdisteln! D’ Alb isch stolz uf di.':'Silberdistel '+n+'/20')}}}
+const hunted=()=>albStyle.value?(saga().thistles||[]).length+'/20':flamingoCount(),huntName=()=>albStyle.value?'Silberdisteln ':'Flamingos ';
+// Grazing sheep in the orchard, and the flock that trots behind you.
+lostThings.sheep=[];lostThings.apple=[];for(let i=0;i<8;i++){for(let [k,g,low] of [['sheep',sheepGeo,0],['apple',appleGeo,.55]]){let m=new T.Mesh(g,farmInk);m.castShadow=true;m.visible=false;m.userData.low=low;if(!low)m.scale.setScalar(1.25);scene.add(m);lostThings[k].push(m);tubeBits.push(m)}}
+const orchard=()=>corner(560,-90),grazing=[],herd=[];let herdUntil=0,baaAt=0;
+for(let i=0;i<9;i++){let m=new T.Mesh(sheepGeo,farmInk);m.castShadow=true;m.visible=false;m.scale.setScalar(1.15+.03*(i%4));scene.add(m);herd.push({m,x:0,z:0,s:0,i})}
+{let c=orchard();for(let i=0;i<90&&grazing.length<10;i++){let r=7+i*.5,a=i*2.4,x=c.x+cos(a)*r,z=c.z+sin(a)*r;if(wallHit(x,z,.9)||!clearOfTraffic(x,z,1)||grazing.some(q=>hypot(q.x-x,q.z-z)<2.6))continue;let m=new T.Mesh(sheepGeo,farmInk);m.position.set(x,ground(x,z),z);m.rotation.y=i*1.9;m.scale.setScalar(1.15);m.castShadow=true;m.visible=false;scene.add(m);grazing.push({m,x,z,i})}}
+const baa=(who,f=300)=>{say(who,pick(['Mäh.','Määäh!','Mä-hä-hä!','Mööh?']),1.8,1.5);for(let i=0;i<5;i++)tone('sawtooth',f*(1+.06*(i%2)),.05,.11,i*.085)};
+function farmStep(dt){
+for(let q of grazing){q.m.visible=!!albStyle.value&&dist(q,camera.position)<130;if(q.m.visible){let k=sin(time*.4+q.i*2);q.m.rotation.x=-.10-.08*k;q.m.rotation.y+=dt*.12*sin(time*.23+q.i)}}
+if(herdUntil&&time>herdUntil){herdUntil=0;for(let q of herd)q.m.visible=false}
+if(fires.until&&time>fires.until){fires.until=0;for(let f of fires.list)f.o.visible=false}
+for(let f of fires.list)if(f.o.visible&&f.lit){f.flame.forEach((m,i)=>m.scale.set(1+.12*sin(time*9+i*2+f.x),1+.22*sin(time*13+i*1.7+f.z),1+.12*cos(time*11+i)));f.glow.quaternion.copy(camera.quaternion);if(Math.random()<dt*3&&dist(f,me())<60)sparkle(f.x,1.6,f.z,1)}}
+function greetSheep(){let p=me(),near=[...grazing,...herd].filter(q=>q.m.visible&&hypot(q.x-p.x,q.z-p.z)<22);if(near.length&&albStyle.value){did('Schaf');near.slice(0,3).forEach((q,i)=>setTimeout(()=>baa(q,260+i*50),180+i*260))}}
+// Lead the flock: it follows your track at a trot and only counts when everybody has arrived.
+const herdRun=(text,p,n)=>({text,start(j){aim(p(),0xff2f92);let c=me();j.track=[{x:c.x-sin(c.a)*16,z:c.z+cos(c.a)*16,s:0},{x:c.x,z:c.z,s:16}];herdUntil=0;herd.forEach((q,i)=>{q.m.visible=i<n;q.s=max(0,10-i*1.55);q.k=0});toast('D’ Schof laufet dir noch. Bis 30 km/h kommet se mit.')},
+step(j,dt){let c=me(),t=j.track,end=t.at(-1),d=dist(c,end);if(d>.6){end={x:c.x,z:c.z,s:end.s+d};t.push(end)}let worst=0,ready=0;
+for(let q of herd.slice(0,n)){let goal=max(0,end.s-(ride?6:2)-q.i*1.55),lag=goal-q.s,v=clamp(lag*1.8,0,8.8);q.s=min(goal,q.s+v*dt);while(q.k<t.length-2&&t[q.k+1].s<q.s)q.k++;while(q.k&&t[q.k].s>q.s)q.k--;let a=t[q.k],b=t[min(t.length-1,q.k+1)],f=clamp((q.s-a.s)/max(.01,b.s-a.s),0,1),h=atan2(b.x-a.x,a.z-b.z),side=.62*(q.i%2?1:-1)+.25*sin(time*.7+q.i*2);
+q.a=(q.a??h)+angle(h-(q.a??h))*min(1,dt*6);q.x=a.x+(b.x-a.x)*f+cos(q.a)*side;q.z=a.z+(b.z-a.z)*f+sin(q.a)*side;q.m.position.set(q.x,ground(q.x,q.z)+(v>.6?abs(sin(time*11+q.i))*.11:0),q.z);q.m.rotation.set(v>.6?.07*sin(time*11+q.i):0,-q.a,0);worst=max(worst,lag);if(lag<1.2)ready++}
+if(time>baaAt){baaAt=time+3+Math.random()*4;baa(herd[Math.floor(Math.random()*n)],250+Math.random()*120)}
+if(worst>75)j.fail='D’ Schof hen di verlora. Jetzt grasets uf d’r Verkehrsinsel.';
+j.text=worst>22?'Langsam! D’ Herde kommt net noch · '+Math.round(worst)+' m':text+' · '+ready+'/'+n+' dabei';return dist(c,destination)<8&&ready===n&&still()},end(){herdUntil=time+25;did('Schaf',3)}});
+// Something that spills: smooth corners, no bumps.
+const carry=(text,p,what,o={})=>({text:'',start(j){aim(p(),0xff2f92);j.ice=100;j.sway=0;scratched=false;if(o.secs)j.clock=o.secs;if(o.say)talk(...o.say)},step(j,dt){if(ride){j.sway+=(abs(ride.v*(ride.yawRate||0))+abs(ride.slide||0)*.6-j.sway)*min(1,dt*5);if(j.sway>7.5)j.ice-=dt*(j.sway-7.5)*2.6}if(scratched){scratched=false;j.ice-=13;toast(pick(o.oops||['Hoppla! Des hot g’schwappt.','Rums! Vorsichtig!']))}
+j.text=text+' · '+what+' '+max(0,Math.ceil(j.ice))+' %'+(j.sway>7.5?' · zu schnell in d’r Kurv!':'');if(j.ice<=0)j.fail=o.fail||'Alles verschüttet. D’ Wespa freuet sich.';if(dist(me(),destination)<6.5&&still()){j.bonus=Math.round(j.ice*8);return true}}});
+// A round of doors: stop, sound the horn, somebody answers.
+const rounds=(text,list,o={})=>({text,start(j){j.stop=0;j.doors=list.map(([x,z])=>corner(x,z));j.horn0=horns;let l=0,q=me();for(let g of j.doors){l+=pathLength(route(q,g));q=g}j.clock=l/11+14+list.length*6;aim(j.doors[0],0x35f0e0)},step(j){let near=dist(me(),j.doors[j.stop])<9;if(!near||!still())j.horn0=horns;j.text=text+' · '+(j.stop+1)+'/'+list.length+(near?still()?touch?' · Hupen!':' · B: Hupen!':' · Anhalten':'');
+if(near&&still()&&horns>j.horn0){let l=list[j.stop][2];if(l)talk(l);burst(me().x,me().z,10,o.bits||[0xffffff,0xf3ead2],4,.07,1);tone('triangle',880,.2,.15);j.stop++;j.horn0=horns;if(j.stop===list.length)return true;aim(j.doors[j.stop],0x35f0e0)}}});
+// Fire baskets: iron, wood and flames, lit by whoever stops beside them.
+const fires={until:0,list:[]};{let bar=new T.CylinderGeometry(1,1,1,6),c=new T.ConeGeometry(1,1,9,1,true);c.translate(0,.5,0);let parts=[];for(let i=0;i<9;i++){let a=i/9*2*pi;parts.push([bar,0x2b2723,cos(a)*.36,1.05,sin(a)*.36,.018,.62,.018,sin(a)*.2,0,-cos(a)*.2])}for(let i=0;i<3;i++){let a=i*2.094;parts.push([bar,0x2b2723,cos(a)*.24,.4,sin(a)*.24,.025,.86,.025,-sin(a)*.3,0,cos(a)*.3])}for(let i=0;i<5;i++)parts.push([bar,[0x6b4526,0x8a5a32][i%2],0,.98+.07*i,0,.055,.62,.055,pi/2,i*1.1,0]);
+let iron=inOne(parts),hot=[0xff7a1e,0xffb23c,0xffe49a].map((k,i)=>{let m=new T.MeshBasicMaterial({color:k,transparent:true,opacity:.75,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide});m.color.multiplyScalar(1.5+.4*i);return m}),warm=aura.clone();warm.color.setHex(0xff9a3c);
+for(let i=0;i<7;i++){let o=new T.Group(),body=new T.Mesh(iron,farmInk);body.castShadow=true;o.add(body);let flame=hot.map((m,k)=>{let q=new T.Mesh(c,m),h=new T.Group();q.scale.set(.30-.08*k,1.05-.22*k,.30-.08*k);q.position.y=1.08;h.add(q);h.visible=false;o.add(h);return h}),glow=new T.Mesh(disc,warm);glow.position.y=1.6;glow.scale.set(3.2,3.2,1);glow.visible=false;o.add(glow);o.visible=false;scene.add(o);fires.list.push({o,flame,glow,lit:false,x:0,z:0})}}
+function setFire(f,p){f.lit=false;f.flame.forEach(m=>m.visible=false);f.glow.visible=false;for(let r=2.6;r<9;r+=.5)for(let k=0;k<14;k++){let a=k*.449,x=p.x+sin(a)*r,z=p.z-cos(a)*r;if(!wallHit(x,z,.7)&&(clearOfTraffic(x,z,.5)||r>7)){f.x=x;f.z=z;f.o.position.set(x,ground(x,z),z);f.o.visible=true;return}}f.o.visible=false;f.x=p.x;f.z=p.z}
+const fireRun=(text,list)=>({text,start(j){fires.until=0;for(let f of fires.list)f.o.visible=false;j.lit=0;j.spots=list.map(([x,z])=>corner(x,z));let l=0,q=me();j.spots.forEach((g,i)=>{l+=pathLength(route(q,g));q=g;setFire(fires.list[i],g)});j.clock=l/11+15+list.length*5;aim(j.spots[0],0x35f0e0)},step(j){j.text=text+' · '+j.lit+'/'+list.length;if(dist(me(),j.spots[j.lit])<8&&still()){let f=fires.list[j.lit];f.lit=true;f.flame.forEach(m=>m.visible=true);f.glow.visible=true;sparkle(f.x,1.4,f.z,34);tone('sawtooth',70,.2,.5);tone('triangle',392+j.lit*60,.22,.4);j.lit++;if(j.lit===list.length)return true;aim(j.spots[j.lit],0x35f0e0)}},end(){fires.until=time+90}});
+const bell=()=>({flock:'Flöckle',kaes:'Kässpätzle',dokter:'Frau Doktor'})[picked('leitschaf')]||'Flöckle',tins=0xaebfc6;
+const albChapters=[
+{name:'Offenes Gatter',pay:500,scene:[['Oma','Bua, leg d’ Zeitung weg! Em Gottlob sei Herde isch en d’r Stadt.','Wilhelmstraße'],['Oma','Sechs Schof. Oins hot scho beim Metzger ens Fenster guckt. Des goht net guat aus.']],plan:()=>[gather('Schafe einfangen','sheep',6,{at:()=>corner(470,30),far:330,found:n=>{baa(me());if(n===3)talk('Schäfer Gottlob|Fahr no net so wild! Schof merket sich Gsichter.')}}),{...herdRun('Herde zur Obstwiese führen',orchard,7),end(){herdUntil=time+40;did('Schaf',3);talk('Schäfer Gottlob|Sechs … sieba. Älle do. D’r Riegel war aufg’sägt, Bua. Des war koi Schof.')}}],done:['Oma|A Schof mit ra Säg wär mir aufg’falla.']},
+{name:'Rösles Most',pay:900,scene:[['Rösle','I han drei Fässle Most uf em Wage, ond d’r Karra hot en Platta.','Auf der Obstwiese'],['Rösle','Fahr’s du zom Marktplatz. Aber sanft! Der Most hot meh Temperament wie mei Mo.']],plan:()=>[stage('Most auf der Obstwiese laden',orchard),carry('Most zum Marktplatz',()=>corner(31,-42),'Most',{say:['Rösle|En de Kurva langsam. Sonsch fahrsch am End a Mostschorle.'],fail:'D’r Most isch en d’r Polsterung. Des Auto fahrt jetzt freiwillig zom Wirt.'})],done:['Rösle|Koin Tropfa verlora! Wenn i vierzig Johr jünger wär … hätt i trotzdem koi Zeit.']},
+{name:'Milch vor acht',pay:1200,scene:[['Jakob','I sott d’ Milch ausfahra. Aber i han d’ Kuh putzt, ond jetzt isch’s d’ Kuh, die pünktlich isch.','Auf der Obstwiese'],['Oma','Gib her. Anhalta, hupa, Kännle na. So hot’s mei Vadder scho g’macht. Mit em Gaul.','Bei Oma']],plan:()=>[rounds('Milch ausfahren',[[250,-150,'Frau Häberle|Drei Minuta z’ spät. Aber d’ Kann isch sauber. I sag nix.'],[60,60,'Oma|Des war mei Schwester. Die sagt nie danke. Des isch ihr Danke.'],[-200,150,'Der Nachbar|I han bloß wega em Hupa d’ Tür aufg’macht. … Milch? Au recht.'],[-60,-300,'Rösle|Do wohnt d’r Pfarrer. Der kriegt Vollmilch. Von oba verordnet.'],[120,-60,'Die Lehrerin|Frisch von der Alb! Die Kinder denken, Milch kommt aus dem Regal.']])],done:['Jakob|Alle Kanna leer! Du derfsch wieder. Also: Du MUSSCH wieder. Morga, sechse.']},
+{name:'Der Herr mit dem Hut',pay:1500,scene:[['Schäfer Gottlob','An meim Gatter lag a Visitenkart. „Glatt & Eben. Wir machen alles gleich.“','Auf der Obstwiese'],['Schäfer Gottlob','Oiner von dene fahrt grad mit em Hut uf em Dach durch d’ Stadt. Gang em noch. Aber wie a Fuchs, net wie a Traktor.']],plan:()=>[tail('Dem Hut folgen',28,'Hallo Chef? Die Wiese ist bald frei.',{warn:['Fährt mir da jemand nach?','Der Lodenjanker schon wieder …','Riecht es hier nach Schaf?'],seen:'Er hot di g’seha. En Fuchs hupt halt net.'}),evidence('Zum Lieferwagen von Glatt & Eben',()=>corner(me().x+sin(me().a)*120,me().z-cos(me().a)*120),'Do! „Dosenabfüllung“ stoht hinta druff!',0xaebfc6)],done:['Oma|Dosenabfüllung? Uf ra Schofwies?','Schäfer Gottlob|Schof en Dosa. Pfui Deifel. … Hoffentlich moin i bloß.']},
+{name:'Luft in Dosen',pay:1900,scene:()=>[['Dr. Glatt','Albluft! In der Dose! Neun Mark achtzig. Nur leider riecht sie nach Schaf.','Glatt & Eben GmbH'],['Dr. Glatt','Also müssen die Schafe weg. Und der Buckel auch. Eben verkauft sich besser.'],['Oma','Der verkauft ons onser eigene Luft? Bua, brems des Dosa-Auto. Dreimol antippa langt. '+bell()+' schwätzt au scho nix meh.','Bei Oma']],plan:()=>[prey('Dosenlaster antippen',3,tins,'Achtung, Frischluft!',{quips:['Meine Brise!','Das war Höhenlage Süd!','Vorsicht, Druckausgleich!','Ein Jahrgang Achalm, dahin!'],last:'Pfffffffft …',fail:'Weg isch er. Mitsamt em Wetter.',bits:[0xaebfc6,0xe8f0f2,0x7f9aa4]})],done:['Dr. Glatt|Dreihundert Dosen! Alle offen! Die ganze Luft ist … draußen!','Oma|Do ghört se na.']},
+{name:'Äpfel vor dem Regen',pay:2100,scene:[['Rösle','Heut Obend kommt a Wetter. Ond meine Äpfel standet no en acht Körb en d’r Gegend rom.','Auf der Obstwiese'],['Jakob','I han se verteilt. Damit se … mehr Aussicht hen.'],['Rösle','Der Bua isch a Dichter. Des hot er von d’r andra Seit.']],plan:()=>[gather('Apfelkörbe','apple',8,{clock:300,at:()=>corner(420,-20),far:330}),carry('Äpfel zur Mosterei',()=>corner(250,-150),'Äpfel',{say:['Rösle|Net drucka! Moscht wird’s erscht en d’r Press.'],oops:['Boskoop über Bord!','Des war a Gwürzluike!'],fail:'Apfelmus. Guats Apfelmus, aber Apfelmus.'})],end(){setRain(true)},done:['Rösle|Älle acht. Do, nemm oin. Der mit em Wurm isch d’r beschte, der woiß, was guat isch.']},
+{name:'Rennen um die Vesper',pay:2500,before(){weatherNow.goal=0},scene:[['Jakob','I han de Motor vom Opa sei’m Traktor en d’ Limousin’ nei baut. Der goht jetzt wie d’ Sau!','Auf der Obstwiese'],['Rösle','Wer verliert, macht da Abwasch. Von d’r ganza Metzelsupp.'],['Oma','Bua. I han g’seha, wieviel Teller des send. Du g’winnsch.','Bei Oma']],plan:()=>[duel('Jakob',[[900,90],[1100,60],[1182,85],[1380,320],[1194,159],[1010,94]],23.5,0x6d8a4a,1,'Riechsch des? Des isch Diesel ond Hoimat!')],done:['Jakob|I han halt noch d’r Kupplung vom Traktor g’sucht. Die isch em Traktor.','Rösle|Do isch d’r Spüllompa.']},
+{name:'Nachtwache',pay:2700,scene:()=>[['Schäfer Gottlob','Heut Nacht kommet se wieder. I spür’s em Stecka.','Auf der Obstwiese'],['Schäfer Gottlob','Früher hen mir Feuer g’macht. Von oim Buckel zom andra. No hot jeder g’wisst: Mir send wach.'],['Oma','Fünf Feuerkörb. Ond brenn mir d’ Hoor net a. '+bell()+' passt uf d’ Wies uf.','Bei Oma']],plan:()=>[{...fireRun('Feuerkörbe anzünden',[[250,-150],[420,-20],[640,60],[690,-60],[560,-90]]),dusk:1},shake_('Falscher Alarm bei der Polizei! Häng sie ab',1)],done:['Schäfer Gottlob|Koiner isch komma. Bloß d’ Polizei. Die hot sich a’gwärmt ond isch wieder ganga.']},
+{name:'Schublade E wie Eben',pay:3000,before(){nightGoal=0;weatherNow.goal=0},scene:[['Dr. Glatt','Der Plan ist genial. Erst die Wiese, dann die Achalm. Siebenhundertsieben Meter Parkfläche.','Glatt & Eben GmbH'],['Oma','Der will d’ Achalm abtraga?! Do hot mir dei Opa en Antrag g’macht! Hol den Plan!','Bei Oma']],plan:()=>[{...stage('Plan bei Glatt & Eben holen',()=>corner(330,330)),end(){wanted=2;hiddenTime=0;crimeAt=time;talk('Dr. Glatt|Mein Plan! Haltet den Lodenjanker!','Du|Der isch vom Opa! Also d’r Janker!')}},shake_(),stage('Plan zu Oma bringen',homeward_)],done:['Oma|„Achalm, Höhe nach Bearbeitung: null.“ … Bua, jetzt wird’s persönlich.','Oma|Dei Opa hot dreimol a’setza müssa. Beim dritta Mol hot’s g’hagelt.']},
+{name:'Bäh statt Bagger',pay:3300,scene:()=>[['Dr. Glatt','Heute präsentiere ich der Presse die neue, flache Alb. Mit Häppchen.','Glatt & Eben GmbH'],['Schäfer Gottlob','Häppla? Do hen meine au Honger. '+bell()+' lauft vorna.','Auf der Obstwiese'],['Schäfer Gottlob','Oifach durch d’ Stadt, schee langsam. Wer hupt, zahlt a Rund.']],plan:()=>[stage('Herde auf der Obstwiese abholen',orchard),herdRun('Mit der Herde zur Stadthalle',()=>corner(330,228),9)],done:()=>['Dr. Glatt|Wer hat die Schafe … nicht das Modell! Sie fressen das MODELL!','Schäfer Gottlob|D’ Achalm hen se standa lassa. '+bell()+' hot G’schmack.']},
+{name:'Die letzte Dose',pay:3800,scene:[['Dr. Glatt','Dann eben ohne Presse. Der Bagger ist bestellt, die Papiere sind im Wagen. Fahren Sie!','Glatt & Eben GmbH'],['Jakob','Der haut ab! Mit de Papier, em Stempel ond onserm Schofsglöckle!','Auf der Obstwiese'],['Oma','Fünf Treffer. Ond ’s Glöckle bringsch heil mit.','Bei Oma']],plan:()=>[prey('Fluchtwagen stoppen',5,tins,'Ich bin ein ebener Mensch!',{secs:150,quips:['Sie machen Beulen! Beulen sind Hügel!','Ich hasse Kurven!','Das ist nicht plan!','Meine Wasserwaage!','Hilfe, ein Gefälle!'],last:'Na gut. Ein Hügel darf bleiben.',fail:'Fort isch er. Oma isch ganz still. Des isch schlemmer wie Schempfa.',bits:[0xaebfc6,0xe8f0f2,0x7f9aa4]}),carry('Glöckle zur Obstwiese bringen',orchard,'Glöckle',{say:['Du|I han’s! Ond de Stempel au.'],oops:['Bimmel!','Bim! Bam! Vorsicht!'],fail:'’s Glöckle hot en Sprong. Jetzt macht’s „klack“.'})],done:['Schäfer Gottlob|Des isch no vom Urgroßvadder. … I han ebbes em Aug. Heu. Heu isch des.']},
+{name:'Schäferfest',pay:6000,scene:()=>[['Oma','Heut wird g’feiert. Mit Most, Musik ond am g’scheita Feuer.','Bei Oma'],[picked('glatt')==='kehr'?'Frau Häberle':'Dr. Glatt',picked('glatt')==='kehr'?'D’r Herr Doktor fegt seit heut früh d’ Schofstall. Er hot g’frogt, ob’s des au eba gibt.':'Ich habe heute ein Lamm getragen. Es war uneben. Es war … schön.',picked('glatt')==='kehr'?'Bei Oma':'Auf der Obstwiese'],['Rösle','Zend d’ Feuer a, Bua! Von d’r Wies bis zom Marktplatz. No fend sogar d’r Jakob her.','Auf der Obstwiese']],plan:()=>[{...fireRun('Festfeuer anzünden',[[560,-90],[420,-20],[250,-150],[120,-60],[60,60],[31,-42]]),dusk:1},danceOff('Zum Tanz auf den Marktplatz',()=>({x:39,z:20}),10)],finale:()=>albFinale(),done:[]}];
+const albActs=[['Ausg’büxt',0],['Dicke Luft',4],['Heimweg',8]],albAsks=[
+[4,'leitschaf','Das Leitschaf hat keinen Namen','Gottlob schaut dich an. „Du hosch se hoimbrocht. Also derfsch du se taufa.“',[['flock','Flöckle','Klassisch. Oma nickt.'],['kaes','Kässpätzle','Jetzt hat jeder Hunger.'],['dokter','Frau Doktor','Sie guckt tatsächlich so.']]],
+[11,'glatt','Was wird aus Dr. Glatt?','Er sitzt auf einer Milchkanne und hat Heu im Haar.',[['hirte','In die Schäferlehre','Gottlob braucht einen, der zählen kann.'],['kehr','Stall fegen','Frau Häberle übernimmt die Aufsicht.']]]];
+const albTold=['Jemand hat Gottlobs Gatter aufgesägt. Du führst die Herde durch die Stadt zurück auf die Obstwiese.','Rösles Most kommt fast vollständig am Marktplatz an.','Du fährst die Milch aus: anhalten, hupen, Kanne hin.','Der Mann mit dem Hut arbeitet für Glatt & Eben. In seinem Lieferwagen steckt eine Dosenabfüllung.','Dr. Glatt verkauft Albluft in Dosen. Jetzt ist sie wieder draußen.','Acht Körbe Äpfel sind vor dem Regen im Trockenen.','Jakob verliert das Rennen um die Vesper und spült für die ganze Metzelsuppe.','Fünf Feuerkörbe halten Wache. Es kommt nur die Polizei, zum Aufwärmen.','Der Plan verrät es: Dr. Glatt will die Achalm abtragen und darauf parken lassen.','Neun Schafe fressen vor der Presse das Modell der flachen Alb. Nur die Achalm lassen sie stehen.','Dr. Glatt ist gestoppt, das Schafsglöckle wieder daheim.','Auf dem Marktplatz brennen die Festfeuer. Die Alb bleibt bucklig.'];
+const albNews={1:'Radio Achalm: „Sieben Schafe auf der Lederstraße. Sie hatten Vorfahrt.“',2:'Radio Achalm: „Der Most ist da. Der Marktplatz bittet um Verständnis.“',4:'Radio Achalm: „Die Firma Glatt & Eben dementiert, etwas mit Säge zu tun zu haben.“',5:'Radio Achalm: „Heute auffallend frische Luft in der Stadt. Kostenlos.“',6:'Radio Achalm: „Regen von Westen. Die Äpfel sind drin, die Wäsche nicht.“',7:'Radio Achalm: „Traktormotor in Limousine gesichtet. Es roch nach Heimat.“',8:'Radio Achalm: „Feuer auf der Obstwiese. Es war gemütlich.“',9:'Radio Achalm: „Aus einem Büro fehlt ein Plan. Der Chef wirkt planlos.“',10:'Radio Achalm: „Pressetermin endet mit neun satten Gästen.“',12:'Radio Achalm: „Die Alb ist weiterhin uneben. Wir gratulieren.“'};
+const albCalls={1:['Oma|Bua, d’r Karle isch en Urlaub g’fahra. Nach Miami. Des echte. Er sagt, dort fehlet d’ Spätzle.','Oma|Also schwätzsch jetzt mit mir.'],3:['Jakob|Du, bei dir em Kofferraum leit no a Milchkann. Die sott mr … net aufmacha.'],5:()=>['Schäfer Gottlob|'+bell()+' hört uf da Nama. Also: Se guckt. No frisst se weiter.'],7:['Jakob|Teller vierundachtzig. Noch zwoihondert. Wie goht’s dir so?'],9:['Dr. Glatt|Hier Glatt. Sie haben etwas, das mir gehört. Es ist flach und zusammengerollt.','Du|A Pfannakucha?'],11:['Rösle|Komm zom Fescht. I han zwölf Kucha backa. Sicherheitshalber dreizehn.'],12:['Oma|D’r Karle hot aag’rufa. En Miami gibt’s koi Schof. Er kommt hoim.']};
+const albGossip=[['Hosch g’hört? Em Gottlob sei Schof send ausg’büxt.','Do hot a Schof en mei Schaufenster guckt. Mit Kennerblick.','Isch des net d’r Janker vom Opa?'],['Neun Mark achtzig für a Dos Luft! I schnauf oms sonscht.','Der Glatt hot mei Garta a’guckt. Mit d’r Wasserwoog.','Rösles Most schiebt ’s Dach vom Kopf.'],['D’ Achalm abtraga? Ond wo soll d’ Sonn no aufganga?','I han a Feuer g’seha heut Nacht. Schee war’s.','D’ Schof hen ’s Modell g’fressa. Recht hen se.'],['Schäferfescht! I han drei Kucha ond oin Tanz g’schafft.','D’r Glatt isch jetzt ganz handzahm. Wie a Lämmle.','Bucklig isch schee. Sag i seit vierzig Johr meim Mo.']];
+const albSmall=['Guck, d’ Achalm hot heut a Käpple auf. Des gibt Rega.','A Silberdistel derf mr net pflücka. Bloß gucka.','Uf d’r Alb oba isch’s emmer en Kittel kälter.','Linsa ohne Spätzle isch wie Sonndich ohne Kirch.','Net g’schimpft isch g’lobt gnug.','I kauf nix, i guck bloß.','S’gibt koi schlechts Wetter, bloß teure Jacka.','Riechsch des? Heu. Oder d’r Jakob.','Mei Moscht isch so sauer, der putzt d’ Zäh.'];
+const albSpots=[['Wetterwart Achalm','Oben sonnig, unten auch. Dazwischen Schafe.'],['Rösle','Zom Moscht passt a Brezel. Zor Brezel passt Moscht. Mehr muss mr net wissa.'],['Schäfer Gottlob','Wenn oiner a Schof fendet: Net aufhalta. Des woiß, wo’s na will.'],['Glatt & Eben','Haben auch Sie einen störenden Hügel? Wir kommen vorbei. Schnurgerade.'],['Oma Hildegard','Heute gibt es Linsen mit Spätzle. Wer pünktlich ist, bekommt auch Saiten.'],['Kommissar Häberle','Auf der Honauer Steige läuft ein Traktor. Dahinter läuft: nix.'],['Albverein','Sonntag Wanderung zum Schloss Lichtenstein. Treffpunkt: droben.']];
+const albParcels=[['einen Sack Alblinsen','die Mensa'],['drei Laib Holzofenbrot','Dr. h. c. Bröckle'],['ein Fässle Most','das Finanzamt'],['einen Ballen Schafwolle','Tante Klärle'],['zwei Gläser Waldhonig','die Volkshochschule'],['eine Kuhglocke','eine Studenten-WG']];
+function albIntro(){cutscene([
+sky1([190,64,120],[118,46,34],church,church,{secs:4.4,place:'Reutlingen, 1986',who:'Oma',say:'Do d’ Stadt, do d’ Achalm, ond dahinter d’ Alb. So g’hört des, Bua.'}),
+sky1([47.5,2.3,-193],[46.4,2.9,-183],[52,8.6,-160],[50,9.5,-158],{secs:4,who:'Oma',say:'D’r Karle isch em Urlaub, ond du hosch em Opa sein Janker a. Der hot Glück brocht. Meischtens.'}),
+{on:'Schäfer Gottlob',far:2.6,say:'Mei Gatter stoht offa. Ond i han’s zug’macht. I mach’s emmer zu.',go(){let p=orchard();stageCast(['Schäfer Gottlob'],p,openSpace(p,0,6,1.6))},place:'Auf der Obstwiese'},
+{on:'Du',far:3.4,h:1.3,who:'Oma',secs:3.6,say:'Also: Janker zu, Fenster ronter. Schof höret mr, bevor mr se sieht.'}],{night:0,end(){if(!saga().story&&!job){if(!ride&&nearest()===first)interact();storyCall()}}})}
+function albFinale(){let p={x:39,z:20},hirte=picked('glatt')!=='kehr',a=openSpace(p,.6,7,1.6);cutscene([
+{on:'Schäfer Gottlob',far:3.4,place:'Marktplatz',say:'I halt koi Red. … Des war se.'},
+{on:'Rösle',side:-.4,say:'Zom Glück han i gnug Moscht für d’ Stilla dazwischa.'},
+{on:'Dr. Glatt',far:1.7,say:hirte?'Ich zähle jetzt Schafe. Beruflich. Ich habe noch nie so gut geschlafen.':'Ich habe den Stall gefegt. Er ist jetzt eben. Darf ich wenigstens das behalten?'},
+{on:'Oma',side:.4,say:'D’ Alb isch bucklig, d’r Weg isch krumm, ond d’ Leut send au net grad. Drom passt’s.'},
+{on:'Jakob',side:-.35,say:'Zwoihondertvierazwanzig Teller! Derf i jetzt tanza?',go(){for(let c of extras())c.dance=time+60;for(let q of people)if(dist(q,p)<80)q.dance=time+45}},
+{on:'Schäfer Gottlob',who:'Du',far:1.8,say:'Ond wer passt grad uf d’ Schof uf?'},
+{on:'Schäfer Gottlob',far:1.6,say:bell()+'. Die hot jo jetzt en Nama.',go(){baa(cast['Schäfer Gottlob'],280)}},
+sky1([p.x+9,2.2,p.z+13],[p.x+22,17,p.z+30],[p.x,2,p.z],[p.x-6,13,p.z-22],{fov:58,secs:7,who:'Oma',say:'Morga isch Montag, Bua. D’ Milch fahrt sich net von alloi.'})],
+{night:1,keep:true,setup(){stageCast(['Jakob','Rösle','Schäfer Gottlob','Oma','Dr. Glatt'],p,a,1.25);let you=[2.6,3.6,4.6].flatMap(r=>[-1,1].map(k=>({x:p.x+k*cos(a)*(r+1.2),z:p.z+k*sin(a)*(r+1.2)}))).find(q=>!wallHit(q.x,q.z,.6));if(you&&!ride)Object.assign(player,you,{a});herdUntil=time+90;herd.forEach((q,i)=>{for(let k=0;k<30;k++){let r=4+k*.35,b=a+pi+(i-4)*.33+k*.6,x=p.x+sin(b)*r,z=p.z-cos(b)*r;if(wallHit(x,z,.6))continue;q.x=x;q.z=z;q.m.position.set(x,ground(x,z),z);q.m.rotation.set(0,i*1.3,0);q.m.visible=true;break}})},end(){card('Ende','D’ Alb bleibt bucklig','Und d’ Milch muss trotzdem raus.')}})}
 // Gamepad: sticks, triggers, A handbrake, B turbo, Y enter or leave, X horn.
 let padWas={},pad=null;
 function padPanel(){
@@ -4420,10 +4550,10 @@ c.save();c.translate(-190,-328);c.rotate(-2.18);c.fillStyle='#72ffe5';c.beginPat
 }
 if(!expanded)dot(-300,-550,'▲','#f5bf86',6,true);
 for(let e of exits)if(expanded||dist(e,p)<230)dot(e.x-sin(e.a)*13,e.z+cos(e.a)*13,'→','#f6c433',7,true);
-if(guide.length){c.beginPath();c.moveTo(p.x,p.z);for(let q of guide)c.lineTo(q.x,q.z);c.lineTo(destination.x,destination.z);c.strokeStyle='#ff4fa3';c.lineWidth=expanded?6:3.2;c.lineJoin='round';c.stroke()}
-for(let f of flamingos)if(!book.flamingos.includes(f.i)&&dist(f,p)<(expanded?1e9:75))dot(f.x,f.z,'',expanded?'#ff7ab8':'#ff3d9a',expanded?4:5);
+if(guide.length){c.beginPath();c.moveTo(p.x,p.z);for(let q of guide)c.lineTo(q.x,q.z);c.lineTo(destination.x,destination.z);c.strokeStyle=albStyle.value?'#f0b24a':'#ff4fa3';c.lineWidth=expanded?6:3.2;c.lineJoin='round';c.stroke()}
+for(let f of flamingos)if(!(albStyle.value?saga().thistles||[]:book.flamingos).includes(f.i)&&dist(f,p)<(expanded?1e9:75))dot(f.x,f.z,'',albStyle.value?'#f3eedd':expanded?'#ff7ab8':'#ff3d9a',expanded?4:5);
 for(let r of ramps)if(expanded||dist(r,p)<95)dot(r.x,r.z,'▲',(book.ramps||[]).includes(r.i)?'#8d7fb0':'#35f0e0',5);if(thief)dot(thief.c.x,thief.c.z,'🥨','#ffc23d',8,true);
-bizSpots.forEach((b,i)=>{if(expanded||dist(b,p)<110)dot(b.x,b.z,owns(i)?'$':'?',owns(i)?'#59d98a':b.c,owns(i)?7:6)});for(let m of job?.dots||[])if(m.visible)dot(m.position.x,m.position.z,'|','#35f0e0',6,true);
+bizSpots.forEach((b,i)=>{if(expanded||dist(b,p)<110)dot(b.x,b.z,owns(i)?'$':'?',owns(i)?'#59d98a':b.c,owns(i)?7:6)});for(let m of job?.dots||[])if(m.visible)dot(m.position.x,m.position.z,albStyle.value?'•':'|',albStyle.value?'#b9d98a':'#35f0e0',6,true);
 for(let i=0;i<6;i++)if(tapeMeshes[i].visible&&(expanded||dist(tapeMeshes[i].position,p)<90))dot(tapeMeshes[i].position.x,tapeMeshes[i].position.z,'♪','#ff9fd0',5);
 if(job?.guest?.())dot(job.guest().x,job.guest().z,'!','#ffc23d',6,true);
 for(let car of cars)if(car!==ride)dot(car.x,car.z,'',car.pol?'#38acff':'#ddd6df',car.pol?5:1.75,car.pol);
@@ -4432,14 +4562,14 @@ c.beginPath();c.moveTo(p.x,p.z);for(let j=leg;j<stops.length;j++){
 let [X,Z]=stops[j];for(let [x,z] of itinerary[j])if(j!==leg||hypot(x-X,z-Z)<dist(p,destination))c.lineTo(x,z);
 c.lineTo(X,Z)}
 c.strokeStyle='#ff568a';c.lineWidth=expanded?5:1.55;c.setLineDash(expanded?[10,8]:[4,2]);c.stroke();c.setLineDash([])}
-if(marker.visible)dot(destination.x,destination.z,'◆','#ff4188',8,true);
+if(marker.visible)dot(destination.x,destination.z,'◆',albStyle.value?'#f0a63a':'#ff4188',8,true);
 c.translate(p.x,p.z);c.rotate(ride?ride.a:yaw);c.scale((expanded?1:1.75)/zoom,(expanded?1:1.75)/zoom);c.beginPath();c.moveTo(0,-9);c.lineTo(6,7);c.lineTo(0,4);c.lineTo(-6,7);c.closePath();c.strokeStyle='#161126';c.lineWidth=2;c.stroke();c.fillStyle='#68ffe6';c.fill();c.restore();
 if(expanded){c.save();c.scale(c.canvas.width/400,c.canvas.width/400);c.font='9px Arial';c.textAlign='right';c.fillStyle='#fff';c.fillText('© OpenStreetMap-Mitwirkende · LGL, www.lgl-bw.de',394,c.canvas.height/(c.canvas.width/400)-5);c.restore()}
 $('place').textContent=hiding(p)?'Spreuerhofstraße':hypot(p.x+126,p.z+25.35)<12?'Gartentor':hypot(p.x-60,p.z+106.1)<8?'Zunftbrunnen':dist(p,{x:200,z:146})<11?'Tübinger Tor':plaza(p)?'Marktplatz':localPlace(p.x,p.z)||roadAt(p.x,p.z)[0]?.name||'Reutlingen · Altstadt';if(greyAt(p.x,p.z))$('place').textContent+=' · beige';
 $('speed').innerHTML=ride?Math.round(abs(ride.v)*3.6)+' <small>KM/H</small>':'';
 $('stars').innerHTML='<b>'+'★'.repeat(wanted)+'</b>'+'☆'.repeat(3-wanted)+(wanted&&hiddenTime?' <small>'+Math.ceil((15-hiddenTime)/(hiding(p)?9:1))+'s</small>':'');
 $('prompt').innerHTML=!ride&&nearest()?'<b>'+(touch?'EIN':'E')+'</b> Einsteigen':nearBiz>=0&&!owns(nearBiz)&&(!ride||abs(ride.v)<6)?'<b>E</b> '+trade[nearBiz][0]+' · '+trade[nearBiz][1]+' DM':ride&&atGarage()&&abs(ride.v)<6?'<b>E</b> Garage · Lack, Wagen, Turbo':'';
-$('cash').innerHTML=book.cash.toLocaleString('de-DE')+' DM'+(book.vivid?'':'<small>Neon '+litCount()+'/'+quarters.length+'</small>');$('turbo').style.setProperty('--fill',ride?turbo:0);$('turbo').hidden=!ride;$('turbo').classList.toggle('hot',boosting);
+$('cash').innerHTML=book.cash.toLocaleString('de-DE')+' DM'+(book.vivid||albStyle.value?'':'<small>Neon '+litCount()+'/'+quarters.length+'</small>');$('turbo').style.setProperty('--fill',ride?turbo:0);$('turbo').hidden=!ride;$('turbo').classList.toggle('hot',boosting);
 $('chain').innerHTML=chain?'<b>'+chainText+'</b> '+Math.round(chain)+(chainBonus>1?' <i>×'+chainBonus+'</i>':''):time<flashUntil?chainText:'';
 $('arrest').style.setProperty('--fill',busted/3);$('arrest').hidden=!busted;$('flash').style.opacity=flash;
 playHud();if(time>messageUntil)$('msg').textContent='';
@@ -4502,7 +4632,7 @@ if(!panel&&e.code==='Tab'){e.preventDefault();if(!e.repeat){expanded=!expanded;d
 e.preventDefault();let rows=[...$('panel').querySelectorAll('button')],i=rows.indexOf(document.activeElement);
 rows[(i<0?0:(i+(e.code==='ArrowDown'?1:-1)+rows.length)%rows.length)]?.focus();return}
 if(e.code==='Escape'||e.code==='KeyJ')closePanel();else if(/^(Digit|Numpad)[1-9]$/.test(e.code)&&!e.repeat)choose(+e.code.slice(-1)-1);return}if(expanded)return;if(!e.repeat&&e.code==='KeyN')$('sound').click();if(e.code==='Space'||e.code.startsWith('Arrow'))e.preventDefault();keys[e.code]=true;if(e.repeat)return;
-switch(e.code){case 'KeyZ':case 'KeyY':if(book.resume&&(!job||job.story)&&!mission){endJob();storyCall()}else toast('Kein freier Kontrollpunkt');break;
+switch(e.code){case 'KeyZ':case 'KeyY':if(saga().resume&&(!job||job.story)&&!mission){endJob();storyCall()}else toast('Kein freier Kontrollpunkt');break;
 case 'KeyI':rearFresh=false;cockpit=!cockpit;fresh=true;toast(cockpit?'Cockpit':'Verfolgerkamera');break;
 case 'KeyU':book.stick=!book.stick;save();toast(book.stick?'Schaltgetriebe · Komma / Punkt':'Automatik');break;
 case 'Comma':case 'Period':if(ride&&book.stick)changeGear(ride,(ride.gear||1)+(e.code==='Period'?1:-1));break;
@@ -5325,7 +5455,7 @@ function tbBridge(t){
  // Signs: the bridge, the way out, and the expressway in both directions.
  let post=(x,z,a,title,sub,big)=>t.stage.add(t.board(x,z,a,title,sub,big));
  post(121.4,-3,0,'Tübingen','Universitätsstadt');
- post(tueGate.x+cos(tueGate.a)*6.4,tueGate.z+sin(tueGate.a)*6.4,tueGate.a,'Reutlingen',book.tales?.done?.includes(4)?'♥ Tübingen':'Kreisstadt');
+ post(tueGate.x+cos(tueGate.a)*6.4,tueGate.z+sin(tueGate.a)*6.4,tueGate.a,'Reutlingen',!albStyle.value&&book.tales?.done?.includes(4)?'♥ Tübingen':'Kreisstadt');
  for(let [x,z,east,title,sub] of [[1750,900,1,'B 28','Reutlingen  12 km/Kusterdingen'],[3300,-300,1,'Kusterdingen','K’furt 3 km/Reutlingen 10 km'],[5200,-600,1,'Kirchentellinsfurt','Wannweil/Reutlingen 7 km'],[7600,1300,1,'RT-Betzingen','Ohmenhausen/Reutlingen'],[8300,1900,0,'B 28','Tübingen  10 km/Wannweil'],[5900,-400,0,'Kirchentellinsfurt','Kusterdingen/Tübingen 7 km'],[2600,-100,0,'Tü-Lustnau','Universität/Zentrum'],[1500,800,0,'Tübingen','Zentrum/Südstadt']]){
   let best=1e9,e=null;for(let o of t.db.rows){if(!o.one||o.n%16<8||o.X>x+900||o.U<x-900||o.Z>z+900||o.V<z-900)continue;let p=o.p;for(let i=2;i<p.length;i+=2){let u=p[i]-p[i-2],v=p[i+1]-p[i-1],l=hypot(u,v);if(l<8||(u>0?1:0)!==east)continue;let d=hypot(p[i]-x,p[i+1]-z);if(d<best){best=d;e=[(p[i]+p[i-2])/2,(p[i+1]+p[i-1])/2,u/l,v/l,o.n%16]}}}
   if(e)post(e[0]-e[3]*(e[4]/2+4),e[1]+e[2]*(e[4]/2+4),atan2(e[2],-e[3]),title,sub,true)}
@@ -5347,7 +5477,7 @@ function puntInto(b,batch){
 }
 // Borrowed Reutlingen cars drive on the Tübingen street graph and keep right.
 function tbTraffic(t){
- t.traffic=cars.filter(c=>c.ai&&!c.push&&!c.thief&&c!==t.src&&c!==job?.mark&&c!==job?.prey&&c.type<4).slice(0,lite?4:10).map(c=>{t.stage.add(c.o);t.shared.push(c.o);return {...c,src:c,v:0,v0:0,stop:0,dip:0,roll_:0,edge:null}})
+ t.traffic=cars.filter(c=>c.ai&&!c.push&&!c.thief&&c!==t.src&&c!==job?.mark&&c!==job?.prey&&c.type<4).slice(0,lite?6:14).map(c=>{t.stage.add(c.o);t.shared.push(c.o);return {...c,src:c,v:0,v0:0,stop:0,dip:0,roll_:0,edge:null}})
 }
 function tbPlace(t,q,p,walks=false){
  q.edge=null;q.o.visible=false;let {cells}=t.db.graph;
@@ -5378,7 +5508,7 @@ function tbCars(t,p,dt){
   if(!q.edge||d>(q.prey?1e9:300+abs(c.v)*9)){if(!q.prey||!q.edge)tbPlace(t,q,p);if(!q.edge)continue}
   tbFlags(t.db,q.edge.o);let quick=abs(c.v)*5,want=q.prey?(d<26?12:d>150?4.5:d>70?7:10):q.edge.one&&q.edge.w>=8?(q.lane<0?31:25):q.edge.w>=6?q.edge.o.town?11:19:6;if(q.edge.l-q.s<30&&want>14){let n=q.edge.to;if(!n.e.some(e=>e.o===q.edge.o&&e.to!==q.from))want=14}
   if(q.stop>0){q.stop-=dt;want=0}
-  else if(!q.prey&&!(q.pass>time))for(let o of [c,...(t.foot?[t.walker]:[]),...t.traffic]){if(o===q||o.edge===null||abs((o.y??0)-(q.y??0))>2.6)continue;let dx=o.x-q.x,dz=o.z-q.z,f=dx*sin(q.a)-dz*cos(q.a),s=abs(dx*cos(q.a)+dz*sin(q.a));if(f>0&&f<6+q.v*.9&&s<1.7&&(o===c||o===t.walker||abs(angle(o.a-q.a))<1.2)){want=0;q.wait=(q.wait||0)+dt;break}}
+  else if(!q.prey&&!(q.pass>time))for(let o of [c,...(t.parked||[]),...(t.foot?[t.walker]:[]),...t.traffic]){if(o===q||o.edge===null||abs((o.y??0)-(q.y??0))>2.6)continue;let dx=o.x-q.x,dz=o.z-q.z,f=dx*sin(q.a)-dz*cos(q.a),s=abs(dx*cos(q.a)+dz*sin(q.a));if(f>0&&f<6+q.v*.9&&s<1.7&&(o===c||o===t.walker||abs(angle(o.a-q.a))<1.2)){want=0;q.wait=(q.wait||0)+dt;break}}
   // Nobody blocks a street for ever: after three seconds the others squeeze past.
   if(want)q.wait=max(0,(q.wait||0)-dt*2);else if(q.wait>3&&!q.prey){q.wait=0;if(d>60)tbPlace(t,q,p);else{q.pass=time+4;if(d<20)tone('square',370,.05,.25)}}
   if(q.pass>time&&!want&&q.stop<=0)want=5;
@@ -5454,7 +5584,7 @@ function tbGateStart(t,v){
  s.x+=cos(s.a)*1.8;s.z+=sin(s.a)*1.8;tbWarp(t,s);t.car.v=v
 }
 async function tbStart(t){
- t.town=true;t.car=ride;t.tiles=new Map();t.next=0;
+ t.town=true;t.car=ride;t.parked=[];t.held=t.rescued=null;t.tiles=new Map();t.next=0;
  t.back={yaw,free,visible:player.o.visible,position:player.o.position.clone(),rotation:player.o.rotation.clone()};
  document.body.classList.add('inTue');$('routePlace').textContent=tueFrom?'Betzingen':'Tübingen';$('routeGoal').textContent='Region wird geladen …';$('routeInfo').textContent='';$('routeBar').style.width='0%';
  try{
@@ -5488,22 +5618,42 @@ function tbLoad(){
  })().catch(e=>{tueCity=null;throw e})
 }
 function tbLookout(db){let best=-1,at=[960,-300];for(let x=700;x<1250;x+=20)for(let z=-520;z<0;z+=20){let y=tbLand(x,z);if(y>best&&!tbHit(db,x,z,6)){best=y;at=[x,z]}}return at}
+// Every car the walker can get into: the own one, those left standing, and any in the traffic.
+function tbCarAt(t){
+ let p=t.walker,d=c=>hypot(c.x-p.x,c.z-p.z);
+ return [t.car,...(t.parked||[]),...(t.traffic||[]).filter(q=>q.edge&&q.o.visible&&!q.prey)].filter(c=>d(c)<4.4&&abs((c.y??p.y??0)-(p.y??0))<2.2).sort((a,b)=>d(a)-d(b))[0]
+}
+// The other car becomes the one that is driven, the old one stays where it was left.
+function tbTake(t,c){
+ let old=t.car,i=t.traffic.indexOf(c),theft=i>=0;if(c===old)return;
+ if(theft){t.traffic.splice(i,1);c.driver=c.src?.driver??c.driver}else t.parked.splice(t.parked.indexOf(c),1);
+ if(old.driver)old.driver.visible=false;for(let m of old.brakes)m.visible=false;old.v=old.slide=0;old.edge=undefined;t.parked.push(old);
+ Object.assign(c,{edge:undefined,steerAngle:0,yawRate:0,v:0,slide:0,lift:0,gear:1,burn:false,hurt:0,oldV:0,roll_:0,dip:0,swayV:0,dipV:0,braking:false,px:0,pz:0});
+ c.y??=tbLand(c.x,c.z);for(let w of c.rims){w.visible=true;w.position.y=.362}
+ if(typeof tale!=='undefined'&&tale?.cargo?.parent===old.o)c.o.add(tale.cargo);
+ ride=t.car=c;
+ if(theft)tbNote(t,pick(['„He! Des isch mei Auto!“','„Polizei! … Ach, mir send ja en Tübingen.“','„Nimm’s. D’r TÜV isch eh abg’laufa.“']))
+}
 function tbUse(t){
  if(!t.ready)return;
  let c=t.car,p=t.walker;
  if(t.foot){
-  if(hypot(p.x-c.x,p.z-c.z)>4)return tbNote(t,'Geh näher ans Auto');
-  t.foot=false;p.o.visible=false;yaw=c.a;free=0
+  let near=tbCarAt(t);
+  if(!near)return tbNote(t,'Geh näher an ein Auto');
+  if(near!==c&&abs(near.v)>6)return tbNote(t,'Zu schnell! Stell dich davor, dann hält er');
+  tbTake(t,near);c=t.car;t.foot=false;p.o.visible=false;yaw=c.a;free=0
  }else{
   if(abs(c.v)>2)return tbNote(t,'Zum Aussteigen bremsen');
-  for(let f of [-1.65,1.65,-2,2]){
-   let x=c.x+cos(c.a)*f,z=c.z+sin(c.a)*f;
-   if(tbHit(t.db,x,z,.32))continue;
-   Object.assign(p,{x,z,a:c.a,y:tbFloor(t.db,x,z,c.y)});t.foot=true;p.o.visible=true;c.v=c.slide=steer=rush=0;break
+  let spot;
+  for(let [side,back] of [[-1.65,0],[1.65,0],[-2,0],[2,0],[-1.8,1.8],[1.8,1.8],[0,-3.2],[0,3.2]]){
+   let x=c.x+cos(c.a)*side-sin(c.a)*back,z=c.z+sin(c.a)*side+cos(c.a)*back;
+   if(!tbHit(t.db,x,z,.32)){spot={x,z};break}
   }
-  if(!t.foot)return tbNote(t,'Hier ist zu wenig Platz')
+  // Jammed in on all sides: climb out over the roof to the nearest street.
+  spot||=tbGoal(t.db,c.x,c.z);
+  Object.assign(p,{x:spot.x,z:spot.z,a:c.a,y:tbFloor(t.db,spot.x,spot.z,c.y)});t.foot=true;p.o.visible=true;c.v=c.slide=steer=rush=0
  }
- keys={};stickPad=null;t.next=0;fresh=true
+ keys={};stickPad=null;t.next=0;fresh=true;t.held=null
 }
 // Wedged between two half-timbered houses: back on the nearest street, facing the way to go.
 // Metres left along the marked route, or 0 when there is nothing to skip.
@@ -5521,14 +5671,35 @@ function tbSkip(t){
  travel('<b>'+(left/1000).toFixed(1).replace('.',',')+' km vorgespult</b>'+pick(['Drei Dörfer, zwei Traktoren, ein Lied im Radio.','Rechts Streuobst, links Streuobst.','Zweimal gegrüßt, einmal gehupt.']),()=>{if(tale!==tale_)return;if(tale&&tale.left!==null)tale.left-=secs;tbWarp(t,spot);t.car.v=9;t.guide=[];t.next=t.routeAt=0})
 }
 function tbRescue(t){
- if(!t.ready||t.foot)return;let c=t.car,way=[t.legFrom,...(t.guide||[])].filter(Boolean),done_=0;
+ if(!t.ready)return;
+ if(t.foot){let p=t.walker,s=tbGoal(t.db,p.x,p.z);Object.assign(p,{x:s.x,z:s.z,y:tbFloor(t.db,s.x,s.z,1e4)});t.camY=undefined;fresh=true;return void tbNote(t,'Zurück auf der Straße')}
+ let c=t.car,way=[t.legFrom,...(t.guide||[])].filter(Boolean),done_=0;
+ // Asked twice in the same spot: go further this time.
+ let again=t.rescued&&time-t.rescued.at<15&&hypot(c.x-t.rescued.x,c.z-t.rescued.z)<40,far=again?30:7;
+ t.rescued={x:c.x,z:c.z,at:time};t.held=null;
+ let clear=(x,z,a)=>hypot(x-c.x,z-c.z)>=far&&!tbBlocked(t.db,x,z,a)&&![...(t.parked||[]),...(t.traffic||[]).filter(q=>q.edge)].some(q=>hypot(q.x-x,q.z-z)<6);
  // With a marked route: a few metres on, facing the way it goes. That also gets the car out of a tight corner.
  for(let i=1;i<way.length&&i<12&&hypot(way[0].x-c.x,way[0].z-c.z)<60;i++){let a=way[i-1],b=way[i],l=hypot(b.x-a.x,b.z-a.z);if(l<.5)continue;let h=atan2(b.x-a.x,a.z-b.z);
-  for(let s=0;s<l;s+=1.5){let x=a.x+(b.x-a.x)*s/l,z=a.z+(b.z-a.z)*s/l;if((done_+=1.5)<9||hypot(x-c.x,z-c.z)<5||tbBlocked(t.db,x,z,h))continue;tbWarp(t,{x,z,a:h});return void tbNote(t,'Zurück auf der Straße')}}
- let s=tbFind(t.db,c.x,c.z);if(!s)return;
- let q=t.guide?.find(q=>hypot(q.x-s.x,q.z-s.z)>7)||t.goal,want=q?atan2(q.x-s.x,s.z-q.z):c.a;
- if(cos(angle(s.a-want))<0&&!tbBlocked(t.db,s.x,s.z,s.a+pi))s.a+=pi;
- tbWarp(t,s);tbNote(t,'Zurück auf der Straße')
+  for(let s=0;s<l;s+=1.5){let x=a.x+(b.x-a.x)*s/l,z=a.z+(b.z-a.z)*s/l;if((done_+=1.5)<(again?30:9)||!clear(x,z,h))continue;tbWarp(t,{x,z,a:h});return void tbNote(t,'Zurück auf der Straße')}}
+ let goal=t.guide?.find(q=>hypot(q.x-c.x,q.z-c.z)>12)||t.goal;
+ let face=s=>{let want=goal?atan2(goal.x-s.x,s.z-goal.z):c.a;if(!s.one&&cos(angle(s.a-want))<0)s.a+=pi;return s};
+ let spot=tbFind(t.db,c.x,c.z);if(spot){spot.one=spot.o?.one;face(spot);if(!clear(spot.x,spot.z,spot.a))spot=null}
+ if(!spot){let best=1e9,I=Math.floor(c.x/tbSize),J=Math.floor(c.z/tbSize);
+  for(let i=-6;i<=6;i++)for(let j=-6;j<=6;j++)for(let n of t.db.graph.cells.get(tbKey(I+i,J+j))||[]){let d=hypot(n.x-c.x,n.z-c.z);if(!n.main||d>=best)continue;
+   let e=n.e.find(e=>e.w>=5&&!e.rev&&clear(n.x,n.z,e.a));if(e){best=d;spot={x:n.x,z:n.z,a:e.a,one:e.one}}}
+  if(spot)face(spot)}
+ if(!spot)return;
+ tbWarp(t,spot);tbNote(t,'Zurück auf der Straße')
+}
+// Throttle down for seconds and nothing moves: the car is wedged, fetch it out unasked.
+function tbHeld(t,pushing){
+ let c=t.car;
+ if(t.foot){t.held=null;return}
+ if(!pushing){if(t.held&&time-t.held.last>1.2)t.held=null;return}
+ if(!t.held||hypot(c.x-t.held.x,c.z-t.held.z)>3)t.held={x:c.x,z:c.z,at:time};
+ t.held.last=time;
+ let stuck=time-t.held.at;
+ if(stuck>3.5)tbRescue(t);else if(stuck>1.5&&time>t.until)tbNote(t,'Festgefahren? Gleich geht’s zurück auf die Straße')
 }
 function tbNote(t,text){t.note=text;t.until=time+2.4;t.next=0}
 // The place the car is in, not the place the map is named after.
@@ -5539,12 +5710,12 @@ function tbMenu(t){
  openPanel(tbWhere(t),'W A S D · E ein- und aussteigen · M Karte · J Menü',[
   ['Weiter','Stadt erkunden',()=>{}],
   ...(tbLeft(t)>1300?[['Vorspulen','Kurz vor das Ziel springen · '+(tbLeft(t)/1000).toFixed(1).replace('.',',')+' km'+(touch?'':' · Taste T'),()=>tbSkip(t)]]:[]),
-  ...(tale?[['Auftrag: '+tale.name,taleText()+' · hier abbrechen',()=>taleEnd()]]:[['★ Neckar gegen Echaz',talesLeft(),()=>taleMenu()]]),
+  ...(tale?[['Auftrag: '+tale.name,taleText()+' · hier abbrechen',()=>taleEnd()]]:[['★ '+talesTitle(),talesLeft(),()=>taleMenu()]]),
   ['Karte','Tübingen bis Reutlingen, Straßen, Ziele'+(tale?'':' und Schnellreise'),()=>tbMap(t)],
   ['Regionalkarte','Tübingen, Reutlingen und die Alb',()=>regionMap()],
   ['Route nach Reutlingen','Über die B 28 · Wegführung '+(t.wish?'beenden':'einschalten'),()=>{t.wish=t.wish?null:tueGate;t.next=0}],
   [t.foot?'Einsteigen':'Aussteigen','Neben dem Auto oder im Stand',()=>tbUse(t)],
-  ...(t.foot?[]:[['Auto auf die Straße setzen',touch?'Wenn’s klemmt':'Wenn’s klemmt · Taste R',()=>tbRescue(t)]]),
+  [t.foot?'Zurück auf die Straße':'Auto auf die Straße setzen',touch?'Wenn’s klemmt':'Wenn’s klemmt · Taste R',()=>tbRescue(t)],
   ['Zur Neckarbrücke','Mit dem Auto neu starten',()=>tbWarp(t,{x:117,z:12,a:.035})],
   ['Grafik',qualityName(),()=>graphicsMenu()],['Grafikstil',albStyle.value?'Miami':'Alb',()=>setScenery(1-albStyle.value)],
   ...(tale?[]:[['Alb-Missionen','Aufträge und Überlandfahrten',()=>{exitTour();tourMenu()}],
@@ -5618,18 +5789,19 @@ function tbHud(t,p){
  }
  for(let q of t.traffic)if(q.edge){c.fillStyle=q.prey?'#ffd23c':'#4a4d5a';c.fillRect(q.x-3,q.z-3,q.prey?9:6,q.prey?9:6)}
  if(t.foot){c.fillStyle='#ff4389';c.fillRect(t.car.x-4,t.car.z-4,8,8)}
+ c.fillStyle='#c9ccd6';for(let q of t.parked||[])c.fillRect(q.x-3,q.z-3,6,6);
  c.restore();c.fillStyle='#fff';c.lineWidth=4;c.strokeStyle='#1f2233';c.beginPath();c.moveTo(130,112);c.lineTo(142,143);c.lineTo(130,138);c.lineTo(118,143);c.closePath();c.stroke();c.fill();
  let site=[...tbPOI,...db.places].reduce((a,b)=>hypot(a[1]-p.x,a[2]-p.z)<hypot(b[1]-p.x,b[2]-p.z)?a:b);
  {let w=tbWhere(t);$('routePlace').textContent=w+' · '+(street||(site[0]===w?'':site[0]))+(street||site[0]!==w?' · ':'')+Math.round(320+(p.y??tbLand(p.x,p.z)))+' m ü. M.'}
  let go=t.goal?Math.round(hypot(t.goal.x-p.x,t.goal.z-p.z)):0;
  $('routeGoal').textContent=tale?(tale.step.w==='tue'?taleText():'Über die B 28 nach Reutlingen')+(t.goal?' · '+go+' m':''):t.foot?street||site[0]:Math.round(abs(p.v)*3.6)+' km/h';
- $('routeInfo').textContent=time<t.until?t.note:(tbLeft(t)>1300?(touch?'☰ vorspulen':'T vorspulen')+(taleInfo()?' · '+taleInfo():touch?'':' · M Karte · J Menü'):taleInfo())||(t.foot?'Auto · '+Math.round(hypot(p.x-t.car.x,p.z-t.car.z))+' m':touch?'Karte antippen · ☰ Menü':'E aussteigen · M Karte · R Straße · J Menü');
+ $('routeInfo').textContent=time<t.until?t.note:(tbLeft(t)>1300?(touch?'☰ vorspulen':'T vorspulen')+(taleInfo()?' · '+taleInfo():touch?'':' · M Karte · J Menü'):taleInfo())||(t.foot?(n=>n?(touch?'Auto-Knopf':'E')+(n===t.car||t.parked.includes(n)?' · einsteigen':' · Auto klauen'):'Auto · '+Math.round(hypot(p.x-t.car.x,p.z-t.car.z))+' m')(tbCarAt(t)):touch?'Karte antippen · ☰ Menü':'E aussteigen · M Karte · R Straße · J Menü');
  if(time>messageUntil)$('msg').textContent=''
 }
 // A light column at the destination and the person who waits there.
 function tbTarget(t){
  let own=o=>{t.dispose.add(o);return o},g=t.mark=new T.Group();
- let ink=own(new T.MeshBasicMaterial({color:0xff3d99})),glow_=own(new T.MeshBasicMaterial({color:0xff4fa8,transparent:true,opacity:.2,depthWrite:false,side:T.DoubleSide}));
+ let ink=own(new T.MeshBasicMaterial({color:inkOf(0xff3d99)})),glow_=own(new T.MeshBasicMaterial({color:inkOf(0xff4fa8),transparent:true,opacity:.2,depthWrite:false,side:T.DoubleSide}));
  let ring=new T.Mesh(own(new T.TorusGeometry(3,.09,8,44)),ink);ring.rotation.x=pi/2;ring.position.y=.18;
  let shaft=new T.Mesh(own(new T.CylinderGeometry(2.9,2.9,9,32,1,true)),glow_);shaft.position.y=4.5;
  let tip=t.markTip=new T.Mesh(own(new T.ConeGeometry(.62,1.25,4)),ink);tip.rotation.x=pi;
@@ -5655,7 +5827,8 @@ function tbTick(t,dt,f,input,boost,brake){
  if(t.foot){
   let s=(boost?7.2:3.9)/max(1,hypot(f,input)),dx=(sin(yaw)*f+cos(yaw)*input)*s*dt,dz=(sin(yaw)*input-cos(yaw)*f)*s*dt;
   if(dx||dz)p.a+=angle(atan2(dx,-dz)-p.a)*(1-Math.exp(-dt*15));
-  let clear=(a,b)=>!tbHit(t.db,a,b,.32)&&(abs((a-c.x)*cos(c.a)+(b-c.z)*sin(c.a))>1.22||abs((a-c.x)*sin(c.a)-(b-c.z)*cos(c.a))>2.42);
+  let inside=(q,a,b)=>abs((a-q.x)*cos(q.a)+(b-q.z)*sin(q.a))<=1.22&&abs((a-q.x)*sin(q.a)-(b-q.z)*cos(q.a))<=2.42;
+  let clear=(a,b)=>!tbHit(t.db,a,b,.32)&&![c,...(t.parked||[])].some(q=>inside(q,a,b)&&!inside(q,p.x,p.z));
   let level=(a,b)=>{let h=tbFloor(t.db,a,b,p.y);return h<p.y+.9&&h>p.y-1.5&&!tbBar(t,p.x,p.z,a,b,p.y)};p.y??=tbLand(x,z);if(clear(x+dx,z)&&level(x+dx,z))p.x+=dx;if(clear(p.x,z+dz)&&level(p.x,z+dz))p.z+=dz;p.y=tbFloor(t.db,p.x,p.z,p.y)
  }else{
   c.braking=brake||f*c.v<0;
@@ -5668,13 +5841,13 @@ function tbTick(t,dt,f,input,boost,brake){
   // Gravel and grass slow the wheels down.
 
   let turn=steeringStep(c,input,dt,1,brake?.45:0,0,(c.v-before)/dt),a=c.a+turn;
-  let u=x+(sin(a)*c.v+cos(a)*c.slide)*dt,v=z+(sin(a)*c.slide-cos(a)*c.v)*dt,other=t.traffic.find(q=>q.edge&&!(q.pass>time)&&abs((q.y??c.y)-c.y)<2.6&&abs(q.x-u)<5.2&&abs(q.z-v)<5.2&&overlaps(c,u,v,a,q));
+  let u=x+(sin(a)*c.v+cos(a)*c.slide)*dt,v=z+(sin(a)*c.slide-cos(a)*c.v)*dt,other=[...t.traffic,...(t.parked||[])].find(q=>q.edge!==null&&!(q.pass>time)&&abs((q.y??c.y)-c.y)<2.6&&abs(q.x-u)<5.2&&abs(q.z-v)<5.2&&overlaps(c,u,v,a,q));
   if(other){
    let hard=abs(c.v-other.v*cos(angle(other.a-c.a)));
    if(time>(other.hitAt||0)){other.hitAt=time+.9;if(other.prey){if(hard>2.5)taleRam(t,other,hard)}else{other.stop=2.2;other.v=0;if(hard>3){taleHurt(hard);tbNote(t,pick(['„Ha no! Mei Kotflügel!“','„Typisch RT!“','„Rechts vor links, Herr Kollege!“']))}}
     if(hard>3){tone('sawtooth',70,.3,.2);crunch(hard)}}
    // The lighter argument gives way: shove the other car aside, never through a wall.
-   if(!other.prey){let push=dt*(1.5+abs(c.v)*.8),k=Math.sign(c.v||1),nx=(other.px||0)+sin(a)*k*push+(other.x-u)*dt*.8,nz=(other.pz||0)-cos(a)*k*push+(other.z-v)*dt*.8;if(hypot(nx,nz)<5&&!tbBlocked(t.db,other.x+nx-(other.px||0),other.z+nz-(other.pz||0),other.a)){other.px=nx;other.pz=nz}}
+   if(!other.prey){let push=dt*(1.5+abs(c.v)*.8),k=Math.sign(c.v||1),nx=(other.px||0)+sin(a)*k*push+(other.x-u)*dt*.8,nz=(other.pz||0)-cos(a)*k*push+(other.z-v)*dt*.8;if(other.edge===undefined){let ux=other.x+nx-(other.px||0),uz=other.z+nz-(other.pz||0);if(!tbBlocked(t.db,ux,uz,other.a)){other.x=ux;other.z=uz;other.o.position.x=ux;other.o.position.z=uz}}else if(hypot(nx,nz)<5&&!tbBlocked(t.db,other.x+nx-(other.px||0),other.z+nz-(other.pz||0),other.a)){other.px=nx;other.pz=nz}}
    // Slide apart instead of locking bumpers.
    let ox=u-other.x,oz=v-other.z,l=hypot(ox,oz)||1,sx=x+ox/l*dt*3,sz=z+oz/l*dt*3;if(!tbBlocked(t.db,sx,sz,c.a)){p.x=sx;p.z=sz}
    c.v*=other.prey?.9:hard>3?.45:1-dt*3;turn=c.yawRate=c.slide=0
@@ -5703,6 +5876,7 @@ function tbFrame(t,dt){
  let input=clamp(+down('KeyD','ArrowRight')-down('KeyA','ArrowLeft')+(stickPad?.x||0)+(g?.axes[0]||0),-1,1);
  for(let left=dt;left>0&&trip===t&&!crossing;){let step=min(left,1/90);tbTick(t,step,f,input,down('ShiftLeft','ShiftRight')||g?.buttons[1]?.pressed,down('Space')||g?.buttons[0]?.pressed);left-=step}
  if(trip!==t)return;
+ c=t.car;tbHeld(t,!t.foot&&abs(f)>.5&&!down('Space'));p=t.foot?t.walker:c;
  tbStream(t,p.x,p.z);tbLife(t,p,dt);tbCars(t,p,dt);tbAim(t,p);taleTick('tue',p,!t.foot,dt);if(trip!==t)return;talkStep();
  if(!t.foot&&hypot(c.x-tueGate.x,c.z-tueGate.z)<11&&abs(angle(c.a-tueGate.a))<1&&c.v>2)leaveTue();
  let py=p.y??=tbLand(p.x,p.z);if(!lite)tbPuddles(t,p.x,p.z);tbGrass(t,p.x,p.z);t.amber.color.setHex(time%1.1<.55?0xffa020:0x3a2408);if(t.wish&&hypot(p.x-t.wish.x,p.z-t.wish.z)<25)t.wish=null;
@@ -5756,14 +5930,14 @@ function exitStep(){
 }
 function leaveTue(){
  if(crossing)return;
- travel('<b>REUTLINGEN</b>'+(book.vivid||litCount()>=quarters.length?'Kreisstadt in Neon':'Kreisstadt. Noch etwas beige.'),()=>{let v=clamp(ride.v,10,20);exitTour();enterTown(exits[0],v)})
+ travel('<b>REUTLINGEN</b>'+(albStyle.value?'Kreisstadt am Fuß der Achalm':book.vivid||litCount()>=quarters.length?'Kreisstadt in Neon':'Kreisstadt. Noch etwas beige.'),()=>{let v=clamp(ride.v,10,20),took=trip.car.src;exitTour();if(took){took.ai=false;ride=took;player.o.visible=false}enterTown(exits[0],v)})
 }
 // From anywhere to the gate between Reutlingen and the countryside, heading west.
 function tueDrive(v=12){travel('<b>B 28 · Richtung Tübingen</b>Betzingen, Kirchentellinsfurt, Lustnau.',async()=>{if(trip)exitTour();tueFrom={v};await startTour(-1)})}
 function arriveTour(r){
  let v=r.v;
  if(r.goal===9)travel('<b>TÜBINGEN</b>Universitätsstadt · 320 m ü. M.',async()=>{exitTour();await startTour(-1);if(trip?.ready)trip.car.v=min(12,v)});
- else travel('<b>REUTLINGEN</b>'+(book.vivid||litCount()>=quarters.length?'Kreisstadt in Neon':'Kreisstadt. Noch etwas beige.'),()=>{let e=exits[r.dir<0?0:1];exitTour();enterTown(e,min(13,v))})
+ else travel('<b>REUTLINGEN</b>'+(albStyle.value?'Kreisstadt am Fuß der Achalm':book.vivid||litCount()>=quarters.length?'Kreisstadt in Neon':'Kreisstadt. Noch etwas beige.'),()=>{let e=exits[r.dir<0?0:1];exitTour();enterTown(e,min(13,v))})
 }
 function enterTown(e,v){
  if(!ride){ride=first;player.o.visible=false}
@@ -5810,7 +5984,7 @@ const lifeRate=()=>1+min(5,lifeBook().streak)*.1;
 function lifeMenu(){
  let L=lifeBook(),day=weekdays[L.day%7];
  openPanel('Ein ganz normaler Tag',day+', '+clockText(L.min)+' Uhr · Brav seit '+L.streak+' Tagen'+(L.streak?' · Lohn +'+Math.round((lifeRate()-1)*100)+' %':'')+'. Wer sich an die Regeln hält, sieht die Polizei nur von hinten.',[
-  [L.on?'Weiterleben':L.day>1||L.step?'Den Alltag fortsetzen':'In den Alltag starten','Arbeit, Vesper, Feierabend · Karles krumme Touren unterbrechen nur',lifeStart],
+  [L.on?'Weiterleben':L.day>1||L.step?'Den Alltag fortsetzen':'In den Alltag starten','Arbeit, Vesper, Feierabend · '+(albStyle.value?'Omas':'Karles')+' krumme Touren unterbrechen nur',lifeStart],
   ...trades_.map((t,i)=>[(L.job===i?'✓ ':'')+'Beruf: '+t[0],t[1],()=>{L.job=i;if(job?.life)job.stops=null;save();lifeMenu()}]),
   ...(L.on?[['Heute frei nehmen','Alltag anhalten. Er wartet, bis du wieder willst',lifeStop]]:[]),['Weiter','',()=>{}]])
 }
@@ -5885,10 +6059,10 @@ function lifeIncident(J){
  openPanel(name,note,[[yes,info,()=>{J.now={text,goal:goal(),say,pay,detour:true};J.goal=J.now.goal;J.due=null;J.aim()}],['Koi Zeit','Weiter im Plan',()=>{}]])
 }
 function karleCalls(J){
- if(!quietFor(J))return;let c=chapters[book.story||0],done=talesDone(),i=tales.findIndex((_,k)=>!done.includes(k)),L=lifeBook();
- openPanel('Karle am Telefon','„I hätt do was. Schnell verdient, bloß … koi Quittung.“',[
+ if(!quietFor(J))return;let c=chapters[saga().story||0],done=talesDone(),i=tales.findIndex((_,k)=>!done.includes(k)),L=lifeBook();
+ openPanel(giver()+' am Telefon','„I hätt do was. Schnell verdient, bloß … koi Quittung.“',[
   ...(c?[['„Bin dabei“ · '+c.name,'Nicht legal, mit Polizei ist zu rechnen',()=>{endJob();storyCall()}]]:i>=0?[['„Bin dabei“ · '+tales[i].name,'Nicht legal · '+tales[i].pay+' DM',()=>{endJob();taleStart(i)}]]:[['„Bin dabei“ · Express','Nicht ganz legal · 900 DM',()=>{endJob();taleStart(-1)}]]),
-  ['„Noi, i han an Beruf“','Ehrlich bleiben · 60 DM von Oma',()=>{earn(60,'Oma isch stolz');say(ride||player,'Heut net, Karle.',2.4,1.9)}]])
+  ['„Noi, i han an Beruf“','Ehrlich bleiben · 60 DM von Oma',()=>{earn(60,'Oma isch stolz');say(ride||player,'Heut net, '+giver()+'.',2.4,1.9)}]])
 }
 function lifeSleep(){
  let L=lifeBook(),day=weekdays[L.day%7],good=L.clean,rent=min(book.cash,90),had=L.earned;L.streak=good?L.streak+1:0;book.cash-=rent;
@@ -5897,7 +6071,7 @@ function lifeSleep(){
  travel('<b>'+day+' geschafft</b>'+had+' DM verdient, '+rent+' DM Miete und Vesper.<br>'+(good?'Kein Punkt in Flensburg. Brav seit '+L.streak+(L.streak===1?' Tag.':' Tagen.'):'Morgen aber wieder ordentlich.'),async()=>{applyMood(0);nightGoal=0;await new Promise(r=>setTimeout(r,2600));if(job?.life){lifeNext();toast(weekdays[L.day%7]+'. Guten Morgen!')}})
 }
 // ---- Neckar gegen Echaz: eleven chapters and an endless courier service ----
-const mk=[-204,-178],tales=[
+let mk=[-204,-178],tales=[
 {name:'Omas Spätzlesbrett',pay:2400,note:'Ein Brett, zwanzig Jahre verliehen',start:['Oma|1966 han i mei Spätzlesbrett nach Tübinga verliehe. ZWANZIG Johr!','Karle|D’ Tübinger Stroß naus, Bua, dann emmer d’ B 28 lang.'],steps:[
  {w:'tue',at:mk,foot:true,who:'Frau Häberle',text:'Spätzlesbrett am Tübinger Marktplatz holen',say:['Frau Häberle|I han’s bewacht. Die hen KÄS druff g’schnitta. Mit am Buttermesser!','Du|Und was machen Sie in Tübingen?','Frau Häberle|Kontrolle. Hier fegt koiner. Hier wird drüber g’schwätzt.']},
  {w:'rt',at:[39,20],who:'Oma',text:'Brett zu Oma auf den Reutlinger Marktplatz',say:['Oma|Mei Brettle! Und wer isch „Klärle & Hölderlin 1967“ in dem Herzle do?']}],done:['Karle|Oma?','Oma|Koi Kommentar.']},
@@ -5940,22 +6114,43 @@ const mk=[-204,-178],tales=[
  {w:'rt',at:[39,20],who:'Oma',stars:3,text:'Mit drei Sternen zum Marktplatz: Strom einschalten',say:['Oma|Drucksch du oder druck i? I DRUCK.']}],
  done:['Karle|Vom Neckar bis zur Echaz, Bua. Älles leuchtet.','Frau Häberle|Schee. Ond wer wechselt d’ Birna?','Oma|Morga isch Montag. Do goht mr schaffa.'],end(){party2(40);for(let q of people)if(dist(q,me())<70)q.dance=time+25}}];
 
-const parcels=[['eine Kiste Radler','Dr. h. c. Bröckle'],['einen Sack Spätzlemehl','die Mensa'],['fünf Meter Hefezopf','das Finanzamt'],['eine gebrauchte Doktorarbeit','Tante Klärle'],['zwei Eimer Neonfarbe','einen Herrn in Beige'],['einen Kuckuck ohne Uhr','die Volkshochschule']];
+let parcels=[['eine Kiste Radler','Dr. h. c. Bröckle'],['einen Sack Spätzlemehl','die Mensa'],['fünf Meter Hefezopf','das Finanzamt'],['eine gebrauchte Doktorarbeit','Tante Klärle'],['zwei Eimer Neonfarbe','einen Herrn in Beige'],['einen Kuckuck ohne Uhr','die Volkshochschule']];
 function courier(){
  let [what,who]=pick(parcels),town=trip?.town?'tue':'rt',poi=pick([...tbPOI.slice(1,8),...tbPOI.slice(8),...tbPOI.slice(8)]),n=()=>{let c;for(let i=0;i<60;i++){c=pick(corners);if(!wallHit(c.x,c.z,2.2)&&hypot(c.x-421,c.z-930)>250)break}return [c.x,c.z]};
  let tue={w:'tue',at:poi.slice(1)},rt={w:'rt',at:n()},a=town==='tue'?tue:rt,b=town==='tue'?rt:tue;
- return {name:'Neckar-Echaz-Express',pay:900,bonus:true,start:['Karle|Hol '+what+' ab ond bring’s an '+who+'. Frag net.'],steps:[{...a,text:'Abholen: '+(a===tue?poi[0]:'Kunde in Reutlingen'),say:['Du|'+what[0].toUpperCase()+what.slice(1)+'. Natürlich.']},{...b,secs:Math.round((200+hypot(tueGate.x-poi[1],tueGate.z-poi[2])*.065)/10)*10,load:true,text:'Liefern: '+(b===tue?poi[0]:who+' in Reutlingen'),say:['Karle|A’komma! '+pick(['Trinkgeld gibt’s in Briefmarka.','Sie hen g’winkt. Mit ällem.','Er hot glei no was b’stellt.'])]}],done:[]}
+ return {name:'Neckar-Echaz-Express',pay:900,bonus:true,start:[giver()+'|Hol '+what+' ab ond bring’s an '+who+'. Frag net.'],steps:[{...a,text:'Abholen: '+(a===tue?poi[0]:'Kunde in Reutlingen'),say:['Du|'+what[0].toUpperCase()+what.slice(1)+'. Natürlich.']},{...b,secs:Math.round((200+hypot(tueGate.x-poi[1],tueGate.z-poi[2])*.065)/10)*10,load:true,text:'Liefern: '+(b===tue?poi[0]:who+' in Reutlingen'),say:[giver()+'|A’komma! '+pick(['Trinkgeld gibt’s in Briefmarka.','Sie hen g’winkt. Mit ällem.','Er hot glei no was b’stellt.'])]}],done:[]}
 }
+// Errands across the region for the Alb scenery.
+const albTales=[
+{name:'Linsen für die Mensa',pay:2600,note:'Obstwiese · Tübingen, Universität',start:['Oma|D’ Studenta kriaget Linsa aus d’r Dos. AUS D’R DOS! Do muss mr helfa.'],steps:[
+ {w:'rt',at:[560,-90],who:'Rösle',text:'Alblinsen auf der Obstwiese laden',say:['Rösle|Fuffzig Kilo. Handverlesa. Vom Jakob, also zähl liaber noch.']},
+ {w:'tue',at:[350,-760],load:true,text:'Linsen heil zur Universität bringen',say:['Die Professorin|Echte Alblinsen! Ich sage die Vorlesung ab. Aus wissenschaftlichen Gründen.']}],done:['Oma|Ond hen se Spätzle derzu g’macht?','Du|Nudla.','Oma|… I fahr morga selber na.']},
+{name:'Wolle für die Tracht',pay:3400,note:'Betzingen, Wannweil, Kusterdingen',start:['Schäfer Gottlob|G’schora isch. Jetzt muss d’ Woll onter d’ Leut, bevor se d’ Schof z’rück wellet.'],steps:[
+ {w:'rt',at:[560,-90],who:'Schäfer Gottlob',text:'Schafwolle auf der Obstwiese laden',say:['Schäfer Gottlob|Net draufhocka. Du schlofsch sofort ei.']},
+ {w:'tue',secs:900,load:true,text:'Wolle in den Dörfern verteilen',list:[[8974,1876,'Betzingen|Für d’ Tracht! Rote Strümpf brauchet Charakter. Ond Woll.'],[7197,488,'Wannweil|I strick meim Mo en Pullover. Er woiß no nix von seim Glück.'],[4660,-345,'Kusterdingen|Uff de Härta zieht’s. Do nemm i glei zwoi Ballen.']]}],done:['Schäfer Gottlob|Älles weg? No kann i jo wieder schera.']},
+{name:'Der gestohlene Grenzstein',pay:4800,note:'Tübingen · 200 Kilo Heimatgeschichte',start:['Oma|Onser Grenzstein isch weg! D’r Tübinger mit em rota Jackett hot en eig’lada. Als „Leihgabe“!'],steps:[
+ {w:'tue',at:[-110,400],text:'Den Steindieb am Hauptbahnhof stellen',say:['Der Tübinger|Ein Findling! Ich habe ihn gefunden! Das steckt doch schon im Wort!']},
+ {w:'tue',prey:3,plate:'LEIHGABE',text:'Den Steindieb dreimal antippen',quips:['„Das ist angewandte Heimatkunde!“','„Vorsicht, der Stein ist von 1756!“','„Ich wollte ihn nur zitieren!“'],say:['Der Tübinger|Gut, gut! Nehmen Sie ihn! Er hat ohnehin die Stoßdämpfer ruiniert.']},
+ {w:'rt',at:[560,-90],who:'Schäfer Gottlob',load:true,text:'Grenzstein zur Obstwiese bringen',say:['Schäfer Gottlob|Do na. … Noi, zwoi Meter weiter nüber. Merkt koiner.']}],done:['Oma|So wird Reutlinga jed’s Johr a bissle größer.']},
+{name:'Most mit Vorfahrt',pay:6200,note:'Vier Dörfer und ein Fest am Neckar',start:['Rösle|Am Neckar isch Fescht, ond die hen bloß Sekt. SEKT! Mir müsset schnell sei.'],steps:[
+ {w:'rt',at:[250,-150],who:'Rösle',text:'Mostfässer an der Mosterei laden',say:['Rösle|Vier Fässla. Des kloine isch für di. Aber erscht, wenn d’ Handbrems zoga isch.']},
+ {w:'tue',secs:960,load:true,text:'Most in den Dörfern abliefern',list:[[8974,1876,'Betzingen|Stell’s en Schatta. Mi au.'],[6780,-1500,'Kirchentellinsfurt|Bis mr des Ortsschild g’lesa hot, isch d’r Moscht warm. Schnell her!'],[2159,-1318,'Lustnau|Mir probieret bloß. Mit am Eimer.']]},
+ {w:'tue',at:[114,8],load:true,text:'Das letzte Fass zur Neckarbrücke',say:['Der Tübinger|Säurebetont, trüb, ehrlich. Ich bin gerührt. Haben Sie mehr?']}],done:['Rösle|Se hen g’songa? Tübinger? No war’s d’r Achtziger.','Oma|Dafür krieget se nächschts Johr ihren Grenzstein. Als Leihgabe.']}];
+// Two campaigns, one engine. Each scenery keeps its own progress; Miami uses the fields older saves already have.
+const sagas=[{chapters,acts,asks,openers,news,calls,told,tales,parcels,spots},{chapters:albChapters,acts:albActs,asks:albAsks,openers:{},news:albNews,calls:albCalls,told:albTold,tales:albTales,parcels:albParcels,spots:albSpots}];
+function pickSaga(){({chapters,acts,asks,openers,news,calls,told,tales,parcels,spots}=sagas[albStyle.value]);newsFor=-1;quiet=0;dressHero();let alb=albStyle.value;underglow.color.setHex(alb?0xff9a4a:0xff2f9a);for(let m of flames)m.material.color.setHex(alb?0xff8a2a:0xff4fb0).multiplyScalar(2.6);for(let l of roaming)if(l.userData.spot)l.color.setHex(alb?0xffb566:l.userData.spot[3]);taskDeck=[];tasks=albStyle.value?[13,14,15].map(i=>({i,got:0,done:0})):tasks.map(t=>t.i>12?newTask():t)}
+const talesTitle=()=>albStyle.value?'Zwischen Alb und Neckar':'Neckar gegen Echaz';
+pickSaga();
 let tale=null;
-const talesDone=()=>book.tales?.done||[],talesLeft=()=>{let n=talesDone().length;return n>=tales.length?'Alle '+tales.length+' Kapitel geschafft · Express-Fahrten':'Aufträge zwischen Reutlingen und Tübingen · '+n+' von '+tales.length};
+const talesDone=()=>saga().tales?.done||[],talesLeft=()=>{let n=talesDone().length;return n>=tales.length?'Alle '+tales.length+' Kapitel geschafft · Express-Fahrten':'Aufträge zwischen Reutlingen und Tübingen · '+n+' von '+tales.length};
 function taleMenu(){
  let done=talesDone(),open=tales.findIndex((_,i)=>!done.includes(i));
- openPanel('Neckar gegen Echaz','Zwei Städte, die Dörfer dazwischen, eine alte Rechnung. Nichts davon ist legal.',[...tales.map((c,i)=>{let locked=open>=0&&i>open,at=book.tales?.at;return [(done.includes(i)?'✓ ':locked?'🔒 ':'★ ')+(i+1)+' · '+c.name,locked?'Erst Kapitel '+(open+1)+' abschließen':c.note+' · '+c.pay+' DM'+(at&&at[0]===i&&at[1]?' · weiter ab Abschnitt '+(at[1]+1):''),()=>locked?taleMenu():taleStart(i)]}),
+ openPanel(talesTitle(),albStyle.value?'Linsen, Wolle, Most und ein Stein. Fast alles davon ist erlaubt.':'Zwei Städte, die Dörfer dazwischen, eine alte Rechnung. Nichts davon ist legal.',[...tales.map((c,i)=>{let locked=open>=0&&i>open,at=saga().tales?.at;return [(done.includes(i)?'✓ ':locked?'🔒 ':'★ ')+(i+1)+' · '+c.name,locked?'Erst Kapitel '+(open+1)+' abschließen':c.note+' · '+c.pay+' DM'+(at&&at[0]===i&&at[1]?' · weiter ab Abschnitt '+(at[1]+1):''),()=>locked?taleMenu():taleStart(i)]}),
  ['Neckar-Echaz-Express','Zufällige Fracht in die andere Stadt · 900 DM plus Zeitbonus',()=>taleStart(-1)]])
 }
 function taleStart(i){
  if(busy())return;if(wanted&&!trip)return void toast('Erst die Polizei loswerden.');
- let c=i<0?courier():tales[i],k=i>=0&&book.tales?.at?.[0]===i?min(book.tales.at[1],c.steps.length-1):0;
+ let c=i<0?courier():tales[i],k=i>=0&&saga().tales?.at?.[0]===i?min(saga().tales.at[1],c.steps.length-1):0;
  // Resume before a chase or with the load on board: go back to the step that begins it.
  while(k>0&&(c.steps[k].prey||c.steps[k].load||c.steps[k].secs&&!c.steps[k].list))k--;
  tale={...c,i,k,step:null,load:100,left:null};
@@ -5966,7 +6161,7 @@ function taleText(){let s=tale?.step;if(!s)return '';return !trip&&s.w==='tue'?'
 function taleInfo(){if(!tale)return '';let s=tale.step,a=[];if(tale.left!==null)a.push('Noch '+Math.ceil(tale.left)+' s');if(s.hush)a.push(tale.seen?'aufgefallen':'unauffällig: +1200 DM');if(s.load)a.push('Ladung '+Math.ceil(tale.load)+' %');if(s.foot&&trip?.town&&!trip.foot&&s.w==='tue')a.push((touch?'EIN AUS':'E')+' · aussteigen und hingehen');return a.join(' · ')}
 function taleBegin(){
  let s=tale.step=tale.steps[tale.k];tale.left=s.secs??null;tale.hits=0;if(s.load&&!tale.steps[tale.k-1]?.load)tale.load=100;tale.rest=s.list?.map(q=>q.slice());s.spot=null;s.hot=false;tale.seen=false;
- if(tale.i>=0){(book.tales||={}).at=[tale.i,tale.k];save()}
+ if(tale.i>=0){(saga().tales||={}).at=[tale.i,tale.k];save()}
  taleCargo(s.load&&s.cargo);taleWho();
  if(!trip)tale.job.aim();else if(trip.town){trip.goal=null;trip.next=0;if(s.prey)talePrey(trip)}
 }
@@ -5982,7 +6177,7 @@ function taleSpot(s,p){
 function taleWho(){
  let g=tale?.guest;if(g){g.o.visible=false;if(g.o.parent!==scene)scene.add(g.o);if(tale)tale.guest=null}
  let s=tale?.step;if(!s?.who||(s.w==='tue')!==!!trip?.town||trip&&!trip.town||trip?.town&&!trip.db)return;
- let c=cast[s.who];if(!c)return;let q=taleSpot(s,me()),y=trip?tbLand:ground,blocked=(x,z)=>trip?tbHit(trip.db,x,z,.4):wallHit(x,z,.5);
+ let c=castLook[s.who]&&actor(s.who);if(!c)return;let q=taleSpot(s,me()),y=trip?tbLand:ground,blocked=(x,z)=>trip?tbHit(trip.db,x,z,.4):wallHit(x,z,.5);
  for(let k=0;k<16;k++){let r=s.foot?1.5:4.4,a=k*.393,x=q.x+r*sin(a),z=q.z-r*cos(a);if(blocked(x,z)&&k<15)continue;Object.assign(c,{x,z,a:a+pi,speed:0});break}
  (trip?.stage||scene).add(c.o);c.o.visible=true;c.o.traverse(o=>o.layers.enable(2));tale.guest=c;tale.guestY=y
 }
@@ -5998,17 +6193,17 @@ function talePrey(t){
  q.prey=true;q.path=null;let c=t.car,n=tbNode(t.db,c.x+sin(c.a)*45,c.z-cos(c.a)*45);
  if(n){let e=n.e.reduce((a,b)=>b.w>a.w?b:a);Object.assign(q,{from:n,edge:e,s:0,a:e.a,v:4,stop:0,px:0,pz:0,shownX:0,shownZ:0,pass:0});tbOnEdge(q,1)}
  // The sign he stole, bolted to the roof.
- let m=sign('ÖSTERBERG OST','#f6c433','#1d1a16'),b=new T.Mesh(cube,m);b.scale.set(2,.5,.06);b.position.set(0,carRoof(q)+.36,.2);q.o.add(b);t.dispose.add(m);t.dispose.add(m.map);q.plate=b
+ let m=sign(tale.step.plate||'ÖSTERBERG OST','#f6c433','#1d1a16'),b=new T.Mesh(cube,m);b.scale.set(2,.5,.06);b.position.set(0,carRoof(q)+.36,.2);q.o.add(b);t.dispose.add(m);t.dispose.add(m.map);q.plate=b
 }
 function preyFree(t){let q=t?.prey;if(q){q.prey=false;q.path=null;q.plate?.removeFromParent();t.prey=null}}
 function taleRam(t,q,hard){
- if(!tale?.step.prey)return;tale.hits++;q.v=14;q.path=null;tbNote(t,pick(['„Das ist kein Diskurs!“','„Mein Kotflügel hat Abitur!“','„Ich verlange ein Kolloquium!“','„Einspruch, Hohes Blech!“']));
+ if(!tale?.step.prey)return;tale.hits++;q.v=14;q.path=null;tbNote(t,pick(tale.step.quips||['„Das ist kein Diskurs!“','„Mein Kotflügel hat Abitur!“','„Ich verlange ein Kolloquium!“','„Einspruch, Hohes Blech!“']));
  tone('triangle',620+tale.hits*120,.25,.18);if(tale.hits>=tale.step.prey){preyFree(t);taleNext()}
 }
 function taleHurt(v){if(!tale?.step?.load)return;tale.load=max(0,tale.load-clamp(v*.75,2,13));if(trip?.town)tbNote(trip,'Rums! Ladung '+Math.ceil(tale.load)+' %');else toast('Rums! Ladung '+Math.ceil(tale.load)+' %');if(!tale.load)taleFail(tale.cargo?'Der Kahn isch jetzt a Puzzle.':'Des war amol a Lieferung.')}
 function taleTick(world,p,driving,dt){
  if(!tale||crossing)return;let s=tale.step;
- if(tale.left!==null&&!(s.local&&s.w!==world)){tale.left-=dt;if(tale.left<=0)return taleFail('Zu spät. Karle hot aufg’legt.')}
+ if(tale.left!==null&&!(s.local&&s.w!==world)){tale.left-=dt;if(tale.left<=0)return taleFail(albStyle.value?'Zu spät. D’r Kaffee isch kalt.':'Zu spät. Karle hot aufg’legt.')}
  if(world==='rt'){tale.job.text=taleText()+(taleInfo()?' · '+taleInfo():'')}
  if(world==='rt'){
   // The police have been told; they have to be shaken off before the goods change hands.
@@ -6028,11 +6223,11 @@ function taleNext(){
  tone('triangle',784,.2,.15);tone('triangle',1047,.2,.2,.1);
  if(++tale.k<tale.steps.length)return taleBegin();
  let c=tale,pay=c.pay+(c.bonus?Math.round(max(0,left)*4*c.load/100):s.load?Math.round(c.load*12):0)+(s.hush&&!c.seen?1200:0);
- if(c.i>=0){let b=book.tales||={};if(!(b.done||=[]).includes(c.i))b.done.push(c.i);delete b.at}
- let more=lines.slice();taleEnd();let had=book.cash;earn(pay,c.name);if(!trip)messageUntil=0,card(c.i<0?'Zugestellt':'Neckar gegen Echaz · '+(c.i+1)+' von '+tales.length,c.name,'+'+(book.cash-had)+' DM');
+ if(c.i>=0){let b=saga().tales||={};if(!(b.done||=[]).includes(c.i))b.done.push(c.i);delete b.at}
+ let more=lines.slice();taleEnd();let had=book.cash;earn(pay,c.name);if(!trip)messageUntil=0,card(c.i<0?'Zugestellt':talesTitle()+' · '+(c.i+1)+' von '+tales.length,c.name,'+'+(book.cash-had)+' DM');
  lines=[...more,...(c.done||[]).map(t=>t.split('|'))];lineUntil=0;if(!trip)c.end?.()
 }
-function taleFail(why){taleEnd();talk('Karle|'+why);toast(why+' · Noch mal: '+(touch?'📱':'J')+' · Neckar gegen Echaz')}
+function taleFail(why){taleEnd();talk(giver()+'|'+why);toast(why+' · Noch mal: '+(touch?'📱':'J')+' · '+talesTitle())}
 function taleClear(){if(!tale)return;taleCargo();let t=tale;tale.step=null;taleWho();if(t.guest){t.guest.o.visible=false}preyFree(trip);if(trip?.town){trip.goal=null;trip.next=0}tale=null}
 function taleEnd(){if(job?.tale)endJob();else taleClear()}
 // ---- The region on one sheet: true positions, the road as driven in the game ----
@@ -6078,8 +6273,12 @@ const tours=[
  ['Freie Fahrt · Albaufstieg','Durchs Echaztal über Honau zum Schloss.',4,[0],0,0],
  ['Die Schlosspost','In Tübingen Briefe abholen, in Reutlingen und am Schloss zustellen.',4,[9,4,0],3200,0],
  ['Letzter Stocherkahn','Vom Schloss über Pfullingen zur Neckarbrücke, in 165 s. Nutze Turbo.',0,[3,9],4100,165],
- ['Mutscheln für Honau','Ab Tübingen über Unterhausen nach Honau. Sanft bremsen, rechts bleiben.',9,[2,1],3600,0]
+ ['Mutscheln für Honau','Ab Tübingen über Unterhausen nach Honau. Sanft bremsen, rechts bleiben.',9,[2,1],3600,0],
+ ['Milch von der Alb','Frisch vom Lichtenstein über Honau und Pfullingen in die Stadt, in 125 s.',0,[1,3,4],3400,125,{alb:true,fail:'Die Milch ist jetzt Joghurt.'}],
+ ['Linsen die Steige hinab','Ein Anhänger voll Alblinsen für Unterhausen und Reutlingen. Sanft bremsen, rechts bleiben.',0,[2,4],3800,0,{alb:true,load:true,fail:'Die Linsen rollen jetzt allein nach Honau.'}],
+ ['Der Brotbote','Holzofenbrot nach Pfullingen, Unterhausen, Honau und hinauf zum Schloss.',4,[3,2,1,0],3900,0,{alb:true,round:'Brotbote'}]
 ];
+const fragile=r=>r.mode===4||!!tours[r.mode][6]?.load;
 // The B 28 between the towns is an expressway: two lanes each way, a green median and guard rails, no level crossings.
 const ease=(a,b,s)=>{let t=clamp((s-a)/(b-a),0,1);return t*t*(3-2*t)},express=s=>ease(178,282,s)*(1-ease(2196,2300,s));
 const roadLane=(s,fast)=>{let e=express(s);return 1.95+((fast?3.9:7.5)-1.95)*e};
@@ -6119,7 +6318,7 @@ function tourMenu(){
  if(trip)return tourPause();
  if(busy()||wanted){if(wanted)toast('Erst die Fahndung loswerden.');return}
  openPanel('Tübingen & Alb','Selbst hinfahren: in Reutlingen über die Tübinger Straße hinaus. Oder hier direkt starten.',
- [['★ Neckar gegen Echaz',talesLeft(),taleMenu],['Regionalkarte','Tübingen, Reutlingen und die Alb',regionMap],['Tübingen · Stadt erkunden','Frei fahren und zu Fuß, bis nach Reutlingen · Karte und Schnellreise',()=>startTour(-1)],...tours.map(([name,desc,start,goals,pay],i)=>[name+(book.tours?.[i]?' ✓':''),desc+(pay?' · '+pay+' DM':''),()=>i?startTour(i):tueDrive()])])
+ [['★ '+talesTitle(),talesLeft(),taleMenu],['Regionalkarte','Tübingen, Reutlingen und die Alb',regionMap],['Tübingen · Stadt erkunden','Frei fahren und zu Fuß, bis nach Reutlingen · Karte und Schnellreise',()=>startTour(-1)],...tours.map(([name,desc,start,goals,pay],i)=>[name+(book.tours?.[i]?' ✓':''),desc+(pay?' · '+pay+' DM':''),()=>i?startTour(i):tueDrive()]).filter((_,i)=>albStyle.value||!tours[i][6]?.alb)])
 }
 function tourPause(){
  let r=trip;
@@ -6168,7 +6367,7 @@ function exitTour(){
  r.oldLights.forEach((v,i)=>airLights[i].copy(v));drab.on.value=r.oldDrab;
  ride=r.oldRide;cockpit=r.oldCockpit;time=clock.value=r.oldTime;steer=r.oldSteer;rush=r.oldRush;pitch=r.oldPitch;
  r.src.o.visible=r.wasVisible;r.src.o.position.set(r.src.x,0,r.src.z);sync(r.src);springWheels(r.src);
- for(let q of r.town&&r.traffic||[])sync(q.src);lineUntil-=lag;messageUntil-=lag;
+ for(let q of r.town?[...(r.traffic||[]),...(r.parked||[]),r.car]:[])if(q?.src){q.o.rotation.set(0,0,0);q.src.driver=q.driver??q.src.driver;sync(q.src)}lineUntil-=lag;messageUntil-=lag;
  trip=null;keys={};fresh=true;lastSectorX=probeX=Infinity;shadows(me().x,me().z);
  document.body.classList.remove('onTour');$('routeUI').hidden=true;nextUI=-1;faceIndex=6;mix()
 }
@@ -6559,9 +6758,9 @@ function tourTick(r,dt,f,input,boost,brake){
  let spec=tours[r.mode],left=(roadStops[r.goal][0]-r.s)*d;
  // Free drives run straight into the town they lead to.
  if(r.mode<2&&(r.goal===9||r.goal===4)){if(left<(r.goal===9?44:110))arriveTour(r);return}
- if((spec[5]&&r.elapsed>spec[5])||(r.mode===4&&!r.load)){r.done=true;r.failed=true;return}
+ if((spec[5]&&r.elapsed>spec[5])||(fragile(r)&&!r.load)){r.done=true;r.failed=true;return}
  if(left<=0&&r.v>0){
- if(r.mode===4&&r.v>12){r.load=max(0,r.load-55);tourMessage(r,'Harte Landung · Ladung beschädigt');if(!r.load){r.failed=r.done=true;return}}
+ if(fragile(r)&&r.v>12){r.load=max(0,r.load-55);tourMessage(r,'Harte Landung · Ladung beschädigt');if(!r.load){r.failed=r.done=true;return}}
  if(r.mode===3&&r.v>17)r.elapsed+=10;
  r.s=roadStops[r.goal][0];r.v=c.v=0
 }
@@ -6581,7 +6780,7 @@ function tourHUD(r){
  $('routeGoal').textContent=(r.done?r.failed?'Auftrag verpasst':'Ziel erreicht':name+' · '+(distance>=1000?(distance/1000).toFixed(1)+' km':distance+' m'));
  if(time>messageUntil)$('msg').textContent='';
  $('routeBar').style.width=100*clamp(1-distance/max(1,abs(s-r.start)),0,1)+'%';
- $('routeInfo').textContent=r.elapsed<r.until?r.note:taleInfo()?taleInfo():r.mode<2&&r.goal!==0?(touch?'☰ Ziel ändern':'WASD · Shift Turbo · M Karte · J Ziel ändern'):distance<120?'Bremsen · am Ziel anhalten':spec[5]?'Noch '+Math.ceil(spec[5]-r.elapsed)+' s':r.mode===4?'Ladung '+r.load+' %':r.mode===2?'Schlosspost · Etappe '+(r.leg+1)+'/3':touch?'☰ Reiseoptionen':'WASD · Shift Turbo · J Reiseoptionen'
+ $('routeInfo').textContent=r.elapsed<r.until?r.note:taleInfo()?taleInfo():r.mode<2&&r.goal!==0?(touch?'☰ Ziel ändern':'WASD · Shift Turbo · M Karte · J Ziel ändern'):distance<120?'Bremsen · am Ziel anhalten':spec[5]?'Noch '+Math.ceil(spec[5]-r.elapsed)+' s':fragile(r)?'Ladung '+r.load+' %':r.mode===2||spec[6]?.round?(spec[6]?.round||'Schlosspost')+' · Etappe '+(r.leg+1)+'/'+spec[3].length:touch?'☰ Reiseoptionen':'WASD · Shift Turbo · J Reiseoptionen'
 }
 function tourView(r,dt){
  let p=roadPose(r.s),d=r.dir,c=ride;
@@ -6639,7 +6838,7 @@ function tourFinish(r){
   book.cash+=pay;save()
  }
  let next=()=>{exitTour();tourMenu()};
- openPanel(r.failed?'Noch eine Runde?':name,r.failed?(r.load?'Der Kahn ist weg.':'Die Mutscheln sind zerbröselt.'):spec[0]+' · '+r.elapsed.toFixed(1)+' s'+(pay?' · +'+pay+' DM':''),[
+ openPanel(r.failed?'Noch eine Runde?':name,r.failed?spec[6]?.fail||(r.load?'Der Kahn ist weg.':'Die Mutscheln sind zerbröselt.'):spec[0]+' · '+r.elapsed.toFixed(1)+' s'+(pay?' · +'+pay+' DM':''),[
  ...(!r.failed&&r.goal===9?[['Tübingen erkunden','Über die Neckarbrücke in die Stadt',()=>{exitTour();startTour(-1)}]]:[]),
  ...(!r.failed?[['Aussicht genießen','J oder ☰ öffnet das Reisemenü',()=>{}]]:[]),
  ['Zurück nach Reutlingen','Am Ausgangspunkt weiterspielen',exitTour],
@@ -6686,15 +6885,15 @@ let x=1327+d*.516,z=485-d*.856,a=.542;
 if(collision(ride,x,z,a))continue;
 Object.assign(ride,{x,z,a});break}
 sync(ride);yaw=ride.a;pitch=.21;specialIntro(0)}
-function beginGame(special){if(active)return;camera.fov=60;camera.updateProjectionMatrix();active=true;running.on=true;if(night)applyMood(0);if(book.model!==first.type||book.paint){ride=first;swapCar(book.model,paints[book.paint][1]);ride=null;sync(first)}$('cover').hidden=true;$('credit').hidden=true;$('tips').hidden=true;toast(book.story?'J · Autotelefon · H · alle Tasten':'H · alle Tasten');$('hud').hidden=false;audio();last=performance.now();requestAnimationFrame(frame);$('world').click();refreshQuarters();crownAngel();if(special==='tour'){tourMenu();return}if(special==='duel'){window.history.replaceState(null,'',location.pathname+location.search);let g=dared;dared=null;$('duel').hidden=true;dailyRun(g.day,g);return}if(special){startSunday();return}
-if(book.resume?.auto)storyCall();else if(!book.story&&!book.resume){let seen=false;try{seen=localStorage.getItem('alb.intro');localStorage.setItem('alb.intro','1')}catch{}if(seen)storyCall();else introScene()}else toast(book.resume?'Y · Kontrollpunkt laden　 J · Telefon':'J · Weiter mit Karle　 H · Hilfe')};
+function beginGame(special){if(active)return;camera.fov=60;camera.updateProjectionMatrix();active=true;running.on=true;if(night)applyMood(0);if(book.model!==first.type||book.paint){ride=first;swapCar(book.model,paints[book.paint][1]);ride=null;sync(first)}$('cover').hidden=true;$('credit').hidden=true;$('tips').hidden=true;toast(saga().story?'J · Autotelefon · H · alle Tasten':'H · alle Tasten');$('hud').hidden=false;audio();last=performance.now();requestAnimationFrame(frame);$('world').click();refreshQuarters();crownAngel();if(special==='tour'){tourMenu();return}if(special==='duel'){window.history.replaceState(null,'',location.pathname+location.search);let g=dared;dared=null;$('duel').hidden=true;dailyRun(g.day,g);return}if(special){startSunday();return}
+if(saga().resume?.auto)storyCall();else if(!saga().story&&!saga().resume){let seen=false;try{let k=albStyle.value?'alb.intro.alb':'alb.intro';seen=localStorage.getItem(k);localStorage.setItem(k,'1')}catch{}if(seen)storyCall();else albStyle.value?albIntro():introScene()}else toast(saga().resume?'Y · Kontrollpunkt laden　 J · Telefon':albStyle.value?'J · Weiter mit Oma　 H · Hilfe':'J · Weiter mit Karle　 H · Hilfe')};
 if(Number.isInteger(book.graphics)&&book.graphics>=0&&book.graphics<grades.length)setQuality(book.graphics);else setQuality(-1);cover();
 if(lite){gateways=scene.children.filter(o=>o.isGroup&&exits.some(e=>e.x===o.position.x&&e.z===o.position.z));lastSectorX=Infinity;draw()} // the two town gates
 $('miamiStyle').onclick=()=>setScenery(0);$('albStyle').onclick=()=>setScenery(1);
 $('miamiStyle').disabled=$('albStyle').disabled=false;
 // Phones: whoever is out of sight does not need fresh bone and wheel matrices either.
 if(lite)for(let {o} of [...cars,...people,...idlers,...curios]){let f=o.updateMatrixWorld;o.updateMatrixWorld=function(force){if(this.visible)f.call(this,force)}}
-sessionStorage.removeItem('alb.loading');$('sunday').disabled=$('play').disabled=false;$('play').textContent=book.resume?.auto?'WEITERSPIELEN':'SPIELEN';
+sessionStorage.removeItem('alb.loading');$('sunday').disabled=$('play').disabled=false;$('play').textContent=saga().resume?.auto?'WEITERSPIELEN':'SPIELEN';
 meetChallenge();
 onresize=()=>{size();if(!active)cover();else if(expanded){view(0);hud()}};
 </script>
